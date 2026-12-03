@@ -123,6 +123,10 @@ Calcul WCAG 2.1 sur les valeurs des fichiers de palette.
 
 Le seul moyen de trancher : installer l'APK et passer d'une apparence à l'autre dans Profil, le soir puis en cuisine.
 
+## Planches
+
+`docs/couleurs/entetes-doom.jpg` et `entetes-raven.jpg` montrent les cinq en-têtes de chaque DA ; `planche-doom.jpg` et `planche-raven.jpg`, huit écrans ; `comparatif-da-*.jpg`, Gravure, Doom et Raven côte à côte.
+
 ## Limites
 
 - **[Certain]** Rendu vérifié sur l'export web (412 × 915) seulement. Sur Android, les polices et les arrondis peuvent différer légèrement. À confirmer sur l'APK.

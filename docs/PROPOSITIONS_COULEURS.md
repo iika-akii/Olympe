@@ -149,5 +149,6 @@ Captures réelles de l'export web (412 × 915), semaine générée et pesée de 
 | `docs/couleurs/comparatif-gravure-palettes.jpg` | Aujourd'hui dans les quatre palettes de Gravure |
 | `docs/couleurs/comparatif-da-aujourdhui.jpg` · `-recette.jpg` · `-entrainement.jpg` | Gravure, Doom et Raven côte à côte |
 | `docs/couleurs/planche-<apparence>.jpg` | Huit écrans par apparence : gravure, gravure-verdegris, gravure-outremer, gravure-nuit, doom, raven |
+| `docs/couleurs/entetes-doom.jpg` · `entetes-raven.jpg` | Les en-têtes des cinq onglets de Doom (démons) et de Raven (corbeaux) |
 
 Les sections « Doom » et « Raven » plus haut décrivent les palettes des premières propositions ; elles sont reprises telles quelles dans les DA complètes (`docs/DA_DOOM_RAVEN.md`).
