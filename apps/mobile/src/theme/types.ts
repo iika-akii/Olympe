@@ -36,8 +36,16 @@ export interface Shape {
   sectionLine: ViewStyle;
 }
 
-/** Une image d'en-tête « encre seule » : la transparence porte le dessin, le thème la teinte. */
-export interface HeroImage { source: ImageSourcePropType; ratio: number }
+/** Scènes vectorielles de Raven (components/RavenScene.tsx). */
+export type SceneName = 'lune' | 'envol' | 'enclume' | 'baies' | 'portrait' | 'nuee';
+
+/**
+ * Image d'en-tête. Soit une image « une couleur » (la transparence porte le dessin, le thème la teinte),
+ * avec en option un calque de lueurs teint au rehaut ; soit une scène dessinée en vectoriel.
+ */
+export type HeroImage =
+  | { source: ImageSourcePropType; ratio: number; glow?: ImageSourcePropType }
+  | { scene: SceneName; ratio: number };
 /** Noms historiques des images de Gravure ; chaque direction fournit une image pour chacun. */
 export type EngravingName = 'adam' | 'ange' | 'hercule' | 'forge' | 'bacchus' | 'phaeton';
 
@@ -57,7 +65,7 @@ export interface Direction {
   type: TypeScale;
   shape: Shape;
   /** Puce des titres de section. */
-  ornament: 'quadrilobe' | 'rivet' | 'croissant';
+  ornament: 'quadrilobe' | 'crane' | 'plume';
   /** Mise en page de l'en-tête d'onglet. */
   hero: 'gravure' | 'doom' | 'raven';
   images: Record<EngravingName, HeroImage>;

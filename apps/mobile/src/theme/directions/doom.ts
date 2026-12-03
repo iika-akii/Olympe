@@ -1,6 +1,7 @@
 /**
- * « Doom » : la salle des machines. Capitales étroites et hautes, texte au dessin anguleux,
- * plaques d'acier à angles vifs et rivet en guise de puce. Images : Gustave Doré, « L'Enfer » de Dante (1861).
+ * « Doom » : la salle des machines et ses démons. Capitales étroites et hautes, texte au dessin anguleux,
+ * plaques d'acier à angles vifs, crâne cornu en guise de puce. Images : les démons du « Dictionnaire infernal »
+ * (1863), réduits à leur ossature blanche sur une lueur rouge.
  * Voir docs/DA_DOOM_RAVEN.md.
  */
 import type { Direction } from '../types';
@@ -59,15 +60,16 @@ export const doom: Direction = {
     card: { borderRadius: 2, borderWidth: 1, borderLeftWidth: 4 },
     sectionLine: { height: 2 },
   },
-  ornament: 'rivet',
+  ornament: 'crane',
   hero: 'doom',
+  // Démons du « Dictionnaire infernal » en os blanc, lueur rouge dessous (scripts/prepare-demons.py).
   images: {
-    adam: { source: require('../../../assets/doom/aujourdhui.webp'), ratio: 1440 / 880 },
-    hercule: { source: require('../../../assets/doom/entrainement.webp'), ratio: 1440 / 880 },
-    forge: { source: require('../../../assets/doom/forger.webp'), ratio: 1440 / 880 },
-    bacchus: { source: require('../../../assets/doom/cuisine.webp'), ratio: 1440 / 880 },
-    ange: { source: require('../../../assets/doom/profil.webp'), ratio: 1440 / 880 },
-    phaeton: { source: require('../../../assets/doom/attente.webp'), ratio: 1 },
+    adam: { source: require('../../../assets/doom/bael.webp'), glow: require('../../../assets/doom/bael-lueur.webp'), ratio: 1440 / 880 },
+    hercule: { source: require('../../../assets/doom/abigor.webp'), glow: require('../../../assets/doom/abigor-lueur.webp'), ratio: 1440 / 880 },
+    forge: { source: require('../../../assets/doom/xaphan.webp'), glow: require('../../../assets/doom/xaphan-lueur.webp'), ratio: 1440 / 880 },
+    bacchus: { source: require('../../../assets/doom/ukobach.webp'), glow: require('../../../assets/doom/ukobach-lueur.webp'), ratio: 1440 / 880 },
+    ange: { source: require('../../../assets/doom/belzebuth.webp'), glow: require('../../../assets/doom/belzebuth-lueur.webp'), ratio: 1440 / 880 },
+    phaeton: { source: require('../../../assets/doom/asmodee.webp'), glow: require('../../../assets/doom/asmodee-lueur.webp'), ratio: 1 },
   },
-  credit: 'Images : Gustave Doré, illustrations de « L’Enfer » de Dante (1861), Wikimedia Commons, domaine public.',
+  credit: 'Démons : Louis Le Breton, « Dictionnaire infernal » de Collin de Plancy (1863), Wikimedia Commons, domaine public.',
 };

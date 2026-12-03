@@ -1,7 +1,7 @@
 /**
- * « Raven » : un recueil de poèmes noirs. Romain ancien en italique pour les titres, capitales lapidaires,
- * texte en romain de lecture, formes arrondies et croissant de lune en guise de puce.
- * Images : Gustave Doré, « Le Corbeau » d'Edgar Poe (1884). Voir docs/DA_DOOM_RAVEN.md.
+ * « Raven », le corbeau : des silhouettes de corbeaux devant la lune, une plume en guise de puce.
+ * Romain ancien en italique pour les titres, capitales lapidaires, texte en romain de lecture, formes arrondies.
+ * Voir docs/DA_DOOM_RAVEN.md.
  */
 import type { Direction } from '../types';
 
@@ -64,15 +64,16 @@ export const raven: Direction = {
     card: { borderRadius: 14, borderWidth: 1 },
     sectionLine: { height: 1 },
   },
-  ornament: 'croissant',
+  ornament: 'plume',
   hero: 'raven',
+  // Scènes vectorielles (components/RavenScene.tsx) : rien à télécharger, nettes à toute taille.
   images: {
-    adam: { source: require('../../../assets/raven/aujourdhui.webp'), ratio: 1440 / 880 },
-    hercule: { source: require('../../../assets/raven/entrainement.webp'), ratio: 1440 / 880 },
-    forge: { source: require('../../../assets/raven/forger.webp'), ratio: 1440 / 880 },
-    bacchus: { source: require('../../../assets/raven/cuisine.webp'), ratio: 1440 / 880 },
-    ange: { source: require('../../../assets/raven/profil.webp'), ratio: 1440 / 880 },
-    phaeton: { source: require('../../../assets/raven/attente.webp'), ratio: 1 },
+    adam: { scene: 'lune', ratio: 400 / 245 },
+    hercule: { scene: 'envol', ratio: 400 / 245 },
+    forge: { scene: 'enclume', ratio: 400 / 245 },
+    bacchus: { scene: 'baies', ratio: 400 / 245 },
+    ange: { scene: 'portrait', ratio: 400 / 245 },
+    phaeton: { scene: 'nuee', ratio: 1 },
   },
-  credit: 'Images : Gustave Doré, illustrations du « Corbeau » d’Edgar Poe (1884), Wikimedia Commons, domaine public.',
+  credit: 'Corbeaux dessinés pour Olympe.',
 };

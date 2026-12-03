@@ -1,5 +1,5 @@
 /** Puces des titres de section, une par direction artistique. Décoratives : masquées aux lecteurs d'écran. */
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import type { Direction } from '../theme';
 
 const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
@@ -14,19 +14,23 @@ export function Ornament({ kind, color, ground, size = 12 }: { kind: Direction['
           {[[6, 3], [9, 6], [6, 9], [3, 6]].map(([cx, cy]) => <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={2.4} fill="none" stroke={color} strokeWidth={1.1} />)}
         </Svg>
       );
-    case 'rivet':
-      // Une tête de rivet sur une plaque : carré plein, coins coupés.
+    case 'crane':
+      // Un crâne cornu, orbites percées.
       return (
         <Svg width={size} height={size} viewBox="0 0 12 12" {...HIDDEN}>
-          <Path d="M3 0.5 H9 L11.5 3 V9 L9 11.5 H3 L0.5 9 V3 Z" fill={color} />
-          <Rect x={4.5} y={4.5} width={3} height={3} fill={ground} />
+          <Path d="M 3.8 5 C 2 4.5, 1 3, 0.8 0.6 C 2 2.2, 3 3, 4.6 3.5 Z M 8.2 5 C 10 4.5, 11 3, 11.2 0.6 C 10 2.2, 9 3, 7.4 3.5 Z" fill={color} />
+          <Path d="M 3.2 6.2 C 3.2 3.2, 8.8 3.2, 8.8 6.2 L 8.8 8.2 L 7.7 8.8 L 7.7 10.8 L 4.3 10.8 L 4.3 8.8 L 3.2 8.2 Z" fill={color} />
+          <Circle cx={4.9} cy={6.4} r={1} fill={ground} />
+          <Circle cx={7.1} cy={6.4} r={1} fill={ground} />
+          <Path d="M 5.4 10.8 L 5.4 9.6 M 6.6 10.8 L 6.6 9.6" stroke={ground} strokeWidth={0.5} />
         </Svg>
       );
-    case 'croissant':
-      // Un croissant de lune.
+    case 'plume':
+      // Une plume de corbeau, le rachis en creux.
       return (
         <Svg width={size} height={size} viewBox="0 0 12 12" {...HIDDEN}>
-          <Path d="M8.2 0.8 A5.4 5.4 0 1 0 11.2 8.6 A4.4 4.4 0 0 1 8.2 0.8 Z" fill={color} />
+          <Path d="M 1.5 11 C 3 7.5, 6.5 3, 11.2 0.8 C 10.6 5, 7.5 8.8, 1.5 11 Z" fill={color} />
+          <Path d="M 1 11.5 L 10 2" stroke={ground} strokeWidth={0.6} strokeLinecap="round" />
         </Svg>
       );
   }

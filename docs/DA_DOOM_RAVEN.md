@@ -1,10 +1,13 @@
 # Olympe : directions artistiques « Doom » et « Raven »
 
-> 14 novembre 2026 · Branche `claude/da-couleurs` · Directions : `apps/mobile/src/theme/directions/` · Palettes : `apps/mobile/src/theme/palettes/` · Planches : `docs/couleurs/`
+> 14 novembre 2026, revu le 3 décembre · Branche `claude/da-couleurs` · Directions : `apps/mobile/src/theme/directions/` · Palettes : `apps/mobile/src/theme/palettes/` · Planches : `docs/couleurs/`
 
 Ce sont deux directions artistiques complètes, en plus de « Gravure » : polices, échelle typographique, formes, ornement, en-tête et images. Les fonctions ne changent pas : mêmes écrans, mêmes données, mêmes textes. On choisit dans **Profil → Apparence** ; Gravure reste l'apparence par défaut.
 
-Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personnage, police ni élément graphique des jeux. Les images sont des gravures de Gustave Doré, dans le domaine public, sans lien avec les jeux.
+Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personnage, police ni élément graphique des jeux.
+
+- **Doom** fait percevoir des types de démons, mais pas ceux du jeu, qui sont ses personnages : ce sont les démons gravés en 1863 pour le *Dictionnaire infernal*, dans le domaine public, réduits à leur ossature blanche sur une lueur rouge.
+- **Raven** joue sur la traduction du nom : le corbeau. Les en-têtes sont des silhouettes de corbeaux devant la lune, dessinées en vectoriel pour l'app.
 
 **[Certain]** Les deux sont sombres. Les contrastes sont mesurés et dépassent 4,5:1 pour tout texte courant, mais un fond sombre reste moins lisible en pleine lumière qu'un papier clair.
 
@@ -12,16 +15,16 @@ Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personn
 
 | | Gravure | Doom | Raven |
 |---|---|---|---|
-| **Idée** | Un livre de mythologie gravé | La salle des machines : métal, rivets, capitales d'atelier | Un recueil de poèmes noirs, à la bougie |
+| **Idée** | Un livre de mythologie gravé | Un bestiaire de démons passés aux rayons X, dans une salle des machines | Le corbeau : silhouettes devant la lune, plumes |
 | **Couleurs** (3) | papier · encre · rouge sang | acier · vert armure · rouge | plume (noir violacé) · lueur (blanc froid) · améthyste |
 | **Titres** | Grenze Gotisch (lettre gothique) | Teko 600/700, capitales étroites et hautes | IM Fell English, italique d'imprimerie ancienne |
 | **Texte courant** | Barlow | Chakra Petch (dessin anguleux) | Spectral (romain de lecture) |
 | **Libellés** | Barlow Condensed, capitales | Teko 500, capitales | Cinzel, capitales lapidaires |
-| **Puce de section** | Quadrilobe | Rivet (carré à coins coupés) | Croissant de lune |
+| **Puce de section** | Quadrilobe | Crâne cornu | Plume |
 | **Cartes** | Angles presque vifs (5 px), filet fin | Plaque : angles vifs (2 px), tranche gauche épaisse (4 px) | Arrondies (14 px) |
 | **Boutons, puces** | Rectangles à 5 px | Rectangles à 2 px, bord de 2 px | Pilules |
-| **En-tête** | Gravure qui s'efface, titre qui mord dessus | Image, titre géant en capitales derrière une barre rouge | Image, titre centré en italique, filet orné d'un croissant |
-| **Images** | Gravures mythologiques « encre seule » | Doré, *L'Enfer* de Dante (1861), « trait clair » | Doré, *Le Corbeau* d'Edgar Poe (1884), « trait clair » |
+| **En-tête** | Gravure qui s'efface, titre qui mord dessus | Démon à droite sur une braise rouge, titre géant en capitales à gauche | Scène de corbeaux, titre centré en italique, filet orné d'une plume |
+| **Images** | Gravures mythologiques « encre seule » | Démons du *Dictionnaire infernal* (1863) : ossature blanche + lueur et yeux rouges | Scènes vectorielles dessinées pour l'app |
 | **Filet des sections** | 1 px | 2 px | 1 px |
 
 ## Doom
@@ -36,16 +39,24 @@ Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personn
 
 **[Certain]** Pas d'orange : le rouge est tiré vers le carmin, le vert vers l'olive.
 
-### Images (Gustave Doré, *L'Enfer* de Dante, 1861)
+### Images : un démon par écran, chacun d'un type différent
 
-| Écran | Planche | Pourquoi |
-|---|---|---|
-| Olympe (aujourd'hui) | Pl. 8, chant III, la porte de l'Enfer | Le seuil : on entre dans la journée |
-| Entraînement | Pl. 22, chant VII, avares et prodigues | Des hommes qui poussent d'énormes poids |
-| Forger | Pl. 65, chant XXXI, les Titans | La force brute |
-| Cuisine | Pl. 3, chant I, le lion | Le lion « à la faim enragée » |
-| Profil | Pl. 1, chant I, la forêt obscure | « Au milieu du chemin de notre vie » : où j'en suis |
-| Écran d'attente | Pl. 9, chant III, Charon | Le passeur |
+Gravures de Louis Le Breton pour le *Dictionnaire infernal* de Collin de Plancy (6ᵉ édition, 1863), Wikimedia Commons, domaine public.
+
+| Écran | Démon | Type | Pourquoi |
+|---|---|---|---|
+| Olympe (aujourd'hui) | Baël | Tricéphale : chat, homme couronné, crapaud, sur pattes d'araignée | Le roi, qui ouvre la journée |
+| Entraînement | Abigor | Cavalier en armure sur un cheval ailé | Le guerrier |
+| Forger | Xaphan | Démon ailé qui attise les fournaises | La forge |
+| Cuisine | Ukobach | Démon du feu, une poêle à la main | Il tient les feux et l'huile des chaudrons |
+| Profil | Belzébuth | Mouche géante | Le seigneur des mouches, en portrait |
+| Écran d'attente | Asmodée | Trois têtes sur un dragon | La bête qui fait patienter |
+
+**Traitement** (`apps/mobile/scripts/prepare-demons.py`). Chaque démon sort en deux calques « une couleur » :
+- **l'ossature** : le trait, passé en négatif et parfois aminci. Teinté au blanc du texte, il ressort comme un squelette sur une radiographie ;
+- **la lueur** : un halo autour de la silhouette et des yeux braqués, teintés au rouge du thème.
+
+Le démon est posé à droite d'un cadre large, sur une braise rouge qui monte du bas de l'en-tête ; le titre occupe la gauche.
 
 ## Raven
 
@@ -57,20 +68,20 @@ Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personn
 | **Lueur** | `#F1EEF8` · voilée `#B7B0C6` | Texte, images, bouton principal, compagne |
 | **Améthyste** | `#B28CFF` · claire `#CDB4FF` · ombre `#2E2245` | Rehaut : sélection, jour, alertes, courbe |
 
-### Images (Gustave Doré, *Le Corbeau* d'Edgar Poe, 1884)
+### Images : des corbeaux devant la lune
 
-| Écran | Planche | Pourquoi |
-|---|---|---|
-| Olympe (aujourd'hui) | n° 15, le cimetière sous la lune | Le décor du poème |
-| Entraînement | n° 12, la fenêtre ouverte en grand | Le seul geste vif du recueil |
-| Forger | n° 21, le bras levé vers le buste | L'effort tendu vers le haut |
-| Cuisine | n° 17, la table sous la lampe | L'intérieur, la lumière posée |
-| Profil | n° 24, le spectre sur la mer | La silhouette seule |
-| Écran d'attente | n° 1, le corbeau qui entre | L'arrivée |
+Six scènes dessinées en vectoriel (`apps/mobile/src/components/RavenScene.tsx`) : corbeaux en silhouette dans la couleur de la nuit, lune dans la lueur, halo, œil et baies dans l'améthyste. Elles suivent donc la palette et restent nettes à toute taille, sans aucun fichier image.
 
-## Les images en « trait clair »
+| Écran | Scène |
+|---|---|
+| Olympe (aujourd'hui) | Un corbeau perché sur une branche nue, deux autres au loin |
+| Entraînement | Un corbeau qui prend son envol, rémiges écartées, plumes qui tombent |
+| Forger | Un corbeau perché sur une enclume |
+| Cuisine | Un corbeau qui guette une grappe de baies |
+| Profil | Le portrait d'un corbeau, de profil, l'œil allumé |
+| Écran d'attente | Une nuée de corbeaux traversant la lune |
 
-Les gravures « encre seule » de Gravure (noir + transparence, teintées à la couleur du texte) passent en négatif sur un fond sombre : les ombres gravées deviennent les zones les plus claires. Pour Doom et Raven, `apps/mobile/scripts/prepare-dore.py` fait l'inverse : l'opacité suit la **clarté** de la gravure. Teinte en clair, l'image reste un positif, comme une gravure éclairée dans le noir. Les ciels blancs sont plafonnés à 86 % pour ne pas éblouir, et le bas de chaque image se fond dans le fond.
+Dans l'interface : une plume en guise de puce de section, et un filet orné d'une plume sous le titre de chaque onglet.
 
 ## Contrastes mesurés
 
@@ -89,23 +100,25 @@ Calcul WCAG 2.1 sur les valeurs des fichiers de palette.
 ## Ce que chaque direction fait bien, et mal
 
 ### Doom
-- **Bien.** Elle a une vraie personnalité, celle d'une app de salle de sport : chiffres géants en Teko (pesée, statistiques), plaques d'acier, bouton vert franc. Les planches de Doré collent au propos (les damnés qui poussent des poids, les Titans). Le vert donne à la compagne une couleur à elle.
+- **Bien.** Elle a une vraie personnalité, celle d'une app de salle de sport : chiffres géants en Teko (pesée, statistiques), plaques d'acier, bouton vert franc. Les démons en os blanc et yeux rouges donnent l'ambiance d'un bestiaire infernal sans rien emprunter au jeu. Le vert donne à la compagne une couleur à elle.
 - **Mal.**
   - Teko est une police d'affichage : très bien pour les titres et les chiffres, mais ses capitales étroites se lisent moins vite que Barlow dans les libellés. C'est pour cela que le texte courant est en Chakra Petch, pas en Teko.
   - Le rouge et le vert se disputent l'attention, et c'est la paire que confondent les daltoniens rouge-vert. La compagne se reconnaît aussi à l'aplat plein, donc rien ne devient illisible.
   - Le rouge sur une carte, à 4,7:1, passe de peu.
+  - Les gravures de 1863 sont des bois très noirs : en négatif, certaines masses deviennent de grands aplats blancs. J'ai aminci le trait de Baël pour l'alléger ; les autres gardent leur trait d'origine.
 
 ### Raven
-- **Bien.** La plus élégante et la plus calme. Spectral est la meilleure police de lecture des trois directions : longues étapes de recette confortables. Les illustrations du *Corbeau* donnent une ambiance forte sans rien emprunter au jeu.
+- **Bien.** La plus élégante et la plus calme. Spectral est la meilleure police de lecture des trois directions : longues étapes de recette confortables. Les corbeaux devant la lune se lisent d'un coup d'œil, même en petit, et suivent la palette sans fichier image.
 - **Mal.**
   - Les titres en italique ancien (IM Fell) ont du caractère mais un dessin irrégulier : réservés aux titres, jamais au texte.
   - Les capitales de Cinzel sont larges : j'ai réduit leur taille et leur espacement pour que « COLLATION » tienne dans sa colonne.
   - En alerte, le violet ne crie pas : seule l'icône du bandeau signale l'urgence.
+  - Les scènes sont des silhouettes en aplat, volontairement simples : on gagne en netteté, on perd la richesse d'une gravure.
 
 ## Recommandation
 
 1. **Gravure (rouge sang) reste ma recommandation pour l'usage quotidien.** **[Probable]** C'est la plus lisible en pleine lumière, en cuisine et en rayon, et la seule dont les images sont rendues comme elles ont été dessinées.
-2. **Raven est la meilleure des deux nouvelles DA.** **[Probable]** C'est la plus confortable à lire (Spectral), la plus reposante le soir, et les images de Doré y sont les plus cohérentes avec l'ambiance. Si vous voulez une app sombre, c'est celle-là.
+2. **Raven est la meilleure des deux nouvelles DA.** **[Probable]** C'est la plus confortable à lire (Spectral) et la plus reposante le soir ; ses corbeaux en silhouette sont les images les plus nettes de l'app. Si vous voulez une app sombre, c'est celle-là.
 3. **Doom est la plus spectaculaire, mais la plus fatigante.** **[Probable]** Elle convient à l'onglet Entraînement plus qu'à une recette lue pendant 30 minutes. Si elle vous plaît, je garderais sa typographie et ses plaques, mais j'éteindrais le vert du bouton principal au profit de l'acier poli : on reviendrait à une seule couleur saturée.
 
 Le seul moyen de trancher : installer l'APK et passer d'une apparence à l'autre dans Profil, le soir puis en cuisine.
