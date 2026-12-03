@@ -147,7 +147,7 @@ export function RavenScene({ name, width, height }: { name: SceneName; width: nu
       {stars.map(([x, y, r]) => <Circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={t.text} opacity={0.7} />)}
       {scene(name, t, `halo${id}`)}
       {/* Le bas de la scène se fond dans le fond de l'écran. */}
-      {!square && <Rect x={0} y={vh * 0.78} width={400} height={vh * 0.22 + 1} fill={`url(#fond${id})`} />}
+      {!square && <Rect x={0} y={Math.round(vh * 0.88)} width={400} height={vh - Math.round(vh * 0.88) + 1} fill={`url(#fond${id})`} />}
     </Svg>
   );
 }
