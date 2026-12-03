@@ -29,7 +29,7 @@ FRAMES = {"large": (1440, 880), "carre": (900, 900)}
 JOBS = [
     ("lucifer", "lucifer-assis.jpg", "large", (0.17, 0.0, 0.68), (0.50, 0.50, 0.50, 0.62), 15),
     ("calcabrina", "calcabrina.jpg", "large", (0.0, 0.22, 1.0), (0.50, 0.48, 0.46, 0.50), 40),
-    ("satan-rocher", "satan-rocher.jpg", "large", (0.0, 0.10, 1.0), (0.45, 0.50, 0.34, 0.55), 40),
+    ("porteurs", "porteurs.jpg", "large", (0.0, 0.0, 1.0), (0.38, 0.40, 0.44, 0.52), 40),
     ("alichino", "alichino.jpg", "large", (0.0, 0.0, 1.0), (0.45, 0.45, 0.38, 0.50), 50),
     ("satan-profil", "satan-profil.jpg", "large", (0.0, 0.05, 1.0), (0.50, 0.50, 0.40, 0.55), 28),
     ("lucifer-roi", "lucifer-roi.jpg", "carre", (0.13, 0.10, 0.62), (0.50, 0.52, 0.48, 0.46), 45),

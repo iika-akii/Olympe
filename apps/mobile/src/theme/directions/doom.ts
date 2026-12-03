@@ -1,7 +1,7 @@
 /**
  * « Doom » : la salle des machines et ses démons. Capitales étroites et hautes, texte au dessin anguleux,
- * plaques d'acier à angles vifs, crâne cornu en guise de puce. Images : les démons du « Dictionnaire infernal »
- * (1863), réduits à leur ossature blanche sur une lueur rouge.
+ * plaques d'acier à angles vifs, crâne cornu en guise de puce. Images : les démons ailés de Gustave Doré,
+ * musclés, dessinés en clair sur la nuit, avec un halo rouge.
  * Voir docs/DA_DOOM_RAVEN.md.
  */
 import type { Direction } from '../types';
@@ -62,14 +62,14 @@ export const doom: Direction = {
   },
   ornament: 'crane',
   hero: 'doom',
-  // Démons du « Dictionnaire infernal » en os blanc, lueur rouge dessous (scripts/prepare-demons.py).
+  // Démons ailés de Gustave Doré, en clair sur la nuit, halo rouge dessous (scripts/prepare-demons.py).
   images: {
-    adam: { source: require('../../../assets/doom/bael.webp'), glow: require('../../../assets/doom/bael-lueur.webp'), ratio: 1440 / 880 },
-    hercule: { source: require('../../../assets/doom/abigor.webp'), glow: require('../../../assets/doom/abigor-lueur.webp'), ratio: 1440 / 880 },
-    forge: { source: require('../../../assets/doom/xaphan.webp'), glow: require('../../../assets/doom/xaphan-lueur.webp'), ratio: 1440 / 880 },
-    bacchus: { source: require('../../../assets/doom/ukobach.webp'), glow: require('../../../assets/doom/ukobach-lueur.webp'), ratio: 1440 / 880 },
-    ange: { source: require('../../../assets/doom/belzebuth.webp'), glow: require('../../../assets/doom/belzebuth-lueur.webp'), ratio: 1440 / 880 },
-    phaeton: { source: require('../../../assets/doom/asmodee.webp'), glow: require('../../../assets/doom/asmodee-lueur.webp'), ratio: 1 },
+    adam: { source: require('../../../assets/doom/lucifer.webp'), glow: require('../../../assets/doom/lucifer-lueur.webp'), ratio: 1440 / 880 },
+    hercule: { source: require('../../../assets/doom/porteurs.webp'), glow: require('../../../assets/doom/porteurs-lueur.webp'), ratio: 1440 / 880 },
+    forge: { source: require('../../../assets/doom/calcabrina.webp'), glow: require('../../../assets/doom/calcabrina-lueur.webp'), ratio: 1440 / 880 },
+    bacchus: { source: require('../../../assets/doom/alichino.webp'), glow: require('../../../assets/doom/alichino-lueur.webp'), ratio: 1440 / 880 },
+    ange: { source: require('../../../assets/doom/satan-profil.webp'), glow: require('../../../assets/doom/satan-profil-lueur.webp'), ratio: 1440 / 880 },
+    phaeton: { source: require('../../../assets/doom/lucifer-roi.webp'), glow: require('../../../assets/doom/lucifer-roi-lueur.webp'), ratio: 1 },
   },
-  credit: 'Démons : Louis Le Breton, « Dictionnaire infernal » de Collin de Plancy (1863), Wikimedia Commons, domaine public.',
+  credit: 'Démons : Gustave Doré, « L’Enfer » de Dante (1861) et « Le Paradis perdu » de Milton (1866), Wikimedia Commons, domaine public.',
 };
