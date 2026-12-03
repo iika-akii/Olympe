@@ -6,7 +6,7 @@ Ce sont deux directions artistiques complètes, en plus de « Gravure » : polic
 
 Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personnage, police ni élément graphique des jeux.
 
-- **Doom** fait percevoir des types de démons, mais pas ceux du jeu, qui sont ses personnages : ce sont les démons gravés en 1863 pour le *Dictionnaire infernal*, dans le domaine public, réduits à leur ossature blanche sur une lueur rouge.
+- **Doom** montre des démons, mais pas ceux du jeu, qui sont ses personnages : ce sont les démons ailés et musclés gravés par Gustave Doré (domaine public), dessinés en clair sur la nuit avec un halo rouge, dans l'esprit de l'image de référence fournie (un démon ailé de face, clair sur fond sombre).
 - **Raven** joue sur la traduction du nom : le corbeau. Les en-têtes sont des silhouettes de corbeaux devant la lune, dessinées en vectoriel pour l'app.
 
 **[Certain]** Les deux sont sombres. Les contrastes sont mesurés et dépassent 4,5:1 pour tout texte courant, mais un fond sombre reste moins lisible en pleine lumière qu'un papier clair.
@@ -15,7 +15,7 @@ Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personn
 
 | | Gravure | Doom | Raven |
 |---|---|---|---|
-| **Idée** | Un livre de mythologie gravé | Un bestiaire de démons passés aux rayons X, dans une salle des machines | Le corbeau : silhouettes devant la lune, plumes |
+| **Idée** | Un livre de mythologie gravé | Des démons ailés et musclés qui sortent de la nuit, dans une salle des machines | Le corbeau : silhouettes devant la lune, plumes |
 | **Couleurs** (3) | papier · encre · rouge sang | acier · vert armure · rouge | plume (noir violacé) · lueur (blanc froid) · améthyste |
 | **Titres** | Grenze Gotisch (lettre gothique) | Teko 600/700, capitales étroites et hautes | IM Fell English, italique d'imprimerie ancienne |
 | **Texte courant** | Barlow | Chakra Petch (dessin anguleux) | Spectral (romain de lecture) |
@@ -24,7 +24,7 @@ Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personn
 | **Cartes** | Angles presque vifs (5 px), filet fin | Plaque : angles vifs (2 px), tranche gauche épaisse (4 px) | Arrondies (14 px) |
 | **Boutons, puces** | Rectangles à 5 px | Rectangles à 2 px, bord de 2 px | Pilules |
 | **En-tête** | Gravure qui s'efface, titre qui mord dessus | Démon à droite sur une braise rouge, titre géant en capitales à gauche | Scène de corbeaux, titre centré en italique, filet orné d'une plume |
-| **Images** | Gravures mythologiques « encre seule » | Démons du *Dictionnaire infernal* (1863) : ossature blanche + lueur et yeux rouges | Scènes vectorielles dessinées pour l'app |
+| **Images** | Gravures mythologiques « encre seule » | Démons ailés de Doré, en clair sur la nuit, halo rouge | Scènes vectorielles dessinées pour l'app |
 | **Filet des sections** | 1 px | 2 px | 1 px |
 
 ## Doom
@@ -39,24 +39,20 @@ Elles reprennent une ambiance et des teintes, rien d'autre : aucun logo, personn
 
 **[Certain]** Pas d'orange : le rouge est tiré vers le carmin, le vert vers l'olive.
 
-### Images : un démon par écran, chacun d'un type différent
+### Images : un démon ailé par écran
 
-Gravures de Louis Le Breton pour le *Dictionnaire infernal* de Collin de Plancy (6ᵉ édition, 1863), Wikimedia Commons, domaine public.
+Gravures de Gustave Doré pour *L'Enfer* de Dante (1861) et *Le Paradis perdu* de Milton (1866), Wikimedia Commons, domaine public.
 
-| Écran | Démon | Type | Pourquoi |
-|---|---|---|---|
-| Olympe (aujourd'hui) | Baël | Tricéphale : chat, homme couronné, crapaud, sur pattes d'araignée | Le roi, qui ouvre la journée |
-| Entraînement | Abigor | Cavalier en armure sur un cheval ailé | Le guerrier |
-| Forger | Xaphan | Démon ailé qui attise les fournaises | La forge |
-| Cuisine | Ukobach | Démon du feu, une poêle à la main | Il tient les feux et l'huile des chaudrons |
-| Profil | Belzébuth | Mouche géante | Le seigneur des mouches, en portrait |
-| Écran d'attente | Asmodée | Trois têtes sur un dragon | La bête qui fait patienter |
+| Écran | Démon | Pourquoi |
+|---|---|---|
+| Olympe (aujourd'hui) | Lucifer assis, de face, ailes dressées (*L'Enfer*, chant XXXIV) | Le plus proche de l'image de référence : massif, musclé, ailé, de face |
+| Entraînement | Calcabrina et Alichino, deux diables qui se battent en plein vol (*L'Enfer*, chant XXII) | Le combat |
+| Forger | Satan debout sur son rocher, ailes ouvertes (*Le Paradis perdu*) | La posture de force |
+| Cuisine | Alichino qui plonge sur le lac de poix bouillante (*L'Enfer*, chant XXII) | Dante compare ces diables à des marmitons qui enfoncent la viande dans la marmite |
+| Profil | Satan, la main au front (*Le Paradis perdu*) | Le portrait |
+| Écran d'attente | Lucifer, roi de l'Enfer, pris dans la glace (*L'Enfer*, chant XXXIV) | Celui qui attend |
 
-**Traitement** (`apps/mobile/scripts/prepare-demons.py`). Chaque démon sort en deux calques « une couleur » :
-- **l'ossature** : le trait, passé en négatif et parfois aminci. Teinté au blanc du texte, il ressort comme un squelette sur une radiographie ;
-- **la lueur** : un halo autour de la silhouette et des yeux braqués, teintés au rouge du thème.
-
-Le démon est posé à droite d'un cadre large, sur une braise rouge qui monte du bas de l'en-tête ; le titre occupe la gauche.
+**Traitement** (`apps/mobile/scripts/prepare-demons.py`). La gravure est rendue en positif : l'opacité suit sa clarté, si bien que les lumières du démon (chair, ailes) ressortent en clair et que ses ombres laissent voir le fond. Sous un seuil réglé démon par démon, tout s'éteint, et une ellipse efface le décor : il ne reste que la figure. Un second calque pose un halo rouge autour d'elle, et une braise rouge monte du bas de l'en-tête.
 
 ## Raven
 
@@ -100,12 +96,12 @@ Calcul WCAG 2.1 sur les valeurs des fichiers de palette.
 ## Ce que chaque direction fait bien, et mal
 
 ### Doom
-- **Bien.** Elle a une vraie personnalité, celle d'une app de salle de sport : chiffres géants en Teko (pesée, statistiques), plaques d'acier, bouton vert franc. Les démons en os blanc et yeux rouges donnent l'ambiance d'un bestiaire infernal sans rien emprunter au jeu. Le vert donne à la compagne une couleur à elle.
+- **Bien.** Elle a une vraie personnalité, celle d'une app de salle de sport : chiffres géants en Teko (pesée, statistiques), plaques d'acier, bouton vert franc. Les démons ailés de Doré, clairs sur la nuit, donnent l'ambiance infernale sans rien emprunter au jeu. Le vert donne à la compagne une couleur à elle.
 - **Mal.**
   - Teko est une police d'affichage : très bien pour les titres et les chiffres, mais ses capitales étroites se lisent moins vite que Barlow dans les libellés. C'est pour cela que le texte courant est en Chakra Petch, pas en Teko.
   - Le rouge et le vert se disputent l'attention, et c'est la paire que confondent les daltoniens rouge-vert. La compagne se reconnaît aussi à l'aplat plein, donc rien ne devient illisible.
   - Le rouge sur une carte, à 4,7:1, passe de peu.
-  - Les gravures de 1863 sont des bois très noirs : en négatif, certaines masses deviennent de grands aplats blancs. J'ai aminci le trait de Baël pour l'alléger ; les autres gardent leur trait d'origine.
+  - Les gravures de Doré sont des scènes entières : l'isolement du démon se fait par un seuil et une ellipse, pas par un vrai détourage. Un peu de décor (rochers, glace) reste visible autour de certaines figures.
 
 ### Raven
 - **Bien.** La plus élégante et la plus calme. Spectral est la meilleure police de lecture des trois directions : longues étapes de recette confortables. Les corbeaux devant la lune se lisent d'un coup d'œil, même en petit, et suivent la palette sans fichier image.
