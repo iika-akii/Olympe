@@ -28,6 +28,12 @@ importers:
       '@expo-google-fonts/im-fell-english':
         specifier: ^0.4.0
         version: 0.4.0
+      '@expo-google-fonts/oxanium':
+        specifier: ^0.4.2
+        version: 0.4.2
+      '@expo-google-fonts/saira-condensed':
+        specifier: ^0.4.1
+        version: 0.4.1
       '@expo-google-fonts/spectral':
         specifier: ^0.4.1
         version: 0.4.1
@@ -52,6 +58,9 @@ importers:
       expo-font:
         specifier: ~58.0.12
         version: 58.0.12(expo@58.0.24)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      expo-haptics:
+        specifier: ~58.0.8
+        version: 58.0.8(expo@58.0.24)
       expo-linking:
         specifier: ~58.0.17
         version: 58.0.17(expo@58.0.24)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
@@ -675,6 +684,12 @@ packages:
 
   '@expo-google-fonts/im-fell-english@0.4.0':
     resolution: {integrity: sha512-3T3k+eFGndWH7RfnKm0R+/AAcUIf1W0WEaPOzVZhffQvqYvz5RDuIxWXjIRXSzQMWk/Ak/Re7pLGXAFHfAxiKw==}
+
+  '@expo-google-fonts/oxanium@0.4.2':
+    resolution: {integrity: sha512-e7Dt1s34ZYHNM/jiuhanQ+KTxQUFFhJEV4v5uVM64dQXcThL6rQk2UL597Ml8FhmEmv2zvISAV6zrPMUzu1sKQ==}
+
+  '@expo-google-fonts/saira-condensed@0.4.1':
+    resolution: {integrity: sha512-j33zK4yFI9juwusWj7jSK8F7fiKqPLXPxsG4/HnMMcAIEmQYKUgyUwsAmWDFca0ixFVDNpOXGr9OHC+M9Hy33Q==}
 
   '@expo-google-fonts/spectral@0.4.1':
     resolution: {integrity: sha512-9bbehW/XUAoHWAsd5rgLYRY/I1+FZFZJOyvbsM1mD9vqNJEB3izviAyZ5k7lEQpYcHV1cxChGg9HpWW+0YkJog==}
@@ -1860,6 +1875,11 @@ packages:
       expo: '*'
       react: '*'
       react-native: '*'
+
+  expo-haptics@58.0.8:
+    resolution: {integrity: sha512-hxW9LoJQhAJ4hRlGx0DZ10ncs2NFqC/0nfKSnGy1PcpH6e8dJ4/oJO9eOcAG/vFg8k5oonbZkWL7RK9G3729Tg==}
+    peerDependencies:
+      expo: '*'
 
   expo-keep-awake@58.0.4:
     resolution: {integrity: sha512-zXJJRBwMpWl2Q2Aj9rksMe1ncz6aphOPqYnG3rTkCFALZiM22xQCqpQqBloDcQ6g4RdGTy++lRnsDX7MWpK1qw==}
@@ -3796,6 +3816,10 @@ snapshots:
 
   '@expo-google-fonts/im-fell-english@0.4.0': {}
 
+  '@expo-google-fonts/oxanium@0.4.2': {}
+
+  '@expo-google-fonts/saira-condensed@0.4.1': {}
+
   '@expo-google-fonts/spectral@0.4.1': {}
 
   '@expo-google-fonts/teko@0.4.1': {}
@@ -5153,6 +5177,10 @@ snapshots:
       expo: 58.0.24(@babel/core@7.29.13)(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.17)(expo-router@58.0.31)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0)
+
+  expo-haptics@58.0.8(expo@58.0.24):
+    dependencies:
+      expo: 58.0.24(@babel/core@7.29.13)(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.17)(expo-router@58.0.31)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
 
   expo-keep-awake@58.0.4(expo@58.0.24)(react@19.3.0):
     dependencies:
