@@ -1,75 +1,54 @@
 /**
- * Symboles de la direction artistique Eternal, dessinés pour Olympe : des runes géométriques d'instrument
- * (cadrans, chevrons, réticules). Aucun logo, aucune créature. Décoratifs : masqués aux lecteurs d'écran.
+ * Symboles d'Olympe : des runes gravées dans un cadran. Formes du vieux futhark (alphabet runique historique,
+ * domaine public) et une rune liée dessinée pour l'app ; aucun logo ni symbole de jeu. Tracés : runes.json
+ * (partagés avec scripts/render-icons.js, qui en tire l'icône). Décoratifs : masqués aux lecteurs d'écran.
+ *
+ * | Rune | Sens | Où |
+ * |---|---|---|
+ * | olympe : Tiwaz + Algiz liées en fer de lance, racines d'Algiz inversée | victoire, protection | icône, écran d'attente, Aujourd'hui |
+ * | uruz ᚢ | force, l'aurochs | Entraînement |
+ * | naudiz ᚾ | nécessité, discipline | Poids |
+ * | dagaz ᛞ | le jour, le cycle qui se boucle | Bilan |
+ * | kenaz ᚲ | le feu de la forge | Forger (masqué) |
+ * | jera ᛃ | la récolte | Repas (masqué) |
  */
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
-import Svg, { Circle, G, Line, Path, Polygon } from 'react-native-svg';
+import Svg, { G, Line, Path, Polygon } from 'react-native-svg';
+import RUNES from './runes.json';
 
 const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 const native = Platform.OS !== 'web';
 
-export type GlyphName = 'sigil' | 'barbell' | 'descent' | 'reticle' | 'forge' | 'wave';
+export type GlyphName = 'olympe' | 'uruz' | 'naudiz' | 'dagaz' | 'kenaz' | 'jera';
 
-/** Cœur du symbole, dans un repère 100 × 100 centré en 50 ; 50. */
-function Core({ name, color, dim }: { name: GlyphName; color: string; dim: string }) {
-  switch (name) {
-    case 'sigil':
-      // Fer de lance dans un losange : la marque de l'app.
-      return (
-        <G>
-          <Polygon points="50,18 76,50 50,82 24,50" fill="none" stroke={color} strokeWidth={3} />
-          <Path d="M 50 30 L 62 56 L 50 50 L 38 56 Z" fill={color} />
-          <Line x1="50" y1="58" x2="50" y2="72" stroke={color} strokeWidth={3} />
-          <Line x1="42" y1="64" x2="58" y2="64" stroke={dim} strokeWidth={2} />
-        </G>
-      );
-    case 'barbell':
-      // Barre chargée, vue de face.
-      return (
-        <G>
-          <Line x1="20" y1="50" x2="80" y2="50" stroke={color} strokeWidth={4} />
-          <Path d="M 28 34 h 8 v 32 h -8 Z M 64 34 h 8 v 32 h -8 Z" fill={color} />
-          <Path d="M 22 40 h 5 v 20 h -5 Z M 73 40 h 5 v 20 h -5 Z" fill={dim} />
-        </G>
-      );
-    case 'descent':
-      // Trois chevrons qui descendent : le poids qui baisse.
-      return (
-        <G fill="none" strokeWidth={4} strokeLinejoin="miter">
-          <Path d="M 32 28 L 50 42 L 68 28" stroke={dim} />
-          <Path d="M 32 42 L 50 56 L 68 42" stroke={color} opacity={0.75} />
-          <Path d="M 32 56 L 50 70 L 68 56" stroke={color} />
-        </G>
-      );
-    case 'reticle':
-      // Réticule : le bilan vise juste.
-      return (
-        <G fill="none">
-          <Circle cx="50" cy="50" r="16" stroke={color} strokeWidth={3} />
-          <Line x1="50" y1="22" x2="50" y2="38" stroke={color} strokeWidth={3} />
-          <Line x1="50" y1="62" x2="50" y2="78" stroke={color} strokeWidth={3} />
-          <Line x1="22" y1="50" x2="38" y2="50" stroke={color} strokeWidth={3} />
-          <Line x1="62" y1="50" x2="78" y2="50" stroke={color} strokeWidth={3} />
-          <Circle cx="50" cy="50" r="3" fill={color} />
-        </G>
-      );
-    case 'forge':
-      // Enclume stylisée et étincelle.
-      return (
-        <G>
-          <Path d="M 26 46 H 74 L 66 54 H 58 V 64 H 70 V 72 H 30 V 64 H 42 V 54 H 34 Z" fill={color} />
-          <Path d="M 56 26 L 60 36 L 70 34 L 62 40 L 66 46 L 58 42 L 52 46 L 54 38 Z" fill={dim} />
-        </G>
-      );
-    case 'wave':
-      // Pouls : la courbe du jour.
-      return <Path d="M 20 52 H 36 L 42 34 L 52 70 L 58 46 L 63 52 H 80" fill="none" stroke={color} strokeWidth={4} strokeLinejoin="miter" />;
-  }
+/**
+ * Un trait gravé : losange étiré aux deux bouts pointus, comme une entaille au ciseau.
+ * Mêmes calculs que scripts/render-icons.js.
+ */
+export function chiselCut([x1, y1, x2, y2]: readonly number[], w: number): string {
+  const dx = x2! - x1!, dy = y2! - y1!;
+  const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, h = w / 2, t = Math.min(w * 0.9, L / 3);
+  const pts = [
+    [x1!, y1!], [x1! + ux * t + nx * h, y1! + uy * t + ny * h], [x2! - ux * t + nx * h, y2! - uy * t + ny * h],
+    [x2!, y2!], [x2! - ux * t - nx * h, y2! - uy * t - ny * h], [x1! + ux * t - nx * h, y1! + uy * t - ny * h],
+  ];
+  return pts.map(([x, y]) => `${x!.toFixed(2)},${y!.toFixed(2)}`).join(' ');
+}
+
+/** Cœur du symbole : la rune, dans un repère 100 × 100 centré en 50 ; 50, avec un halo discret. */
+function Core({ name, color }: { name: GlyphName; color: string }) {
+  const cuts = (RUNES[name] as number[][]).map((s) => chiselCut(s, 7));
+  return (
+    <G>
+      {cuts.map((points, i) => <Polygon key={`h${i}`} points={points} fill="none" stroke={color} strokeWidth={3} strokeOpacity={0.22} strokeLinejoin="round" />)}
+      {cuts.map((points, i) => <Polygon key={i} points={points} fill={color} />)}
+    </G>
+  );
 }
 
 /**
- * Symbole complet : un cadran dont la couronne graduée tourne lentement autour du cœur.
+ * Symbole complet : un cadran dont la couronne graduée tourne lentement autour de la rune.
  * `spin` : la couronne tourne (en-têtes) ; sinon tout est fixe (puces, listes).
  */
 export function Glyph({ name, size, color, dim, spin = false }: { name: GlyphName; size: number; color: string; dim: string; spin?: boolean }) {
@@ -96,7 +75,7 @@ export function Glyph({ name, size, color, dim, spin = false }: { name: GlyphNam
         </Svg>
       </Animated.View>
       <Svg width={size} height={size} viewBox="0 0 100 100" style={{ position: 'absolute' }}>
-        <Core name={name} color={color} dim={dim} />
+        <Core name={name} color={color} />
       </Svg>
     </View>
   );

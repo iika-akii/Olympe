@@ -1,6 +1,6 @@
 # Olympe V1 : direction artistique « Eternal »
 
-> 6 décembre 2026 · Palette : `apps/mobile/src/theme/palettes/eternal.ts` · Direction : `apps/mobile/src/theme/directions/eternal.ts` · Symboles : `apps/mobile/src/components/Sigil.tsx` · Animations : `apps/mobile/src/components/fx.tsx`
+> 6 décembre 2026 · Palette : `apps/mobile/src/theme/palettes/eternal.ts` · Direction : `apps/mobile/src/theme/directions/eternal.ts` · Runes : `apps/mobile/src/components/Sigil.tsx`, `runes.json` · Animations : `apps/mobile/src/components/fx.tsx`
 
 ## Idée
 
@@ -14,7 +14,7 @@ Choix de l'utilisateur (6/12/2026) : l'orange est autorisé.
 |---|---|---|
 | **Métal** (dominante) | fond `#0C0B0B` · plaque `#161414` · pressé `#211E1D` · filet `#322D2B` · rivet `#7A706A` | Fond, cartes, bordures |
 | **Blanc chaud** | texte `#F3EEE7` · acier `#B5ACA3` | Texte |
-| **Orange braise** | `#FF6B1A` · clair `#FFA066` · ombre `#3B1D0C` | Rehaut, bouton principal, braises, symboles |
+| **Orange braise** | `#FF6B1A` · clair `#FFA066` · ombre `#3B1D0C` | Rehaut, bouton principal, braises, runes |
 | **Rouge** | `#FF3B3B` · clair `#FF7A7A` · ombre `#3A1012` | Danger, poids qui remonte, volume trop haut |
 | **Vert armure** | `#7BD13B` · clair `#A6E57A` · ombre `#1B2E10` | Réussite : record, poids qui baisse, volume dans la cible |
 
@@ -45,14 +45,17 @@ Contrastes mesurés (WCAG 2.1) :
 - **Plaques à coins coupés** (12 px) : cartes et boutons. Une encoche de rehaut souligne le coin coupé des cartes actives.
 - **Double chevron** devant chaque titre de section.
 - **En-tête d'instrument** : grand titre en capitales, étiquette d'angle orange, trame de balayage, chaleur orange en haut à droite, règle graduée.
-- **Symboles dessinés** (cadran gradué qui tourne lentement autour d'un cœur) :
+- **Runes gravées** dans un cadran gradué qui tourne lentement (6/12/2026, demande de l'utilisateur : des runes à la place des symboles). Formes du **vieux futhark** (alphabet runique historique, domaine public), traits taillés en pointe comme au ciseau ; tracés dans `src/components/runes.json`. La rune de l'app est une rune liée dessinée pour Olympe : **aucune rune, aucun symbole ni aucune écriture tirés d'un jeu** (ni marque du Slayer, ni écriture Maykr, ni sceau de démon).
 
-| Écran | Symbole |
-|---|---|
-| Aujourd'hui, icône, écran de démarrage | Fer de lance dans un losange |
-| Entraînement | Barre chargée |
-| Poids | Trois chevrons qui descendent |
-| Bilan | Réticule |
+| Écran | Rune | Sens |
+|---|---|---|
+| Icône, écran de démarrage, Aujourd'hui | **Olympe** : Tiwaz ᛏ et Algiz ᛉ liées en fer de lance sur une hampe, racines d'Algiz renversée | Victoire et protection |
+| Entraînement | Uruz ᚢ | La force (l'aurochs) |
+| Poids | Naudiz ᚾ | La nécessité, la discipline |
+| Bilan | Dagaz ᛞ | Le jour, le cycle qui se boucle |
+| Forger, Repas (masqués) | Kenaz ᚲ, Jera ᛃ | Le feu de la forge, la récolte |
+
+L'icône et l'écran de lancement se régénèrent depuis les mêmes tracés : `node scripts/render-icons.js` (dans `apps/mobile`).
 
 ## Animations
 
@@ -61,7 +64,7 @@ API Animated de React Native : rien à installer, compatible Expo Go. Toutes res
 | Animation | Où | Quand |
 |---|---|---|
 | Braises qui montent | En-têtes d'onglet | En continu, discrètes |
-| Cadran qui tourne | Symboles d'en-tête | En continu, un tour en 24 s |
+| Cadran qui tourne | Runes d'en-tête | En continu, un tour en 24 s |
 | Pulsation | Bouton « Démarrer la séance », fin du repos | Tant que l'action attend |
 | Compteur qui défile | Poids moyen, chiffres du bilan | Quand la valeur change |
 | Jauges qui se remplissent | Volume par muscle | À l'affichage, en cascade |

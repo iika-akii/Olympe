@@ -59,7 +59,7 @@ export default function Poids() {
   const { summary } = data;
 
   return (
-    <Screen hero={<Hero glyph="descent" kicker={`Objectif ${formatNumber(data.goalKg)} kg`} title="Poids" />}>
+    <Screen hero={<Hero glyph="naudiz" kicker={`Objectif ${formatNumber(data.goalKg)} kg`} title="Poids" />}>
       <Card tone="accent">
         <Text style={[d.type.label, { color: t.accent }]}>Moyenne sur 7 jours</Text>
         <Row style={{ alignItems: 'baseline', gap: 6 }}>

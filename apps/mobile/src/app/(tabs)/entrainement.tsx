@@ -46,7 +46,7 @@ export default function Entrainement() {
   };
 
   return (
-    <Screen hero={<Hero glyph="barbell" kicker={`${data.templates.length} séances types`} title="Entraînement" />}>
+    <Screen hero={<Hero glyph="uruz" kicker={`${data.templates.length} séances types`} title="Entraînement" />}>
       <SectionTitle>Mes séances</SectionTitle>
       {data.templates.map((tpl) => {
         const sets = tpl.exercises.reduce((s, e) => s + e.sets, 0);
@@ -89,7 +89,7 @@ export default function Entrainement() {
       {recent.length === 0 && (
         <Card>
           <Row style={{ flexWrap: 'nowrap', gap: 14 }}>
-            <Glyph name="barbell" size={56} color={t.faint} dim={t.border} />
+            <Glyph name="uruz" size={56} color={t.faint} dim={t.border} />
             <Body muted style={{ flex: 1 }}>Aucune séance encore. La première suggestion part de tes dernières charges notées.</Body>
           </Row>
         </Card>

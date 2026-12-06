@@ -65,7 +65,7 @@ export default function Today() {
   const dateTitle = formatDate(today).replace(/ \d{4}$/, '');
 
   return (
-    <Screen hero={<Hero glyph="sigil" kicker={weekdayName(today)} title={dateTitle} />}>
+    <Screen hero={<Hero glyph="olympe" kicker={weekdayName(today)} title={dateTitle} />}>
       {wd === 0 && (
         <Banner tone="accent" icon="stats-chart-outline">Dimanche : ton bilan de la semaine est prêt dans l’onglet Bilan.</Banner>
       )}

@@ -67,7 +67,7 @@ Contrastes mesurés (WCAG 2.1, seuil 4,5:1 pour le texte, 3:1 pour les composant
 | Hiérarchie focale centrale | Le conseil de progression est dans la carte de l'exercice en cours, juste au-dessus de la saisie |
 | Double encodage | Chaque couleur d'état a son icône ou son mot : ▲ / ▼, flèches des conseils, coche des séries, « Record », « En pause (coude) », « Repos terminé » |
 
-En-tête d'onglet : grille structurelle acier qui s'efface sous le titre, symbole d'Olympe au cyan (fixe, sans rotation), rail segmenté. Pas de braises (elles restent la marque d'Eternal).
+En-tête d'onglet : grille structurelle acier qui s'efface sous le titre, rune de l'onglet au cyan dans son cadran (fixe, sans rotation ; runes décrites dans `docs/DA_ETERNAL.md`), rail segmenté. Pas de braises (elles restent la marque d'Eternal).
 
 ## Non repris (et pourquoi)
 

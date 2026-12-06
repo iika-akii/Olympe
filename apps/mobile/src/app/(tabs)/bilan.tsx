@@ -51,7 +51,7 @@ export default function Bilan() {
   })();
 
   return (
-    <Screen hero={<Hero glyph="reticle" kicker={ongoing ? 'Semaine en cours' : 'Fin de semaine'} title="Bilan" />}>
+    <Screen hero={<Hero glyph="dagaz" kicker={ongoing ? 'Semaine en cours' : 'Fin de semaine'} title="Bilan" />}>
       <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Semaine précédente" hitSlop={8} onPress={() => setStart((x) => addDays(x, -7))} style={styles.nav}>
           <Ionicons name="chevron-back" size={22} color={t.accent} />

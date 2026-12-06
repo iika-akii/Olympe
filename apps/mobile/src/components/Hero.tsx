@@ -14,7 +14,7 @@ import { RavenScene } from './RavenScene';
 import { Glyph, type GlyphName } from './Sigil';
 
 /** Symbole d'en-tête par défaut quand la direction n'a pas d'image (Eternal). */
-const GLYPH_OF: Record<EngravingName, GlyphName> = { adam: 'sigil', hercule: 'barbell', forge: 'forge', bacchus: 'wave', ange: 'sigil', phaeton: 'sigil' };
+const GLYPH_OF: Record<EngravingName, GlyphName> = { adam: 'olympe', hercule: 'uruz', forge: 'kenaz', bacchus: 'jera', ange: 'olympe', phaeton: 'olympe' };
 
 export type { EngravingName };
 
