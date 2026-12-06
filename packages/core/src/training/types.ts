@@ -43,19 +43,61 @@ export interface Exercise {
 /** Une série : charge et répétitions (ou secondes). `repsOther` : second côté d'un exercice unilatéral. */
 export interface SetPerf { loadKg: number; reps: number; repsOther?: number }
 
+/**
+ * Méthode de progression d'une ligne du programme (feuille « Progression » du programme, 6/12/2026).
+ * - `double` : double progression ; toutes les séries au haut de la fourchette → plus petit palier.
+ * - `top-backoff` : une série lourde (top set) puis des back-offs à −10 % arrondis au palier ;
+ *   le top set au haut de la fourchette → +1 palier sur le top set.
+ * - `max` : séries jusqu'à l'échec ; la fourchette (8-12) sert de repère.
+ * - `seuil` : grip ; un seuil atteint (secondes, répétitions, montées) → l'action prévue.
+ */
+export type Progression =
+  | { method: 'double' }
+  | { method: 'max' }
+  | { method: 'top-backoff'; backoff: { repMin: number; repMax: number; pct: number } }
+  | {
+    method: 'seuil';
+    /** Seuil à atteindre (secondes ou répétitions selon l'exercice). */
+    threshold: number;
+    /** true : toutes les séries ; false : une seule suffit. */
+    all: boolean;
+    /** Charge ajoutée quand le seuil est atteint ; 0 : changement qui ne se chiffre pas (réglage, disques). */
+    stepKg: number;
+    /** Ce qu'on fait au seuil, en clair (« +5 kg à la ceinture »). */
+    action: string;
+  };
+
+export type ProgressionMethod = Progression['method'];
+
+export const METHOD_LABELS: Record<ProgressionMethod, string> = {
+  'top-backoff': 'Top set + back-offs',
+  double: 'Double progression',
+  max: 'Séries max',
+  seuil: 'Palier (grip)',
+};
+
 export interface TemplateExercise {
   exerciseId: string;
+  /** Nombre total de séries (top set compris pour `top-backoff`). */
   sets: number;
+  /** Fourchette visée (celle du top set pour `top-backoff`, repère pour `max`). */
   repMin: number;
   repMax: number;
-  /** Séries jusqu'à l'échec (« max ») : la fourchette sert alors de repère de progression. */
-  toFailure?: boolean;
+  /** Méthode de progression ; absente : double progression. */
+  progression?: Progression;
   /** Même lettre = exercices enchaînés en superset. */
   superset?: string;
+  /** Repos après la série (secondes), ou après le duo pour un superset. Absent : 2 min. */
+  restSec?: number;
+  /** Charge de départ du programme, pour la première séance (0 : poids du corps). */
+  startKg?: number;
   /** Dernière performance connue avant l'app, pour la première suggestion. */
   lastKnown?: SetPerf[];
   note?: string;
 }
+
+export const DEFAULT_REST_SEC = 120;
+export const methodOf = (te: Pick<TemplateExercise, 'progression'>): ProgressionMethod => te.progression?.method ?? 'double';
 
 export interface SessionTemplate {
   id: string;
@@ -63,6 +105,8 @@ export interface SessionTemplate {
   /** Jour prévu : 0 = dimanche … 6 = samedi ; null = libre. */
   weekday: number | null;
   exercises: TemplateExercise[];
+  /** Consignes de la séance (durée, sangles, cardio de fin). */
+  note?: string;
 }
 
 export interface LoggedSet extends SetPerf { exerciseId: string }

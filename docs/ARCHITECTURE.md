@@ -43,9 +43,10 @@
 | Levier calorique | **Féculents** | La collation seule ne pouvait retirer que 70 kcal |
 | Journée | 2 modèles stockés comme données ; **défaut : 3 repas** (petit-déj banane + whey 230 kcal, repas 750, collation 400) | Choix de l'utilisateur. Les plats diète sont réajustés de ~650 à ~750 kcal |
 | Logique | **Headless-first** : toute règle dans `packages/core`, fonctions pures testées | Imposé |
-| Interface | **V1 : DA « Eternal »** (noir métal, orange braise, rouge, vert armure), sans image : symboles d'instrument dessinés et animations. Apparence = direction artistique + palette ; les anciennes (Gravure et ses palettes, Doom, Raven) restent dans `theme/`, sans sélecteur visible. Aucun écran ne code une couleur ou une police en dur | Demande de l'utilisateur (6/12/2026) : couleurs de Doom Eternal, orange compris, aucun démon ; l'UI précédente faisait « vieux et générique » |
+| Interface | **V1 : deux apparences au choix** (bas de l'écran Aujourd'hui) : **Arcade** (par défaut, essai du guide « Design System & Consignes UI » fourni le 6/12/2026 : néons sémantiques, boutons trapèze, barres segmentées, cartes Codex, bandeau central) et **Eternal** (noir métal, orange braise, rouge, vert armure). Sans image : symboles dessinés et animations. Apparence = direction artistique + palette ; les anciennes (Gravure et ses palettes, Doom, Raven) restent dans `theme/`, sans sélecteur visible. Aucun écran ne code une couleur ou une police en dur | Demandes de l'utilisateur (6/12/2026) : couleurs de Doom Eternal, aucun démon ; puis « essaie un 2nd UI selon la guideline » |
 | Périmètre V1 | Aujourd'hui, Entraînement, Poids, Bilan. Cuisine, courses, recettes et plats plaisir **masqués** (code conservé, onglets `href: null`) | Demande de l'utilisateur (6/12/2026) |
-| Entraînement | Séances types et exercices en base (modifiables), séances réalisées série par série ; double progression, force estimée (Epley), séries effectives par muscle, bilan lundi → dimanche, tous dans `packages/core/src/training` | §8 du contexte |
+| Entraînement | Séances types et exercices en base (modifiables), séances réalisées série par série ; méthode de progression par ligne (top set + back-offs, double progression, séries max, paliers de grip), repos et charge de départ par ligne, garde-fou du coude, force estimée (Epley), séries effectives par muscle, bilan lundi → dimanche, tous dans `packages/core/src/training` | §8 du contexte |
+| Programme | Versionné (`PROGRAM_VERSION`) : un téléphone initialisé avec une version antérieure reçoit la nouvelle une fois (séances du programme remplacées, séances de l'utilisateur et historique gardés, exercices remplacés archivés) | Le programme v2 (Excel) remplace les notes (v1) sur un téléphone déjà installé |
 | Images | **Embarquées dans l'app**, teintées par le thème : gravures « encre seule » pour Gravure, démons ailés de Doré en clair sur la nuit, avec un halo, pour Doom, scènes de corbeaux en vectoriel pour Raven | Hors ligne, domaine public ou dessinées pour l'app ; une nouvelle palette ne demande pas de refaire les images |
 | Polices | Grenze Gotisch, Barlow, Barlow Condensed, chargées à l'exécution par `expo-font` | Seul mode compatible Expo Go |
 | Compagne | Présence saisie **repas par repas** (`PartnerMeal`), plus par jour | Un jour compte plusieurs repas ; seuls les repas cuisinés frais se partagent (7 dîners, samedi midi) |
@@ -77,10 +78,10 @@ app/            Écrans (Expo Router). Lisent les données, appellent core, asse
   seance/[id] · modele/[id] · exercice/[id]   séance en direct, séance type, fiche exercice
   recette/[id] · courses · plaisir · suivi      écrans empilés, avec barre de titre et retour
 components/
-  Hero.tsx           En-tête d'onglet : en-tête d'instrument (Eternal) ou gravure teintée (autres DA), titre
-  Sigil.tsx · fx.tsx · Chamfer.tsx    Symboles dessinés, animations (braises, pulsation, compteurs, jauges, flash de record, vibrations), plaques à coins coupés
+  Hero.tsx           En-tête d'onglet : panneau sur grille (Arcade), en-tête d'instrument (Eternal) ou gravure teintée (autres DA), titre
+  Sigil.tsx · fx.tsx · Chamfer.tsx    Symboles dessinés, animations (braises, pulsation, compteurs, jauges, flash ou bandeau de record, vibrations), plaques à coins coupés (deux sens, trapèze, dégradé, liseré, lueur)
   training.tsx · ExerciseForm.tsx     Saisie d'une série, minuteur de repos, courbe de progression, fiche d'exercice
-  ui.tsx             Primitives : Screen, Card, Title, SectionTitle, Body, Stat, Stepper, NumberField, Badge, Banner, Button, Chip, CheckBox…
+  ui.tsx             Primitives : Screen, Card, Title, SectionTitle, Body, Stat, Stepper, NumberField, Badge, Banner, Button, Chip, CheckBox, Keycap, Segments…
   MealRow · WeighInCard · WeightChart · GoalPath      composants métier, sans calcul : ils affichent un résultat de core
 theme/          palettes/ (couleurs) · directions/ (polices, échelle typographique, formes, images) · looks.ts (apparences)
                 current.tsx (LookProvider, useTheme, useDirection, text) · fonts.ts
@@ -140,6 +141,7 @@ Typé dans `packages/core/src/domain.ts`. Unités canoniques g / ml / pièce ; l
 | 4 (reste) | Import Google Takeout, bilan du dimanche, application automatique de l'ajustement au plan | |
 | 5 | Health Connect (pas, sommeil total) | |
 | **6** | Entraînement : séances types modifiables, séance du jour, saisie série par série, minuteur, double progression, records, historique et courbe par exercice, séries effectives par muscle | **Fait** (V1) |
+| **6b** | Programme v2 (fichier Excel : 6 séances dont 2 de grip) et ses quatre méthodes de progression, repos par exercice, garde-fou du coude ; 2e interface « Arcade » selon le guide fourni, au choix avec Eternal | **Fait** (V1) |
 | **4b** | Bilan de fin de semaine : poids, séances, volume par muscle, progression | **Fait** (V1) |
 
 Données nutritionnelles : valeurs **[Estimé]** à remplacer par la table **CIQUAL** (ANSES, licence ouverte), ingrédient par ingrédient (`ciqualCode`).

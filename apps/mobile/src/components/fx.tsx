@@ -1,5 +1,5 @@
 /**
- * Animations de la direction artistique Eternal (API Animated de React Native : rien à installer,
+ * Animations des directions Eternal et Arcade (API Animated de React Native : rien à installer,
  * compatible Expo Go). Elles soulignent un événement réel (une série validée, un record, un chiffre qui change),
  * jamais pour décorer une liste à lire.
  */
@@ -7,6 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useDirection, useTheme } from '../theme';
+import { Segments } from './ui';
 
 const native = Platform.OS !== 'web';
 
@@ -124,7 +125,14 @@ export function CountUp({ value, decimals = 0, suffix = '', style }: { value: nu
 }
 
 // ───────── Barre de jauge : se remplit depuis la gauche, avec un léger décalage selon son rang.
-export function Gauge({ ratio, color, track, height = 8, delay = 0 }: { ratio: number; color: string; track: string; height?: number; delay?: number }) {
+export function Gauge({ ratio, color, track, height = 8, delay = 0, segments = 20 }: { ratio: number; color: string; track: string; height?: number; delay?: number; segments?: number }) {
+  const d = useDirection();
+  // Arcade : barre segmentée, un cran par unité, remplie sans transition.
+  if (d.shape.tactical) return <Segments total={segments} filled={Math.round(Math.max(0, Math.min(1, ratio)) * segments)} color={color} height={height} />;
+  return <SmoothGauge ratio={ratio} color={color} track={track} height={height} delay={delay} />;
+}
+
+function SmoothGauge({ ratio, color, track, height, delay }: { ratio: number; color: string; track: string; height: number; delay: number }) {
   const reduced = useReducedMotion();
   const v = useRef(new Animated.Value(reduced ? ratio : 0)).current;
   useEffect(() => {
@@ -162,12 +170,27 @@ export function FxProvider({ children }: { children: ReactNode }) {
     ]).start(() => setMsg(null));
   }, [reduced, v]);
   const api = useMemo<FxApi>(() => ({ record: (a, b) => play('record', a, b), done: (a, b) => play('done', a, b) }), [play]);
-  const color = msg?.kind === 'record' ? t.success : t.accent;
+  const color = msg?.kind === 'record' ? t.success : d.shape.tactical ? t.info : t.accent;
 
   return (
     <FxContext.Provider value={api}>
       {children}
-      {msg && (
+      {msg && d.shape.tactical && (
+        // Arcade : bandeau central (64 px au plus), ancré à 15 % sous le centre, encadré de filets néon.
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: v.interpolate({ inputRange: [0, 1, 2], outputRange: [0, 1, 0] }) }]}>
+          <Animated.View style={[styles.band, { borderColor: color, transform: [{ scaleX: v.interpolate({ inputRange: [0, 1, 2], outputRange: [0.6, 1, 1] }) }] }]}>
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: msg.kind === 'record' ? t.successSoft : t.infoSoft, opacity: 0.92 }]} />
+            <View style={[styles.bandTag, { borderColor: color }]}>
+              <Text style={[d.type.badge, { color }]}>{msg.kind === 'record' ? 'Record' : 'Validé'}</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text numberOfLines={1} style={[d.type.heading, { color: t.text, fontSize: 19, lineHeight: 22 }]}>{msg.title}</Text>
+              {msg.detail ? <Text numberOfLines={1} style={[d.type.number, { color, fontSize: 13, lineHeight: 17 }]}>{msg.detail}</Text> : null}
+            </View>
+          </Animated.View>
+        </Animated.View>
+      )}
+      {msg && !d.shape.tactical && (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.flash, { opacity: v.interpolate({ inputRange: [0, 1, 2], outputRange: [0, 1, 0] }) }]}>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: color, opacity: 0.14 }]} />
           <Animated.View style={{ alignItems: 'center', gap: 6, transform: [{ scale: v.interpolate({ inputRange: [0, 1, 2], outputRange: [1.8, 1, 0.92] }) }] }}>
@@ -186,4 +209,6 @@ export function FxProvider({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   flash: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   flashTag: { paddingHorizontal: 12, paddingVertical: 4 },
+  band: { position: 'absolute', left: 0, right: 0, top: '65%', marginTop: -32, height: 64, borderTopWidth: 1, borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, overflow: 'hidden' },
+  bandTag: { borderWidth: 1, paddingHorizontal: 8, paddingVertical: 3 },
 });

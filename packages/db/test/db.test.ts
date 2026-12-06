@@ -88,6 +88,18 @@ describe('suivi', () => {
     expect(repos.settings.getLook()).toBeNull();
     repos.settings.setLook('raven');
     expect(repos.settings.getLook()).toBe('raven');
+    expect(repos.settings.getAppearance()).toBeNull(); // clé distincte : l'essai Arcade part de zéro
+    repos.settings.setAppearance('arcade');
+    expect(repos.settings.getAppearance()).toBe('arcade');
+  });
+
+  it('pause du coude : enregistrée, relue, levée', () => {
+    const { repos } = setup();
+    expect(repos.settings.getElbowPause()).toBeNull();
+    repos.settings.setElbowPause({ since: '2026-12-09', level: 1 });
+    expect(repos.settings.getElbowPause()).toEqual({ since: '2026-12-09', level: 1 });
+    repos.settings.setElbowPause(null);
+    expect(repos.settings.getElbowPause()).toBeNull();
   });
 });
 

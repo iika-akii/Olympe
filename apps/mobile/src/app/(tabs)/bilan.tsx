@@ -11,7 +11,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CountUp, Gauge } from '../../components/fx';
 import { Hero } from '../../components/Hero';
 import { TrendTag } from '../../components/training';
-import { Body, Card, Row, Screen, SectionTitle } from '../../components/ui';
+import { Body, Card, Row, Screen, SectionTitle, Segments } from '../../components/ui';
 import { useData } from '../../data/store';
 import { useTraining } from '../../data/training';
 import { useDirection, useTheme } from '../../theme';
@@ -84,11 +84,7 @@ export default function Bilan() {
             <CountUp value={r.sessions.done} style={[d.type.statValue, { color: t.text }]} />
             <Text style={[d.type.small, { color: t.muted }]}>/ {r.sessions.planned}</Text>
           </Row>
-          <View style={styles.segments}>
-            {Array.from({ length: Math.max(r.sessions.planned, r.sessions.done) }, (_, i) => (
-              <View key={i} style={[styles.segment, { backgroundColor: i < r.sessions.done ? t.accent : t.raised }]} />
-            ))}
-          </View>
+          <Segments total={Math.max(r.sessions.planned, r.sessions.done)} filled={r.sessions.done} color={t.accent} label={`${r.sessions.done} séances sur ${r.sessions.planned}`} />
         </Card>
         <Card style={styles.cell}>
           <Text style={[d.type.label, { color: t.muted }]}>Séries effectives</Text>
@@ -107,7 +103,7 @@ export default function Bilan() {
         {r.volume.length === 0 && <Body muted>Aucune série cette semaine.</Body>}
         {r.volume.map((v, i) => {
           const zone = volumeZone(v.sets);
-          const color = zone === 'cible' ? t.success : zone === 'haut' ? t.danger : t.accent;
+          const color = zone === 'cible' ? t.success : zone === 'haut' ? t.danger : t.warn;
           return (
             <View key={v.muscle} style={{ gap: 4 }}>
               <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
@@ -116,7 +112,7 @@ export default function Bilan() {
                   <Text style={{ color }}>{formatNumber(v.sets)}</Text> série{v.sets > 1 ? 's' : ''} · sem. préc. {formatNumber(v.prevSets)}
                 </Text>
               </Row>
-              <Gauge ratio={v.sets / GAUGE_MAX} color={color} track={t.raised} delay={i * 60} />
+              <Gauge ratio={v.sets / GAUGE_MAX} color={color} track={t.raised} delay={i * 60} segments={GAUGE_MAX} />
             </View>
           );
         })}
@@ -152,6 +148,4 @@ const styles = StyleSheet.create({
   nav: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { flexBasis: '47%', flexGrow: 1, gap: 4 },
-  segments: { flexDirection: 'row', gap: 4, marginTop: 4 },
-  segment: { flex: 1, height: 6 },
 });

@@ -1,10 +1,10 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Fragment, useCallback, useEffect } from 'react';
+import { Fragment, useCallback } from 'react';
 import { FxProvider } from '../components/fx';
 import { Splash } from '../components/Splash';
 import { DataProvider, useData } from '../data/store';
-import { LOCKED_LOOK, LookProvider, startupLook, useAppFonts, useDirection, useLookChoice, useTheme, type LookId } from '../theme';
+import { LookProvider, isV1Look, startupLook, useAppFonts, useDirection, useLookChoice, useTheme, type LookId } from '../theme';
 
 export default function RootLayout() {
   const fontsReady = useAppFonts();
@@ -17,16 +17,13 @@ export default function RootLayout() {
 }
 
 /**
- * L'apparence est mémorisée dans la base. En V1 elle est imposée (Eternal) : un choix fait avant la V1
- * est remplacé, sinon le téléphone rouvrirait l'ancienne apparence sans moyen d'en changer.
+ * L'apparence est mémorisée dans la base. En V1, deux choix (Arcade, Eternal), sous une clé à part :
+ * un choix fait avant (Gravure, Doom, Raven, ou Eternal imposée) est ignoré et le téléphone ouvre Arcade.
  */
 function SavedLook() {
   const { repos } = useData();
-  const save = useCallback((id: LookId) => repos.settings.setLook(id), [repos]);
-  const saved = repos.settings.getLook();
-  useEffect(() => {
-    if (LOCKED_LOOK && saved !== LOCKED_LOOK) repos.settings.setLook(LOCKED_LOOK);
-  }, [repos, saved]);
+  const save = useCallback((id: LookId) => { if (isV1Look(id)) repos.settings.setAppearance(id); }, [repos]);
+  const saved = repos.settings.getAppearance();
   return (
     <LookProvider initial={startupLook(saved)} onChange={save}>
       <FxProvider>

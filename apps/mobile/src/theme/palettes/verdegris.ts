@@ -2,7 +2,7 @@
  * Gravure « vert-de-gris » (claire) : le papier et l'encre de Gravure, le rouge remplacé par la patine du cuivre.
  * Trois couleurs : papier (dominant), encre, vert-de-gris. Contrastes : docs/PROPOSITIONS_COULEURS.md.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 import { palette as gravure } from './gravure';
 
 export const palette = {
@@ -12,7 +12,7 @@ export const palette = {
   vertPale: '#DCE8E3',
 } as const;
 
-export const verdegris: Theme = {
+export const verdegris: PaletteTheme = {
   scheme: 'light',
   bg: palette.papier, card: palette.papierClair, raised: palette.papierOmbre,
   text: palette.encre, muted: palette.encreVoile, faint: palette.encrePale,

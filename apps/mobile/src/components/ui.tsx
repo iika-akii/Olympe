@@ -3,8 +3,9 @@
  * Les écrans n'écrivent ni couleur ni police en dur.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ComponentProps, ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import Svg, { Polygon } from 'react-native-svg';
 import { TOUCH, text, useDirection, useTheme, type Theme } from '../theme';
 import { Chamfer } from './Chamfer';
 import { Ornament } from './Ornament';
@@ -24,17 +25,43 @@ export function Screen({ children, hero }: { children: ReactNode; hero?: ReactNo
   );
 }
 
-/** `tone` : couleur de la bordure quand la carte demande l'attention ou concerne la compagne. */
+export type CardTone = 'accent' | 'partner' | 'info' | 'success' | 'warn' | 'danger';
+
+/** Couleur d'une catégorie : bordure (Eternal) ou liseré de 4 px (Arcade). */
+export function toneColor(t: Theme, tone: CardTone): string {
+  switch (tone) {
+    case 'accent': return t.accent;
+    case 'partner': return t.partner;
+    case 'info': return t.info;
+    case 'success': return t.success;
+    case 'warn': return t.warn;
+    case 'danger': return t.danger;
+  }
+}
+
+/**
+ * Carte. `tone` : catégorie (sélection, information, réussite, alerte). Eternal : bordure de la couleur
+ * quand la carte demande l'attention. Arcade (carte « Codex ») : liseré vertical de 4 px à gauche, cyan par défaut.
+ */
 export function Card({
   children, style, onPress, tone,
-}: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; tone?: 'accent' | 'partner' }) {
+}: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; tone?: CardTone }) {
   const t = useTheme();
-  const borderColor = tone === 'partner' ? t.partner : tone === 'accent' ? t.accent : t.border;
   const d = useDirection();
+  const borderColor = tone && tone !== 'info' ? toneColor(t, tone) : t.border;
   if (d.shape.chamfer) {
+    const tactical = !!d.shape.tactical;
     // Plaque à coins coupés : le fond est dessiné, la bordure suit la découpe.
     const plate = (pressed: boolean) => (
-      <Chamfer cut={d.shape.chamfer!} fill={pressed ? t.raised : t.card} stroke={borderColor} notch={tone === 'accent' ? t.accent : t.borderStrong} style={[styles.card, style]}>
+      <Chamfer
+        cut={d.shape.chamfer!}
+        corners={d.shape.chamferCorners}
+        fill={pressed ? t.raised : t.card}
+        stroke={tactical ? (tone === 'accent' ? t.accent : t.border) : borderColor}
+        notch={tactical ? undefined : tone === 'accent' ? t.accent : t.borderStrong}
+        bar={tactical ? toneColor(t, tone ?? 'info') : undefined}
+        style={[styles.card, tactical && styles.cardTactical, style]}
+      >
         {children}
       </Chamfer>
     );
@@ -75,14 +102,27 @@ export function Body({ children, muted, bold, style }: { children: ReactNode; mu
   return <Text style={[bold ? d.type.strong : d.type.body, { color: muted ? t.muted : t.text }, style]}>{children}</Text>;
 }
 
-export type Tone = 'accent' | 'partner' | 'warn' | 'danger' | 'muted';
+export type Tone = 'accent' | 'partner' | 'warn' | 'danger' | 'muted' | 'info' | 'success';
 function toneColors(t: Theme, tone: Tone) {
   switch (tone) {
-    case 'accent': return { fg: t.accentDeep, bg: t.accentSoft };
+    case 'accent': case 'info': return { fg: t.accentDeep, bg: t.accentSoft };
     case 'partner': return { fg: t.onInk, bg: t.ink };
     case 'warn': return { fg: t.accentDeep, bg: t.warnSoft };
     case 'danger': return { fg: t.accentDeep, bg: t.dangerSoft };
+    case 'success': return { fg: t.success, bg: t.successSoft };
     case 'muted': return { fg: t.muted, bg: t.raised };
+  }
+}
+/** Arcade : chaque catégorie a son néon (liseré, icône) sur un fond sombre teinté ; le texte reste clair. */
+function tacticalTone(t: Theme, tone: Tone) {
+  switch (tone) {
+    case 'accent': return { line: t.accent, bg: t.accentSoft };
+    case 'partner': return { line: t.partner, bg: t.partnerSoft };
+    case 'warn': return { line: t.warn, bg: t.warnSoft };
+    case 'danger': return { line: t.danger, bg: t.dangerSoft };
+    case 'success': return { line: t.success, bg: t.successSoft };
+    case 'info': return { line: t.info, bg: t.infoSoft };
+    case 'muted': return { line: t.muted, bg: t.raised };
   }
 }
 
@@ -97,12 +137,70 @@ export function Badge({ label, tone = 'muted' }: { label: string; tone?: Tone })
 }
 
 export function Banner({ children, tone = 'warn', icon = 'alert-circle-outline' }: { children: ReactNode; tone?: Tone; icon?: IconName }) {
-  const c = toneColors(useTheme(), tone);
+  const t = useTheme();
   const d = useDirection();
+  if (d.shape.tactical) {
+    const c = tacticalTone(t, tone);
+    return (
+      <View style={[styles.banner, { backgroundColor: c.bg, borderLeftColor: c.line, borderLeftWidth: 4 }]}>
+        <Ionicons name={icon} size={18} color={c.line} style={{ marginTop: 1 }} />
+        <Text style={[d.type.banner, styles.bannerText, { color: t.text }]}>{children}</Text>
+      </View>
+    );
+  }
+  const c = toneColors(t, tone);
   return (
     <View style={[styles.banner, { backgroundColor: c.bg, borderLeftColor: c.fg, borderRadius: d.shape.sm }]}>
       <Ionicons name={icon} size={18} color={c.fg} style={{ marginTop: 2 }} />
       <Text style={[d.type.banner, styles.bannerText, { color: c.fg }]}>{children}</Text>
+    </View>
+  );
+}
+
+/** Touche (Arcade : badge de raccourci) : petit carré à filet, lettrage condensé en capitales. */
+export function Keycap({ label, tone }: { label: string; tone?: 'accent' | 'success' }) {
+  const t = useTheme();
+  const d = useDirection();
+  const color = tone === 'accent' ? t.accent : tone === 'success' ? t.success : t.muted;
+  return (
+    <View style={[styles.keycap, { borderColor: color, borderRadius: d.shape.sm }]}>
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: t.border, opacity: 0.4 }]} />
+      <Text style={[d.type.badge, { color, letterSpacing: 0.6 }]}>{label}</Text>
+    </View>
+  );
+}
+
+/**
+ * Barre segmentée : un cran par unité (séance, série, palier), remplie de gauche à droite.
+ * Arcade : parallélogrammes inclinés, sans transition. Eternal : blocs droits.
+ */
+export function Segments({ total, filled, color, height = 7, label }: { total: number; filled: number; color?: string; height?: number; label?: string }) {
+  const t = useTheme();
+  const d = useDirection();
+  const [w, setW] = useState(0);
+  const fill = color ?? t.accent;
+  const n = Math.max(1, Math.round(total));
+  const a11y = { accessible: true, accessibilityLabel: label ?? `${Math.round(filled)} sur ${n}` };
+  if (!d.shape.tactical) {
+    return (
+      <View style={styles.segments} {...a11y}>
+        {Array.from({ length: n }, (_, i) => <View key={i} style={[styles.segment, { height, backgroundColor: i < filled ? fill : t.raised }]} />)}
+      </View>
+    );
+  }
+  const gap = 3;
+  const skew = Math.round(height * 0.8);
+  const sw = w > 0 ? (w - skew - gap * (n - 1)) / n : 0;
+  return (
+    <View style={{ height }} onLayout={(e) => setW(e.nativeEvent.layout.width)} {...a11y}>
+      {sw > 0 && (
+        <Svg width={w} height={height}>
+          {Array.from({ length: n }, (_, i) => {
+            const x = i * (sw + gap);
+            return <Polygon key={i} points={`${x + skew},0 ${x + sw + skew},0 ${x + sw},${height} ${x},${height}`} fill={i < filled ? fill : t.raised} />;
+          })}
+        </Svg>
+      )}
     </View>
   );
 }
@@ -114,6 +212,29 @@ export function Button({
   const d = useDirection();
   const fg = variant === 'primary' ? t.onInk : variant === 'danger' ? t.danger : t.text;
   const border = variant === 'danger' ? t.danger : t.ink;
+  if (d.shape.tactical) {
+    // Bouton trapèze : au repos olive à filet ambre atténué ; action principale en dégradé ambre à 135° ;
+    // pressé : décalage de 2 px vers la droite et lueur de 4 px sur les bords.
+    return (
+      <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress} style={disabled ? styles.disabled : undefined}>
+        {({ pressed }) => (
+          <Chamfer
+            cut={11}
+            corners="top"
+            fill={variant === 'primary' ? t.ink : variant === 'danger' ? t.dangerSoft : t.raised}
+            gradient={variant === 'primary' ? [t.ink, t.warn] : undefined}
+            stroke={variant === 'primary' ? undefined : border}
+            strokeOpacity={variant === 'secondary' ? 0.55 : 1}
+            glow={pressed ? (variant === 'primary' ? t.accentDeep : border) : undefined}
+            style={[styles.button, pressed && styles.shift]}
+          >
+            {icon && <Ionicons name={icon} size={18} color={fg} />}
+            <Text style={[d.type.button, { color: fg }]}>{label}</Text>
+          </Chamfer>
+        )}
+      </Pressable>
+    );
+  }
   if (d.shape.chamfer) {
     const cut = Math.round(d.shape.chamfer * 0.8);
     return (
@@ -148,6 +269,25 @@ export function Chip({
 }: { label: string; selected: boolean; onPress: () => void; tone?: 'accent' | 'partner'; disabled?: boolean; grow?: boolean }) {
   const t = useTheme();
   const d = useDirection();
+  if (d.shape.tactical) {
+    // Sélection active : aplat en dégradé ambre, texte sombre ; au repos : filet, texte clair.
+    return (
+      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: selected, disabled: !!disabled }} disabled={disabled} onPress={onPress} style={grow ? { flex: 1 } : undefined}>
+        {({ pressed }) => (
+          <Chamfer
+            cut={7}
+            corners="tr-bl"
+            fill={selected ? t.ink : 'transparent'}
+            gradient={selected ? [t.ink, t.warn] : undefined}
+            stroke={selected ? undefined : disabled ? t.border : t.borderStrong}
+            style={[styles.chip, styles.chipTactical, pressed && styles.shift]}
+          >
+            <Text style={[d.type.chip, { color: selected ? t.onInk : disabled ? t.faint : t.text }]}>{label}</Text>
+          </Chamfer>
+        )}
+      </Pressable>
+    );
+  }
   const solid = tone === 'partner';
   const border = disabled ? t.border : selected ? (solid ? t.ink : t.accent) : t.borderStrong;
   const bg = disabled ? 'transparent' : selected ? (solid ? t.ink : t.accentSoft) : 'transparent';
@@ -271,6 +411,12 @@ export function Divider() {
 const styles = StyleSheet.create({
   screen: { padding: 16, paddingBottom: 56, gap: 14 },
   card: { padding: 14, gap: 10 },
+  cardTactical: { paddingLeft: 18 },
+  shift: { transform: [{ translateX: 2 }] },
+  chipTactical: { borderWidth: 0, alignItems: 'center' },
+  keycap: { minWidth: 24, height: 24, paddingHorizontal: 5, borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  segments: { flexDirection: 'row', gap: 4 },
+  segment: { flex: 1 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
   sectionLine: { flex: 1, height: 1 },
   badge: { paddingHorizontal: 7, paddingVertical: 2, alignSelf: 'flex-start' },

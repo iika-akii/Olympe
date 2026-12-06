@@ -2,7 +2,7 @@
  * « Gravure » : un livre de mythologie gravé, encre noire sur papier, rehauts de rouge.
  * Trois couleurs : le papier (dominant), l'encre, le rouge sang. Voir docs/DIRECTION_ARTISTIQUE.md.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 
 /** Les trois couleurs et leurs nuances. Les noms décrivent la matière, jamais l'usage. */
 export const palette = {
@@ -21,7 +21,7 @@ export const palette = {
   sangPale: '#F2DCD9',
 } as const;
 
-export const gravure: Theme = {
+export const gravure: PaletteTheme = {
   scheme: 'light',
   bg: palette.papier, card: palette.papierClair, raised: palette.papierOmbre,
   text: palette.encre, muted: palette.encreVoile, faint: palette.encrePale,

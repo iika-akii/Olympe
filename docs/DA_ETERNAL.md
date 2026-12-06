@@ -80,19 +80,13 @@ API Animated de React Native : rien à installer, compatible Expo Go. Toutes res
 
 La cuisine (repas, courses, recettes, plats plaisir) est masquée, pas supprimée.
 
-## Hypothèses à vérifier
+## Programme
 
-- Jours des séances : Upper A lundi, Lower A mercredi, Upper B jeudi, Lower B vendredi.
-- « SP 2x max » : séries jusqu'à l'échec avec un repère de progression à 8-12 répétitions.
-- Farmer walk : compté en secondes, repère 30-60 s.
-- Rowing d'Upper B : 3 × 10 à 70 kg (la note « @80 10/11 » est gardée en commentaire).
-- Pas de charge : barre et machines 2,5 kg, haltères 2 kg.
-
-Tout se corrige dans l'app (séance type, fiche exercice).
+Le programme vient du fichier « Programme muscu + grip » (6/12/2026) : voir `docs/CONTEXTE_UTILISATEUR.md` §8 et `docs/DA_ARCADE.md` (méthodes de progression). Tout se corrige dans l'app (séance type, fiche exercice).
 
 ## Limites
 
-- L'apparence est imposée en V1 (`LOCKED_LOOK` dans `theme/looks.ts`) : un téléphone qui avait choisi Gravure, Doom ou Raven avant la V1 repasse en Eternal au démarrage (corrigé le 6/12/2026 après une mise à jour restée en Raven).
+- Depuis l'essai Arcade (6/12/2026), Eternal se choisit en bas de l'écran Aujourd'hui (clé `apparence` dans la base, distincte de l'ancienne clé `look` : un téléphone resté sur Gravure, Doom ou Raven ne les rouvre pas).
 
 - Rendu vérifié sur l'export web (412 × 915) ; l'APK reste à essayer sur le téléphone.
 - Dans le navigateur, la base SQLite tourne dans un worker et ses appels synchrones échouent parfois : un écran peut rester vide jusqu'au rechargement. Ce n'est pas le cas sur Android, où l'accès est vraiment synchrone.

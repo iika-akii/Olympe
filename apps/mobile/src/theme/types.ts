@@ -15,7 +15,14 @@ export interface Theme {
   danger: string; dangerSoft: string;
   /** Réussite : record, poids qui baisse, objectif tenu. Reprend le rehaut là où la palette n'a pas de vert. */
   success: string; successSoft: string;
+  /** Information primaire (donnée neutre : poids, courbes). Reprend le rehaut là où la palette n'a pas de cyan. */
+  info: string; infoSoft: string;
+  /** Recharge terminée : fin du repos. Reprend la réussite là où la palette n'a pas de lime. */
+  energy: string;
 }
+
+/** Une palette peut omettre les rôles ajoutés pour Arcade ; ils reprennent alors le rehaut et la réussite. */
+export type PaletteTheme = Omit<Theme, 'info' | 'infoSoft' | 'energy'> & Partial<Pick<Theme, 'info' | 'infoSoft' | 'energy'>>;
 
 /** Rôles typographiques. Chaque direction artistique donne un style complet pour chacun. */
 export type TypeRole =
@@ -38,6 +45,13 @@ export interface Shape {
   sectionLine: ViewStyle;
   /** Coins coupés des cartes (px), 0 : rectangle. */
   chamfer?: number;
+  /** Coins coupés : haut-gauche et bas-droite (Eternal), ou haut-droite et bas-gauche (Arcade). */
+  chamferCorners?: 'tl-br' | 'tr-bl';
+  /**
+   * Composants du guide Arcade : boutons trapèze en dégradé, liseré de catégorie des cartes (4 px),
+   * barres segmentées en parallélogrammes, touches, bandeau d'alerte central.
+   */
+  tactical?: boolean;
 }
 
 /** Scènes vectorielles de Raven (components/RavenScene.tsx). */
@@ -58,7 +72,7 @@ export interface FontFamily {
   files: { path: number; weight: number; style: 'normal' | 'italic' }[];
 }
 
-export type DirectionName = 'gravure' | 'doom' | 'raven' | 'eternal';
+export type DirectionName = 'gravure' | 'doom' | 'raven' | 'eternal' | 'arcade';
 
 /** Une direction artistique : tout le visuel sauf la couleur, qui vient d'une palette. */
 export interface Direction {
@@ -69,9 +83,9 @@ export interface Direction {
   type: TypeScale;
   shape: Shape;
   /** Puce des titres de section. */
-  ornament: 'quadrilobe' | 'crane' | 'plume' | 'chevron';
+  ornament: 'quadrilobe' | 'crane' | 'plume' | 'chevron' | 'bloc';
   /** Mise en page de l'en-tête d'onglet. */
-  hero: 'gravure' | 'doom' | 'raven' | 'eternal';
+  hero: 'gravure' | 'doom' | 'raven' | 'eternal' | 'arcade';
   /** null : la direction n'a pas d'image (en-têtes et écran d'attente dessinés). */
   images: Record<EngravingName, HeroImage> | null;
   /** Mention des sources, affichée dans Profil. */

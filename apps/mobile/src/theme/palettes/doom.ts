@@ -3,7 +3,7 @@
  * Trois couleurs : l'acier (dominant, du presque noir à l'acier poli du texte), le vert armure, le rouge.
  * Pas d'orange, volontairement. Contrastes mesurés : docs/PROPOSITIONS_COULEURS.md.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 
 export const palette = {
   // Acier : la couleur dominante. Du métal brut au métal poli.
@@ -23,7 +23,7 @@ export const palette = {
   rougeOmbre: '#3A1419', // fond doux
 } as const;
 
-export const doom: Theme = {
+export const doom: PaletteTheme = {
   scheme: 'dark',
   bg: palette.acier, card: palette.acierCarte, raised: palette.acierPresse,
   text: palette.acierPoli, muted: palette.acierVoile, faint: palette.acierTerne,

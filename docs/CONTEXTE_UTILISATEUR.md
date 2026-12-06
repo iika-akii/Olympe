@@ -188,19 +188,35 @@ Valeurs par portion utilisateur. Toutes **[Estimé]** ±10 %.
 
 | Paramètre | Valeur | Statut |
 |---|---|---|
-| Split | Upper / lower, 4 séances par semaine | Certain |
-| Jours | Lundi, mercredi, jeudi, vendredi | Certain |
+| Split | Upper / lower (4 séances) + 2 séances grip et abdos (G1 lourde, G2 modérée) : programme du 6/12/2026 | Certain |
+| Jours | Lundi Upper A, mardi Lower A, mercredi G2, jeudi Upper B, vendredi Lower B, samedi G1, dimanche repos complet (feuille « Semaine ») | Certain |
 | Créneau | 6h00-7h20, échauffement compris (durée max 1h20) | Certain |
 | Format | Supersets antagonistes ; 3 séries sur les gros mouvements ; durée visée 60-65 min | Certain |
-| Repos | 2 min, **chronométrés** (minuteur intégré à l'app) | Certain |
-| Progression | Double progression | Certain |
-| Finishers | Avant-bras et abdos (2-3 exercices) en fin de séance | Certain |
-| Jours de repos | Salle légère le matin : abdos courts et marche inclinée | Certain |
+| Repos | Par exercice, **chronométrés** (colonne « Repos » : 1 à 3 min ; après le duo pour un superset) | Certain |
+| Progression | Par ligne de programme : top set + back-offs (−10 %, arrondi à 2,5 kg), double progression, séries max, paliers de grip (feuille « Progression », détail ci-dessous) | Certain |
+| Grip et abdos | G2 modérée (24 h avant les tirages d'Upper B), G1 lourde (48 h avant les tirages du lundi), chacune finie par 20 à 25 min de marche inclinée | Certain |
+| Sangles | Rowing, tirages et RDL sans sangles ; sangles sur la dernière série seulement si la prise lâche | Certain |
 | Matériel à la maison | Élastiques uniquement | Certain |
-| Liste exacte des exercices, séries, répétitions | Fournie le 6/12/2026 (Upper A/B, Lower A/B) : seed `packages/core/src/seed/training.ts`, modifiable dans l'app | Certain |
+| Liste exacte des exercices, séries, répétitions, charges de départ | Fichier « Programme muscu + grip » du 6/12/2026 (version 2 du programme, remplace les notes) : seed `packages/core/src/seed/training.ts`, modifiable dans l'app | Certain |
 | Volume | Séries effectives par muscle : 1 pour le principal, 0,5 pour les secondaires | Certain |
-| Jours des séances | Upper A lundi, Lower A mercredi, Upper B jeudi, Lower B vendredi | Supposé (modifiable) |
+| Charge du rowing d'Upper B | 75 kg au départ (70 et 80 notés) | **À confirmer** (modifiable dans l'app) |
+| Charges « à tester » | Curl inversé (~20 kg), Pallof press, face pull corde, gripper, curls poignet, crunch poulie : à trouver à la première séance | Certain |
 | Objectif abdos | Esthétique (la visibilité dépend du taux de masse grasse, pas du volume d'abdos) | Certain |
+
+Règles de progression (feuille « Progression ») :
+
+| Méthode | Déclencheur | Action | Si ça coince |
+|---|---|---|---|
+| Top set + back-offs | Top set au haut de la fourchette | +2,5 kg sur le top set ; back-offs recalculés (−10 %, arrondi à 2,5 kg) | Top set 2 reps ou plus sous le bas : palier précédent |
+| Double progression | Toutes les séries au haut de la fourchette | Plus petit palier disponible | 1re série 2 reps ou plus sous le bas : saut trop gros, palier précédent |
+| Séries max | 12 reps sur toutes les séries | Plus petit palier | Moins de 8 reps : un palier en dessous (lu sur la 1re série, hypothèse) |
+| Farmer walk | 4 × 30 s sans lâcher | +2,5 kg par main | Lâché avant 20 s : garder la charge |
+| Suspension | 60 s tenues | +5 kg à la ceinture, retour vers 30 s | |
+| Gripper | Plus de 15 reps | Réglage plus dur | |
+| Pince disques | 60 s tenues | Disques plus lourds ou plus épais | |
+| Wrist roller | 3 montées propres | +2,5 kg | |
+| Toutes | Douleur au coude jusqu'au lendemain | G2 supprimée 2 semaines | Persiste avec G1 seule : G1 coupée aussi, consulter |
+| Toutes | Déficit calorique | Pas de montée forcée au prix des reps | Une force qui stagne en perte de poids est normale |
 
 Fonctions attendues : séance du jour, saisie charge × reps par série, suggestion de progression (double progression), minuteur de repos, historique par exercice, plan B si un poste est occupé (on abandonne le superset). Les séances types s'ajoutent, se modifient et se suppriment dans l'app (demande du 6/12/2026).
 
@@ -212,7 +228,7 @@ Bilan **chaque dimanche** :
 - Moyenne des 7 pesées du matin à jeun
 - Nombre moyen de pas
 - Sommeil moyen
-- Séances faites sur 4
+- Séances faites sur 6
 - Nombre de repas hors plan
 
 L'app affiche la tendance et applique les règles du §2. Pas de réaction aux variations d'un jour sur l'autre.

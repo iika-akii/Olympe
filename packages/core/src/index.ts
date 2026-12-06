@@ -20,4 +20,5 @@ export * from './training/types';
 export * from './training/volume';
 export * from './training/progression';
 export * from './training/report';
-export { EXERCISES, SESSION_TEMPLATES } from './seed/training';
+export * from './training/coude';
+export { EXERCISES, OBSOLETE_EXERCISES, PROGRAM_VERSION, SESSION_TEMPLATES } from './seed/training';

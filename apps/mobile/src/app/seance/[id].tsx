@@ -1,24 +1,33 @@
 /**
- * Séance en cours (ou à corriger) : exercice par exercice, la suggestion de double progression,
- * la saisie série par série, le minuteur de repos, les records. Chaque série validée est enregistrée tout de suite.
+ * Séance en cours (ou à corriger) : exercice par exercice, la suggestion selon la méthode de la ligne
+ * (top set + back-offs, double progression, séries max, palier de grip), la saisie série par série,
+ * le minuteur de repos propre à chaque exercice, les records. Chaque série validée est enregistrée tout de suite.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
-  addDays, formatDayLong, formatNumber, previousPerformances, setScore, suggestNext,
-  type Exercise, type LoggedSet, type SetPerf, type TemplateExercise, type Workout,
+  DEFAULT_REST_SEC, addDays, formatDayLong, formatNumber, nextSetTarget, previousPerformances, setScore, suggestNext,
+  type Advice, type Exercise, type LoggedSet, type SetPerf, type SetRole, type TemplateExercise, type Workout,
 } from '@olympe/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { haptic, useFx } from '../../components/fx';
-import { RestTimer, StepBox, shortSet } from '../../components/training';
-import { Body, Button, Card, Row, SectionTitle } from '../../components/ui';
+import { RestTimer, StepBox, methodLabel, restLabel, roleLabel, schemeLabel, shortSet } from '../../components/training';
+import { Banner, Body, Button, Card, Keycap, Row, SectionTitle, Segments, type IconName, type Tone } from '../../components/ui';
 import { useData } from '../../data/store';
 import { confirmAction } from '../../data/confirm';
 import { useTraining } from '../../data/training';
 import { useDirection, useTheme } from '../../theme';
 
-const REST_SECONDS = 120; // §8 : repos de 2 min, chronométrés
+const ADVICE: Record<Advice, { tone: Tone; icon: IconName }> = {
+  premiere: { tone: 'info', icon: 'flag-outline' },
+  monter: { tone: 'success', icon: 'arrow-up' },
+  maintenir: { tone: 'info', icon: 'locate' },
+  consolider: { tone: 'info', icon: 'pause' },
+  baisser: { tone: 'danger', icon: 'arrow-down' },
+};
+
+const validateLabel = (role: SetRole, n: number) => (role === 'top' ? 'Valider le top set' : role === 'backoff' ? `Valider le back-off ${n - 1}` : `Valider la série ${n}`);
 
 interface PlanItem { te: TemplateExercise; ex: Exercise; logged: LoggedSet[]; extra: boolean }
 
@@ -47,7 +56,7 @@ export default function Seance() {
       const ex = data.catalog.get(exId);
       if (!ex) continue;
       const logged = workout.sets.filter((s) => s.exerciseId === exId);
-      items.push({ te: { exerciseId: exId, sets: Math.max(3, logged.length), repMin: 8, repMax: 12 }, ex, logged, extra: true });
+      items.push({ te: { exerciseId: exId, sets: Math.max(3, logged.length), repMin: 8, repMax: 12, progression: { method: 'double' } }, ex, logged, extra: true });
     }
     return items;
   }, [workout, template, data.catalog, extraIds]);
@@ -79,7 +88,9 @@ export default function Seance() {
     const partners = item.te.superset ? plan.filter((p) => p !== item && p.te.superset === item.te.superset) : [];
     const count = item.logged.length + 1;
     const partnerPending = partners.some((p) => p.logged.length < count && p.logged.length < p.te.sets);
-    if (!partnerPending) setRest({ until: Date.now() + REST_SECONDS * 1000, total: REST_SECONDS });
+    // Repos de la ligne de programme (après le duo pour un superset).
+    const restSec = item.te.restSec ?? DEFAULT_REST_SEC;
+    if (!partnerPending) setRest({ until: Date.now() + restSec * 1000, total: restSec });
   };
 
   const undo = (item: PlanItem) => {
@@ -110,6 +121,7 @@ export default function Seance() {
       <ScrollView contentContainerStyle={[styles.screen, { paddingBottom: rest ? 140 : 56 }]} keyboardShouldPersistTaps="handled">
         <View style={{ gap: 4 }}>
           <Text style={[d.type.label, { color: t.accent }]}>{doneSets} / {plannedSets} séries</Text>
+          <Segments total={Math.min(plannedSets, 40)} filled={Math.round((doneSets / Math.max(1, plannedSets)) * Math.min(plannedSets, 40))} color={t.accent} label={`${doneSets} séries sur ${plannedSets}`} />
           <Text accessibilityRole="header" style={[d.type.title, { color: t.text }]}>{workout.name}</Text>
           <Row style={{ flexWrap: 'nowrap', gap: 4 }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Jour précédent" hitSlop={8} onPress={() => save({ ...workout, date: addDays(workout.date, -1) })}>
@@ -122,10 +134,13 @@ export default function Seance() {
           </Row>
         </View>
 
+        {template?.note ? <Banner tone="info" icon="information-circle-outline">{template.note}</Banner> : null}
+
         {plan.map((item, i) => (
           <ExerciseBlock
             key={`${item.ex.id}-${i}`}
             item={item}
+            active={i === plan.findIndex((p) => p.logged.length < p.te.sets)}
             workout={workout}
             history={(() => {
               const prev = previousPerformances(data.workouts, item.ex.id, workout.date, workout.id);
@@ -168,8 +183,8 @@ export default function Seance() {
   );
 }
 
-function ExerciseBlock({ item, workout, history, onValidate, onUndo }: {
-  item: PlanItem; workout: Workout; history: SetPerf[][];
+function ExerciseBlock({ item, active, workout, history, onValidate, onUndo }: {
+  item: PlanItem; active: boolean; workout: Workout; history: SetPerf[][];
   onValidate: (s: LoggedSet) => void; onUndo: () => void;
 }) {
   const t = useTheme();
@@ -177,13 +192,13 @@ function ExerciseBlock({ item, workout, history, onValidate, onUndo }: {
   const { te, ex, logged } = item;
   const suggestion = suggestNext(ex, te, history);
   const next = logged.length;
-  const lastHere = logged.at(-1);
-  const defaultLoad = lastHere?.loadKg ?? suggestion.loadKg ?? history[0]?.[0]?.loadKg ?? 0;
-  const defaultReps = suggestion.targetReps[next] ?? suggestion.targetReps.at(-1) ?? te.repMin;
+  const target = nextSetTarget(ex, te, suggestion, logged);
+  const defaultLoad = target.loadKg;
+  const defaultReps = target.reps;
   const [load, setLoad] = useState(defaultLoad);
   const [reps, setReps] = useState(defaultReps);
   const [repsOther, setRepsOther] = useState(defaultReps);
-  // Après chaque série, la cible de la suivante se recale.
+  // Après chaque série, la cible de la suivante se recale (le back-off sur le top set réellement fait).
   const key = `${workout.id}-${ex.id}-${next}`;
   const [lastKey, setLastKey] = useState(key);
   if (key !== lastKey) {
@@ -195,44 +210,56 @@ function ExerciseBlock({ item, workout, history, onValidate, onUndo }: {
   const allDone = next >= te.sets;
   const unit = ex.measure === 'secondes' ? 'Secondes' : 'Reps';
   const step = ex.loadStepKg > 0 ? ex.loadStepKg : 1;
-  const tone = allDone ? undefined : 'accent';
+  // L'exercice en cours en rehaut, les terminés en réussite, les autres neutres.
+  const tone = allDone ? 'success' : active ? 'accent' : undefined;
+  const advice = ADVICE[suggestion.advice];
+  const roleAt = (i: number): SetRole => suggestion.sets[i]?.role ?? (te.progression?.method === 'top-backoff' ? (i === 0 ? 'top' : 'backoff') : 'serie');
+  const objective = suggestion.sets.map((x) => `${x.loadKg ? `${formatNumber(x.loadKg)}×` : ''}${x.reps}${ex.measure === 'secondes' ? ' s' : ''}`).join(' · ');
 
   return (
     <Card tone={tone}>
       <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <View style={{ flex: 1, gap: 2 }}>
-          {te.superset ? <Text style={[d.type.badge, { color: t.accent }]}>Superset {te.superset}</Text> : null}
+        <View style={{ flex: 1, gap: 4 }}>
+          {te.superset ? (
+            <Row style={{ gap: 6 }}>
+              <Keycap label={te.superset} tone="accent" />
+              <Text style={[d.type.badge, { color: t.muted }]}>Superset</Text>
+            </Row>
+          ) : null}
           <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: '/exercice/[id]', params: { id: ex.id } })}>
             <Text style={[d.type.heading, { color: allDone ? t.muted : t.text }]}>{ex.name}</Text>
           </Pressable>
-          <Text style={[d.type.label, { color: t.muted }]}>
-            {te.sets} × {te.repMin === te.repMax ? te.repMin : `${te.repMin}-${te.repMax}`}{ex.measure === 'secondes' ? ' s' : ''}{te.toFailure ? ' · jusqu’à l’échec' : ''}{ex.unilateral ? ' · par côté' : ''}
-          </Text>
+          <Text style={[d.type.label, { color: t.muted }]}>{schemeLabel(ex, te)}</Text>
+          <Text style={[d.type.small, { color: t.muted }]}>{methodLabel(te)} · repos {restLabel(te.restSec ?? DEFAULT_REST_SEC)}</Text>
         </View>
-        {allDone && <Ionicons name="checkmark-circle" size={26} color={t.success} />}
+        {allDone && <Ionicons name="checkmark-circle" size={26} color={t.success} accessibilityLabel="Exercice terminé" />}
       </Row>
 
-      {!allDone && (
-        <View style={[styles.advice, { backgroundColor: t.accentSoft }]}>
-          <Ionicons name={suggestion.advice === 'monter' ? 'arrow-up' : suggestion.advice === 'baisser' ? 'arrow-down' : 'locate'} size={16} color={t.accentDeep} />
-          <Text style={[d.type.small, { color: t.accentDeep, flex: 1 }]}>{suggestion.message}</Text>
-        </View>
-      )}
+      {te.note ? (
+        <Row style={{ flexWrap: 'nowrap', gap: 6, alignItems: 'flex-start' }}>
+          <Ionicons name="information-circle-outline" size={16} color={t.muted} style={{ marginTop: 1 }} />
+          <Text style={[d.type.small, { color: t.muted, flex: 1 }]}>{te.note}</Text>
+        </Row>
+      ) : null}
+
+      {!allDone && <Banner tone={advice.tone} icon={advice.icon}>{suggestion.message}</Banner>}
+      {!allDone && suggestion.note ? <Banner tone="muted" icon="trending-down-outline">{suggestion.note}</Banner> : null}
+      {!allDone && <Text style={[d.type.number, { color: t.muted, fontSize: 13 }]}>Objectif : {objective}</Text>}
       {history[0] && history[0].length > 0 && (
         <Text style={[d.type.small, { color: t.muted }]}>Dernière fois : {history[0].map((s) => shortSet(s, ex)).join(' · ')}</Text>
       )}
 
       {logged.map((s, i) => (
         <View key={i} style={[styles.doneRow, { borderColor: t.border }]}>
-          <Text style={[d.type.label, { color: t.muted, width: 64 }]}>Série {i + 1}</Text>
+          <Text style={[d.type.label, { color: t.muted, width: 92 }]}>{roleLabel(roleAt(i), i, i)}</Text>
           <Text style={[d.type.number, { color: t.text, flex: 1, fontSize: 18 }]}>{shortSet(s, ex)}</Text>
-          <Ionicons name="checkmark" size={18} color={t.success} />
+          <Ionicons name="checkmark" size={18} color={t.success} accessibilityLabel="Validée" />
         </View>
       ))}
 
       {!allDone && (
         <View style={{ gap: 10 }}>
-          <Text style={[d.type.label, { color: t.accent }]}>Série {next + 1}</Text>
+          <Text style={[d.type.label, { color: t.accent }]}>{roleLabel(target.role, next, next)}</Text>
           {/* Unilatéral : la charge sur sa ligne, les deux côtés en dessous (trois cases ne tiennent pas en largeur). */}
           {ex.unilateral && (ex.loadStepKg > 0 || load > 0) && (
             <StepBox label="Charge" unit="kg" value={load} onChange={setLoad} step={step} decimals={2} />
@@ -243,7 +270,7 @@ function ExerciseBlock({ item, workout, history, onValidate, onUndo }: {
             {ex.unilateral && <StepBox label={`${unit} droite`} value={repsOther} onChange={setRepsOther} step={1} />}
           </Row>
           <Button
-            label={`Valider la série ${next + 1}`}
+            label={validateLabel(target.role, next + 1)}
             icon="checkmark"
             onPress={() => onValidate(ex.unilateral ? { exerciseId: ex.id, loadKg: load, reps, repsOther } : { exerciseId: ex.id, loadKg: load, reps })}
           />
@@ -267,7 +294,6 @@ function ExerciseBlock({ item, workout, history, onValidate, onUndo }: {
 
 const styles = StyleSheet.create({
   screen: { padding: 16, gap: 14 },
-  advice: { flexDirection: 'row', gap: 8, alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8 },
   doneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth },
   pickRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
 });

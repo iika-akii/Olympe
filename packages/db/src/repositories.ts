@@ -1,6 +1,6 @@
 import {
   DEFAULT_DAY_TEMPLATE_ID, DEFAULT_GOAL_KG, SEED_RATINGS,
-  type DailyHealth, type ISODate, type PartnerMeal, type PartnerVerdict, type RecipeRating, type WeekPlan, type WeighIn,
+  type DailyHealth, type ElbowPause, type ISODate, type PartnerMeal, type PartnerVerdict, type RecipeRating, type WeekPlan, type WeighIn,
 } from '@olympe/core';
 import type { SqlDriver } from './driver';
 import { trainingRepo } from './training';
@@ -17,6 +17,18 @@ export function settingsRepo(db: SqlDriver) {
     /** Apparence choisie (direction artistique et palette). `null` : l'app prend son défaut. */
     getLook: (): string | null => get('look'),
     setLook: (look: string) => set('look', look),
+    /**
+     * Apparence de la V1, au choix entre Eternal et Arcade (essai du 6/12/2026). Clé distincte de `look` :
+     * un téléphone resté sur l'ancienne apparence imposée découvre Arcade à la mise à jour.
+     */
+    getAppearance: (): string | null => get('apparence'),
+    setAppearance: (look: string) => set('apparence', look),
+    /** Pause du grip après une douleur au coude ; null : aucune. */
+    getElbowPause: (): ElbowPause | null => {
+      const raw = get('coude');
+      return raw ? (JSON.parse(raw) as ElbowPause) : null;
+    },
+    setElbowPause: (p: ElbowPause | null) => (p ? set('coude', JSON.stringify(p)) : db.run("DELETE FROM settings WHERE key = 'coude'")),
   };
 }
 

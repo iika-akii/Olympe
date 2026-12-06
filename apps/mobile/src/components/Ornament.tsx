@@ -33,6 +33,14 @@ export function Ornament({ kind, color, ground, size = 12 }: { kind: Direction['
           <Path d="M 5.5 1.5 L 10 6 L 5.5 10.5 L 7.2 10.5 L 11.7 6 L 7.2 1.5 Z" fill={color} opacity={0.5} />
         </Svg>
       );
+    case 'bloc':
+      // Deux crans de barre segmentée (Arcade) : parallélogrammes inclinés.
+      return (
+        <Svg width={size + 4} height={size} viewBox="0 0 16 12" {...HIDDEN}>
+          <Path d="M 4 1 L 9 1 L 6 11 L 1 11 Z" fill={color} />
+          <Path d="M 11 1 L 15.5 1 L 12.5 11 L 8 11 Z" fill={color} opacity={0.4} />
+        </Svg>
+      );
     case 'plume':
       // Une plume de corbeau, le rachis en creux.
       return (

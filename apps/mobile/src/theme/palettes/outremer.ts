@@ -2,7 +2,7 @@
  * Gravure « outremer » (tranchée) : blanc pur, noir pur, un bleu outremer franc. Aucun gris de papier.
  * Les bordures sont noires : chaque carte est un cadre net. Contrastes : docs/PROPOSITIONS_COULEURS.md.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 
 export const palette = {
   // Blanc : la couleur dominante.
@@ -18,7 +18,7 @@ export const palette = {
   outremerPale: '#E3E8FF',
 } as const;
 
-export const outremer: Theme = {
+export const outremer: PaletteTheme = {
   scheme: 'light',
   bg: palette.blanc, card: palette.blanc, raised: palette.blancPresse,
   text: palette.noir, muted: palette.noirVoile, faint: palette.noirPale,

@@ -47,8 +47,8 @@ export function WeightChart({ points, goalKg, width }: { points: readonly Weight
           {ticks.map((v) => <Line key={v} x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke={t.border} strokeWidth={1} />)}
           {goalVisible && <Line x1={PAD.left} x2={width - PAD.right} y1={y(goalKg)} y2={y(goalKg)} stroke={t.text} strokeWidth={1.2} strokeDasharray="5 4" />}
           {points.map((p) => <Circle key={p.date} cx={x(p.date)} cy={y(p.kg)} r={2.6} fill={t.text} fillOpacity={0.55} />)}
-          {points.length > 1 && <Path d={trend} stroke={t.accent} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" fill="none" />}
-          <Circle cx={x(last.date)} cy={y(last.trendKg)} r={4.5} fill={t.accent} />
+          {points.length > 1 && <Path d={trend} stroke={t.info} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" fill="none" />}
+          <Circle cx={x(last.date)} cy={y(last.trendKg)} r={4.5} fill={t.info} />
         </Svg>
         {ticks.map((v) => (
           <Text key={v} style={[text.small, styles.tick, { color: t.muted, top: y(v) - 9 }]}>{formatNumber(v)}</Text>
@@ -60,7 +60,7 @@ export function WeightChart({ points, goalKg, width }: { points: readonly Weight
       </View>
       <View style={styles.legend}>
         <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: t.text, opacity: 0.55 }]} /><Text style={[text.small, { color: t.muted }]}>Pesée</Text></View>
-        <View style={styles.legendItem}><View style={[styles.bar, { backgroundColor: t.accent }]} /><Text style={[text.small, { color: t.muted }]}>Moyenne sur 7 jours</Text></View>
+        <View style={styles.legendItem}><View style={[styles.bar, { backgroundColor: t.info }]} /><Text style={[text.small, { color: t.muted }]}>Moyenne sur 7 jours</Text></View>
         {goalVisible && <View style={styles.legendItem}><View style={[styles.dash, { borderColor: t.text }]} /><Text style={[text.small, { color: t.muted }]}>Objectif</Text></View>}
       </View>
     </View>

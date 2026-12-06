@@ -1,6 +1,6 @@
 /**
  * Apparences : une direction artistique (formes, polices, images) + une palette (couleurs).
- * Gravure accepte quatre palettes ; Doom et Raven ont chacune la leur.
+ * Gravure accepte quatre palettes ; Eternal, Arcade, Doom et Raven ont chacune la leur.
  */
 import { directions } from './directions';
 import { palettes, type PaletteName } from './palettes';
@@ -8,6 +8,7 @@ import type { Direction, DirectionName, Theme } from './types';
 
 export const LOOKS = [
   { id: 'eternal', direction: 'eternal', palette: 'eternal', label: 'Eternal' },
+  { id: 'arcade', direction: 'arcade', palette: 'arcade', label: 'Arcade' },
   { id: 'gravure', direction: 'gravure', palette: 'gravure', label: 'Rouge sang' },
   { id: 'gravure-verdegris', direction: 'gravure', palette: 'verdegris', label: 'Vert-de-gris' },
   { id: 'gravure-outremer', direction: 'gravure', palette: 'outremer', label: 'Outremer' },
@@ -20,16 +21,20 @@ export type LookId = (typeof LOOKS)[number]['id'];
 export const DEFAULT_LOOK: LookId = 'eternal';
 
 /**
- * V1 : une seule apparence, Eternal. Le sélecteur (Profil) est masqué ; une apparence choisie avant la V1
- * et restée dans la base du téléphone (Gravure, Doom, Raven…) est donc ignorée au démarrage.
- * Mettre `null` pour rendre le choix à l'utilisateur.
+ * V1 : deux apparences au choix (bas de l'écran Aujourd'hui) : Arcade, essai du guide fourni le 6/12/2026,
+ * et Eternal. Gravure, Doom et Raven restent dans le code mais ne se choisissent plus (Profil est masqué).
+ * L'apparence V1 est enregistrée sous sa propre clé : un téléphone resté sur l'ancienne apparence
+ * (Eternal imposée, ou Raven d'avant la V1) ouvre Arcade à la mise à jour.
  */
-export const LOCKED_LOOK: LookId | null = 'eternal';
+export const V1_LOOKS = ['arcade', 'eternal'] as const satisfies readonly LookId[];
+export type V1LookId = (typeof V1_LOOKS)[number];
+export const V1_DEFAULT_LOOK: V1LookId = 'arcade';
 
-/** Apparence au démarrage : l'apparence imposée, sinon celle enregistrée, sinon le défaut. */
-export function startupLook(saved: string | null): LookId {
-  if (LOCKED_LOOK) return LOCKED_LOOK;
-  return isLookId(saved) ? saved : DEFAULT_LOOK;
+export const isV1Look = (value: string | null | undefined): value is V1LookId => (V1_LOOKS as readonly string[]).includes(value ?? '');
+
+/** Apparence au démarrage : celle choisie en V1, sinon Arcade. */
+export function startupLook(saved: string | null): V1LookId {
+  return isV1Look(saved) ? saved : V1_DEFAULT_LOOK;
 }
 
 export interface Look { id: LookId; direction: Direction; theme: Theme }

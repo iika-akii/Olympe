@@ -3,7 +3,7 @@
  * Trois couleurs : encre (dominante), papier, rouge sang. Contrastes : docs/PROPOSITIONS_COULEURS.md.
  * Limite : les gravures, dessinées pour l'encre sur papier, s'y affichent en négatif.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 
 export const palette = {
   // Encre : la couleur dominante.
@@ -21,7 +21,7 @@ export const palette = {
   sangOmbre: '#3E1A1D',
 } as const;
 
-export const nuit: Theme = {
+export const nuit: PaletteTheme = {
   scheme: 'dark',
   bg: palette.encre, card: palette.encreCarte, raised: palette.encrePresse,
   text: palette.papier, muted: palette.papierVoile, faint: palette.encreTerne,

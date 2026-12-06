@@ -1,20 +1,25 @@
 /**
- * Entraînement : les séances types (modifiables), le démarrage d'une séance, l'historique et les exercices.
+ * Entraînement : les séances types (modifiables), le démarrage d'une séance, le garde-fou du coude,
+ * l'historique et les exercices.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { exerciseHistory, formatDayShort, localISODate, muscleLabel, setsVolume, workoutRecords, type Muscle, type SessionTemplate } from '@olympe/core';
+import {
+  addDays, elbowStatus, exerciseHistory, formatDayShort, localISODate, muscleLabel, reportElbowPain, setsVolume, workoutRecords,
+  type Muscle, type SessionTemplate,
+} from '@olympe/core';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Hero } from '../../components/Hero';
 import { Glyph } from '../../components/Sigil';
-import { Body, Button, Card, Row, Screen, SectionTitle } from '../../components/ui';
+import { Banner, Body, Button, Card, Keycap, Row, Screen, SectionTitle } from '../../components/ui';
+import { confirmAction } from '../../data/confirm';
 import { useData } from '../../data/store';
-import { WEEKDAYS, startWorkout, useTraining } from '../../data/training';
+import { WEEKDAYS, WEEKDAYS_SHORT, startWorkout, useTraining } from '../../data/training';
 import { useDirection, useTheme } from '../../theme';
 
 export default function Entrainement() {
-  const { repos, refresh } = useData();
+  const { repos, version, refresh } = useData();
   const data = useTraining();
   const t = useTheme();
   const d = useDirection();
@@ -25,6 +30,14 @@ export default function Entrainement() {
     refresh();
     router.push({ pathname: '/seance/[id]', params: { id } });
   };
+
+  const pause = useMemo(() => repos.settings.getElbowPause(), [repos, version]);
+  const elbow = elbowStatus(pause, today);
+  const reportPain = () => confirmAction(
+    elbow.active ? 'La douleur persiste avec G1 seule ? G1 s’arrête aussi, jusqu’à ce que tu lèves la pause.' : 'Douleur au coude qui dure jusqu’au lendemain ? G2 s’arrête 2 semaines.',
+    () => { repos.settings.setElbowPause(reportElbowPain(pause, today)); refresh(); },
+    'Confirmer',
+  );
 
   const recent = useMemo(() => [...data.workouts].reverse().slice(0, 12), [data.workouts]);
   const muscles = (tpl: SessionTemplate) => {
@@ -38,11 +51,15 @@ export default function Entrainement() {
       {data.templates.map((tpl) => {
         const sets = tpl.exercises.reduce((s, e) => s + e.sets, 0);
         const isToday = tpl.weekday !== null && tpl.weekday === new Date().getDay();
+        const paused = elbow.paused.includes(tpl.id);
         return (
-          <Card key={tpl.id} tone={isToday ? 'accent' : undefined}>
+          <Card key={tpl.id} tone={paused ? 'danger' : isToday ? 'accent' : undefined}>
             <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[d.type.label, { color: isToday ? t.accent : t.muted }]}>{tpl.weekday === null ? 'Jour libre' : WEEKDAYS[tpl.weekday]}{isToday ? ' · aujourd’hui' : ''}</Text>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Row style={{ gap: 8 }}>
+                  <Keycap label={tpl.weekday === null ? '—' : WEEKDAYS_SHORT[tpl.weekday]!} tone={isToday ? 'accent' : undefined} />
+                  <Text style={[d.type.label, { color: paused ? t.danger : isToday ? t.accent : t.muted }]}>{tpl.weekday === null ? 'Jour libre' : WEEKDAYS[tpl.weekday]}{isToday ? ' · aujourd’hui' : ''}{paused ? ' · en pause (coude)' : ''}</Text>
+                </Row>
                 <Text style={[d.type.heading, { color: t.text }]}>{tpl.name}</Text>
                 <Text style={[d.type.small, { color: t.muted }]}>{tpl.exercises.length} exercices · {sets} séries · {muscles(tpl)}</Text>
               </View>
@@ -50,7 +67,7 @@ export default function Entrainement() {
                 <Ionicons name="create-outline" size={22} color={t.muted} />
               </Pressable>
             </Row>
-            <Button label="Démarrer" icon="play" variant={isToday ? 'primary' : 'secondary'} onPress={() => start(tpl)} />
+            <Button label="Démarrer" icon="play" variant={isToday && !paused ? 'primary' : 'secondary'} onPress={() => start(tpl)} />
           </Card>
         );
       })}
@@ -58,6 +75,15 @@ export default function Entrainement() {
         <View style={{ flex: 1 }}><Button label="Nouvelle séance" icon="add" variant="secondary" onPress={() => router.push({ pathname: '/modele/[id]', params: { id: 'nouveau' } })} /></View>
         <View style={{ flex: 1 }}><Button label="Séance libre" icon="flash-outline" variant="secondary" onPress={() => start(null)} /></View>
       </Row>
+
+      <SectionTitle>Coude</SectionTitle>
+      <Card tone={elbow.active ? 'danger' : undefined}>
+        {elbow.active
+          ? <Banner tone="danger" icon="bandage-outline">{elbow.message}{elbow.until ? ` Reprise le ${formatDayShort(addDays(elbow.until, 1)).replace(/\.?$/, '.')}` : ''}</Banner>
+          : <Body muted>Douleur au coude qui dure jusqu’au lendemain : G2 s’arrête 2 semaines. Si elle persiste avec G1 seule, G1 s’arrête aussi et tu consultes.</Body>}
+        {elbow.level < 2 && <Button label={elbow.active ? 'La douleur persiste' : 'Douleur au coude'} icon="bandage-outline" variant="danger" onPress={reportPain} />}
+        {elbow.active && <Button label="Lever la pause" icon="checkmark" variant="secondary" onPress={() => { repos.settings.setElbowPause(null); refresh(); }} />}
+      </Card>
 
       <SectionTitle>Historique</SectionTitle>
       {recent.length === 0 && (
@@ -74,7 +100,7 @@ export default function Entrainement() {
             const records = workoutRecords(w, data.workouts, data.catalog, data.baselines).length;
             return (
               <Pressable key={w.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/seance/[id]', params: { id: w.id } })} style={({ pressed }) => [styles.row, i > 0 && { borderTopColor: t.border, borderTopWidth: StyleSheet.hairlineWidth }, pressed && { backgroundColor: t.raised }]}>
-                <Text style={[d.type.number, { color: t.muted, width: 92, fontSize: 14 }]}>{formatDayShort(w.date)}</Text>
+                <Text numberOfLines={1} style={[d.type.number, { color: t.muted, width: 112, fontSize: 14 }]}>{formatDayShort(w.date)}</Text>
                 <Text style={[d.type.strong, { color: t.text, flex: 1 }]}>{w.name}</Text>
                 <Text style={[d.type.number, { color: t.muted, fontSize: 14 }]}>{w.sets.length} séries</Text>
                 {records > 0 && <Ionicons name="trophy" size={16} color={t.success} accessibilityLabel={`${records} record${records > 1 ? 's' : ''}`} />}

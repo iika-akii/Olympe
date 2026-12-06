@@ -3,7 +3,7 @@
  * sans en reprendre aucun élément graphique. Choix de l'utilisateur (6/12/2026) : l'orange est autorisé.
  * Contrastes mesurés (WCAG 2.1) : docs/DA_ETERNAL.md.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 
 export const palette = {
   // Métal : la couleur dominante.
@@ -29,7 +29,7 @@ export const palette = {
   armureOmbre: '#1B2E10',
 } as const;
 
-export const eternal: Theme = {
+export const eternal: PaletteTheme = {
   scheme: 'dark',
   bg: palette.noir, card: palette.plaque, raised: palette.plaquePressee,
   text: palette.blanc, muted: palette.acier, faint: palette.rivet,

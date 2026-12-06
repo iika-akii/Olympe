@@ -1,10 +1,11 @@
 /**
- * Aujourd'hui : la pesée du matin, la séance du jour (ou le prochain entraînement), l'état de la semaine.
- * Tout tient en un écran : un geste pour peser, un pour démarrer.
+ * Aujourd'hui : la pesée du matin, la séance du jour (ou le prochain entraînement), l'état de la semaine,
+ * et le choix de l'apparence (Arcade ou Eternal, essai en cours). Un geste pour peser, un pour démarrer.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
-  formatDate, formatNumber, localISODate, previousPerformances, suggestNext, trainingWeekStart, weekReport, weekdayName, workoutRecords,
+  addDays, elbowStatus, formatDate, formatDayShort, formatNumber, localISODate, previousPerformances, suggestNext, trainingWeekStart,
+  weekReport, weekdayName, workoutRecords, type Exercise, type Suggestion, type TemplateExercise,
 } from '@olympe/core';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
@@ -12,10 +13,22 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Pulse } from '../../components/fx';
 import { Hero } from '../../components/Hero';
 import { WeighInCard } from '../../components/WeighInCard';
-import { Banner, Body, Button, Card, Row, Screen, SectionTitle } from '../../components/ui';
+import { Banner, Body, Button, Card, Chip, Keycap, Row, Screen, SectionTitle, Segments } from '../../components/ui';
 import { useData } from '../../data/store';
 import { WEEKDAYS, startWorkout, useTraining } from '../../data/training';
-import { useDirection, useTheme } from '../../theme';
+import { LOOKS, V1_LOOKS, useDirection, useLookChoice, useTheme } from '../../theme';
+
+/** Une ligne du programme du jour : « top 6-8 @80 · BO 72,5 », « 3×8-10 @70 », « 4×30 s @40 ». */
+function planLine(ex: Exercise, te: TemplateExercise, g: Suggestion): string {
+  const r = (a: number, b: number) => (a === b ? `${a}` : `${a}-${b}`);
+  const s = ex.measure === 'secondes' ? ' s' : '';
+  const at = (kg: number | null | undefined) => (kg ? ` @${formatNumber(kg)}` : '');
+  const p = te.progression;
+  if (p?.method === 'top-backoff') return `top ${r(te.repMin, te.repMax)}${at(g.sets[0]?.loadKg)} · BO${at(g.sets[1]?.loadKg)}`;
+  if (p?.method === 'seuil') return `${te.sets}×${p.all ? p.threshold : 'max'}${s}${at(g.loadKg)}`;
+  if (p?.method === 'max') return `${te.sets}×max${at(g.loadKg)}`;
+  return `${te.sets}×${r(te.repMin, te.repMax)}${s}${at(g.loadKg)}`;
+}
 
 export default function Today() {
   const { repos, version, refresh } = useData();
@@ -26,7 +39,10 @@ export default function Today() {
   const today = localISODate(now);
   const wd = now.getDay();
 
+  const look = useLookChoice();
   const planned = data.templates.find((x) => x.weekday === wd) ?? null;
+  const elbow = useMemo(() => elbowStatus(repos.settings.getElbowPause(), today), [repos, version, today]);
+  const paused = planned !== null && elbow.paused.includes(planned.id);
   const doneToday = data.workouts.filter((w) => w.date === today);
   const next = useMemo(() => {
     for (let k = 1; k <= 7; k++) {
@@ -74,27 +90,36 @@ export default function Today() {
             </Card>
           );
         })
+      ) : planned && paused ? (
+        <Card tone="danger">
+          <Text style={[d.type.label, { color: t.danger }]}>Séance coupée</Text>
+          <Text style={[d.type.title, { color: t.text }]}>{planned.name}</Text>
+          <Banner tone="danger" icon="bandage-outline">{elbow.message}{elbow.until ? ` Reprise le ${formatDayShort(addDays(elbow.until, 1)).replace(/\.?$/, '.')}` : ''}</Banner>
+          <Button label="La faire quand même" icon="play" variant="secondary" onPress={() => start(planned.id)} />
+        </Card>
       ) : planned ? (
         <Card tone="accent">
           <Text style={[d.type.label, { color: t.accent }]}>Au programme</Text>
           <Text style={[d.type.title, { color: t.text }]}>{planned.name}</Text>
+          {planned.note ? <Text style={[d.type.small, { color: t.muted }]}>{planned.note}</Text> : null}
           <View style={{ gap: 6 }}>
-            {planned.exercises.slice(0, 6).map((te, i) => {
+            {planned.exercises.slice(0, 8).map((te, i) => {
               const ex = data.catalog.get(te.exerciseId);
               if (!ex) return null;
               const prev = previousPerformances(data.workouts, ex.id, today);
               const base = te.lastKnown ?? data.baselines.get(ex.id);
               const g = suggestNext(ex, te, prev.length ? prev : base ? [base] : []);
               return (
-                <Row key={`${ex.id}-${i}`} style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
+                <Row key={`${ex.id}-${i}`} style={{ flexWrap: 'nowrap', justifyContent: 'space-between', gap: 8 }}>
+                  {te.superset ? <Keycap label={te.superset} /> : null}
                   <Text style={[d.type.body, { color: t.text, flex: 1 }]} numberOfLines={1}>{ex.name}</Text>
-                  <Text style={[d.type.number, { color: g.advice === 'monter' ? t.success : t.muted, fontSize: 14 }]}>
-                    {te.sets}×{te.repMin === te.repMax ? te.repMin : `${te.repMin}-${te.repMax}`}{g.loadKg ? ` @${formatNumber(g.loadKg)}` : ''}{g.advice === 'monter' ? ' ▲' : ''}
+                  <Text style={[d.type.number, { color: g.advice === 'monter' ? t.success : g.advice === 'baisser' ? t.danger : t.muted, fontSize: 13 }]}>
+                    {planLine(ex, te, g)}{g.advice === 'monter' ? ' ▲' : g.advice === 'baisser' ? ' ▼' : ''}
                   </Text>
                 </Row>
               );
             })}
-            {planned.exercises.length > 6 && <Body muted>+ {planned.exercises.length - 6} exercices</Body>}
+            {planned.exercises.length > 8 && <Body muted>+ {planned.exercises.length - 8} exercices</Body>}
           </View>
           <Pulse>
             <Button label="Démarrer la séance" icon="play" onPress={() => start(planned.id)} />
@@ -103,7 +128,7 @@ export default function Today() {
       ) : (
         <Card>
           <Text style={[d.type.label, { color: t.muted }]}>Jour de repos</Text>
-          <Text style={[d.type.heading, { color: t.text }]}>Abdos courts et marche inclinée</Text>
+          <Text style={[d.type.heading, { color: t.text }]}>Repos complet</Text>
           {next && <Body muted>Prochaine séance : {next.tpl.name}, {next.inDays === 1 ? 'demain' : WEEKDAYS[(wd + next.inDays) % 7]!.toLowerCase()}.</Body>}
           <Button label="Séance libre" icon="flash-outline" variant="secondary" onPress={() => start(null)} />
         </Card>
@@ -131,11 +156,15 @@ export default function Today() {
             <Text style={[d.type.statValue, { color: week.records > 0 ? t.success : t.text }]}>{week.records}</Text>
           </View>
         </Row>
-        <View style={styles.segments}>
-          {Array.from({ length: Math.max(week.sessions.planned, week.sessions.done) }, (_, i) => (
-            <View key={i} style={[styles.segment, { backgroundColor: i < week.sessions.done ? t.accent : t.raised }]} />
-          ))}
-        </View>
+        <Segments total={Math.max(week.sessions.planned, week.sessions.done)} filled={week.sessions.done} color={t.accent} label={`${week.sessions.done} séances sur ${week.sessions.planned}`} />
+      </Card>
+
+      <SectionTitle>Apparence</SectionTitle>
+      <Card>
+        <Body muted>Essai : l’interface du guide (Arcade) ou Eternal. Le choix reste enregistré.</Body>
+        <Row style={{ flexWrap: 'nowrap' }}>
+          {V1_LOOKS.map((id) => <Chip key={id} grow label={LOOKS.find((l) => l.id === id)!.label} selected={look.id === id} onPress={() => look.setLook(id)} />)}
+        </Row>
       </Card>
     </Screen>
   );
@@ -143,6 +172,4 @@ export default function Today() {
 
 const styles = StyleSheet.create({
   kpi: { alignItems: 'flex-start', gap: 2 },
-  segments: { flexDirection: 'row', gap: 4 },
-  segment: { flex: 1, height: 6 },
 });

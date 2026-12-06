@@ -105,6 +105,18 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX workout_sets_exercise ON workout_sets (exercise_id);
     `,
   },
+  {
+    // Programme v2 : méthode de progression par ligne (top set + back-offs, double, séries max, palier de grip),
+    // repos, charge de départ ; consignes de séance. « Jusqu'à l'échec » devient la méthode « séries max ».
+    version: 4,
+    sql: `
+      ALTER TABLE template_exercises ADD COLUMN progression_json TEXT;
+      ALTER TABLE template_exercises ADD COLUMN rest_sec INTEGER;
+      ALTER TABLE template_exercises ADD COLUMN start_kg REAL;
+      UPDATE template_exercises SET progression_json = '{"method":"max"}' WHERE to_failure = 1;
+      ALTER TABLE session_templates ADD COLUMN note TEXT;
+    `,
+  },
 ];
 
 export const LATEST_VERSION = MIGRATIONS.at(-1)?.version ?? 0;

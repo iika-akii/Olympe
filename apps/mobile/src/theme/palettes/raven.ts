@@ -3,7 +3,7 @@
  * Trois couleurs : la plume (dominante, noir violacé), la lueur (blanc froid), l'améthyste.
  * Contrastes mesurés : docs/PROPOSITIONS_COULEURS.md.
  */
-import type { Theme } from '../types';
+import type { PaletteTheme } from '../types';
 
 export const palette = {
   // Plume : la couleur dominante.
@@ -21,7 +21,7 @@ export const palette = {
   amethysteOmbre: '#2E2245', // fond doux
 } as const;
 
-export const raven: Theme = {
+export const raven: PaletteTheme = {
   scheme: 'dark',
   bg: palette.plume, card: palette.plumeCarte, raised: palette.plumePresse,
   text: palette.lueur, muted: palette.lueurVoile, faint: palette.plumeTerne,

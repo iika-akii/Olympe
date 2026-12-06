@@ -28,9 +28,18 @@ importers:
       '@expo-google-fonts/im-fell-english':
         specifier: ^0.4.0
         version: 0.4.0
+      '@expo-google-fonts/inter':
+        specifier: ^0.4.2
+        version: 0.4.2
+      '@expo-google-fonts/jetbrains-mono':
+        specifier: ^0.4.1
+        version: 0.4.1
       '@expo-google-fonts/oxanium':
         specifier: ^0.4.2
         version: 0.4.2
+      '@expo-google-fonts/rajdhani':
+        specifier: ^0.4.1
+        version: 0.4.1
       '@expo-google-fonts/saira-condensed':
         specifier: ^0.4.1
         version: 0.4.1
@@ -685,8 +694,17 @@ packages:
   '@expo-google-fonts/im-fell-english@0.4.0':
     resolution: {integrity: sha512-3T3k+eFGndWH7RfnKm0R+/AAcUIf1W0WEaPOzVZhffQvqYvz5RDuIxWXjIRXSzQMWk/Ak/Re7pLGXAFHfAxiKw==}
 
+  '@expo-google-fonts/inter@0.4.2':
+    resolution: {integrity: sha512-syfiImMaDmq7cFi0of+waE2M4uSCyd16zgyWxdPOY7fN2VBmSLKEzkfbZgeOjJq61kSqPBNNtXjggiQiSD6gMQ==}
+
+  '@expo-google-fonts/jetbrains-mono@0.4.1':
+    resolution: {integrity: sha512-CslACrtMOcRwoWXCO7OMEI+9w3fukWSoBtvNz46OqPoogEuuoY0tkDY1O8sFumk8t0pC6Cx0Xr95O0TOQhpkug==}
+
   '@expo-google-fonts/oxanium@0.4.2':
     resolution: {integrity: sha512-e7Dt1s34ZYHNM/jiuhanQ+KTxQUFFhJEV4v5uVM64dQXcThL6rQk2UL597Ml8FhmEmv2zvISAV6zrPMUzu1sKQ==}
+
+  '@expo-google-fonts/rajdhani@0.4.1':
+    resolution: {integrity: sha512-AQS+20ymwULMvlT9AJlsrgjK2KSI6jW+WenVeFdZgmjC2ZYbWQSotm6PQe9tZx74mBvw+J6X6WorW2B+ISmncg==}
 
   '@expo-google-fonts/saira-condensed@0.4.1':
     resolution: {integrity: sha512-j33zK4yFI9juwusWj7jSK8F7fiKqPLXPxsG4/HnMMcAIEmQYKUgyUwsAmWDFca0ixFVDNpOXGr9OHC+M9Hy33Q==}
@@ -3816,7 +3834,13 @@ snapshots:
 
   '@expo-google-fonts/im-fell-english@0.4.0': {}
 
+  '@expo-google-fonts/inter@0.4.2': {}
+
+  '@expo-google-fonts/jetbrains-mono@0.4.1': {}
+
   '@expo-google-fonts/oxanium@0.4.2': {}
+
+  '@expo-google-fonts/rajdhani@0.4.1': {}
 
   '@expo-google-fonts/saira-condensed@0.4.1': {}
 

@@ -109,11 +109,64 @@ function HudHero({ glyph, title, kicker }: { glyph: GlyphName; title: string; ki
   );
 }
 
+/**
+ * En-tête Arcade : panneau de lecture sur grille structurelle (filets acier), titre en capitales espacées,
+ * symbole au cyan d'information, rail segmenté. Sobre : 80 % de surface neutre, un seul néon de donnée.
+ */
+function ArcadeHero({ glyph, title, kicker }: { glyph: GlyphName; title: string; kicker?: string }) {
+  const t = useTheme();
+  const d = useDirection();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const H = 140;
+  const step = 24;
+  return (
+    <View style={{ backgroundColor: t.bg, paddingTop: insets.top }}>
+      <View style={{ width, height: H }}>
+        <Svg width={width} height={H} style={StyleSheet.absoluteFill} {...HIDDEN}>
+          {Array.from({ length: Math.ceil(width / step) }, (_, i) => <Line key={`v${i}`} x1={i * step + 0.5} x2={i * step + 0.5} y1={0} y2={H} stroke={t.border} strokeOpacity={0.45} strokeWidth={1} />)}
+          {Array.from({ length: Math.ceil(H / step) }, (_, i) => <Line key={`h${i}`} x1={0} x2={width} y1={i * step + 0.5} y2={i * step + 0.5} stroke={t.border} strokeOpacity={0.45} strokeWidth={1} />)}
+          {/* Le fond reprend le dessus en bas : la grille s'efface sous le titre. */}
+          <Defs>
+            <LinearGradient id={`fade${id}`} x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={t.bg} stopOpacity={0.2} />
+              <Stop offset="0.75" stopColor={t.bg} stopOpacity={0.95} />
+            </LinearGradient>
+          </Defs>
+          <Rect x={0} y={0} width={width} height={H} fill={`url(#fade${id})`} />
+        </Svg>
+        <View style={styles.arcadeGlyph} pointerEvents="none">
+          <Glyph name={glyph} size={112} color={t.info} dim={t.border} />
+        </View>
+        <View style={styles.hudText}>
+          {kicker && (
+            <View style={styles.hudKickerRow}>
+              <Ornament kind="bloc" color={t.accent} ground={t.bg} size={11} />
+              <Text style={[d.type.heroKicker, { color: t.muted }]}>{kicker}</Text>
+            </View>
+          )}
+          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={[d.type.heroTitle, { color: t.text }]}>{title}</Text>
+        </View>
+      </View>
+      {/* Rail : un segment de donnée au cyan, puis des crans acier. */}
+      <Svg width={width} height={8} {...HIDDEN}>
+        <Polygon points={`16,0 84,0 80,6 12,6`} fill={t.info} />
+        {Array.from({ length: Math.floor((width - 120) / 14) }, (_, i) => {
+          const x = 96 + i * 14;
+          return <Polygon key={i} points={`${x + 4},0 ${x + 10},0 ${x + 6},6 ${x},6`} fill={t.border} />;
+        })}
+      </Svg>
+    </View>
+  );
+}
+
 export function Hero({ engraving = 'adam', glyph, title, kicker }: { engraving?: EngravingName; glyph?: GlyphName; title: string; kicker?: string }) {
   const t = useTheme();
   const d = useDirection();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  if (d.hero === 'arcade') return <ArcadeHero glyph={glyph ?? GLYPH_OF[engraving]} title={title} kicker={kicker} />;
   if (!d.images || d.hero === 'eternal') return <HudHero glyph={glyph ?? GLYPH_OF[engraving]} title={title} kicker={kicker} />;
   const height = Math.round(width / d.images[engraving].ratio);
   const image = <Engraving name={engraving} width={width} height={height} />;
@@ -177,6 +230,7 @@ const styles = StyleSheet.create({
   ravenText: { marginTop: -14, paddingHorizontal: 16, alignItems: 'center', gap: 4 },
   ravenRule: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
   ravenLine: { width: 48, height: 1 },
+  arcadeGlyph: { position: 'absolute', right: 8, top: 6 },
   hudGlyph: { position: 'absolute', right: -22, top: 4, opacity: 0.9 },
   hudText: { position: 'absolute', left: 16, right: 16, bottom: 14, gap: 4 },
   hudKickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },

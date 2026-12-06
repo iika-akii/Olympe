@@ -37,7 +37,7 @@ export function GoalPath({ projection, summary, goalKg }: { projection: GoalProj
         accessibilityLabel="Chemin parcouru vers l'objectif"
         style={[styles.track, { backgroundColor: t.raised, borderColor: t.border }]}
       >
-        <View style={{ width: `${pct}%`, backgroundColor: t.accent }} />
+        <View style={{ width: `${pct}%`, backgroundColor: t.info }} />
       </View>
       <View style={styles.ends}>
         <Text style={[text.small, { color: t.muted }]}>Départ {summary.startKg === null ? '—' : formatNumber(summary.startKg)} kg</Text>
