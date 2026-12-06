@@ -6,6 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { TOUCH, text, useDirection, useTheme, type Theme } from '../theme';
+import { Chamfer } from './Chamfer';
 import { Ornament } from './Ornament';
 
 export { text };
@@ -30,6 +31,16 @@ export function Card({
   const t = useTheme();
   const borderColor = tone === 'partner' ? t.partner : tone === 'accent' ? t.accent : t.border;
   const d = useDirection();
+  if (d.shape.chamfer) {
+    // Plaque à coins coupés : le fond est dessiné, la bordure suit la découpe.
+    const plate = (pressed: boolean) => (
+      <Chamfer cut={d.shape.chamfer!} fill={pressed ? t.raised : t.card} stroke={borderColor} notch={tone === 'accent' ? t.accent : t.borderStrong} style={[styles.card, style]}>
+        {children}
+      </Chamfer>
+    );
+    if (!onPress) return plate(false);
+    return <Pressable onPress={onPress}>{({ pressed }) => plate(pressed)}</Pressable>;
+  }
   const base = [styles.card, d.shape.card, { backgroundColor: t.card, borderColor }, style];
   if (!onPress) return <View style={base}>{children}</View>;
   return (
@@ -103,6 +114,17 @@ export function Button({
   const d = useDirection();
   const fg = variant === 'primary' ? t.onInk : variant === 'danger' ? t.danger : t.text;
   const border = variant === 'danger' ? t.danger : t.ink;
+  if (d.shape.chamfer) {
+    const cut = Math.round(d.shape.chamfer * 0.8);
+    return (
+      <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [pressed && styles.pressed, disabled && styles.disabled]}>
+        <Chamfer cut={cut} fill={variant === 'primary' ? t.ink : 'transparent'} stroke={variant === 'primary' ? undefined : border} strokeWidth={1.5} style={styles.button}>
+          {icon && <Ionicons name={icon} size={18} color={fg} />}
+          <Text style={[d.type.button, { color: fg }]}>{label}</Text>
+        </Chamfer>
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"

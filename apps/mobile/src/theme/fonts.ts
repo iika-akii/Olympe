@@ -6,9 +6,16 @@ import { directions } from './directions';
  * pour pouvoir en changer sans relancer l'app. Toutes les graisses d'une famille sont déclarées
  * dans le même appel : une famille ne se charge qu'une fois (expo-font, SDK 58).
  */
-const ALL = Object.values(directions).flatMap((d) => d.fontFiles).map((f) => ({
-  fontFamily: f.family,
-  fontDefinitions: f.files.map((x) => ({ path: x.path, weight: x.weight, style: x.style })),
+// Une famille partagée par deux directions (même nom) n'est déclarée qu'une fois, avec toutes ses graisses.
+const byFamily = new Map<string, Map<string, { path: number; weight: number; style: 'normal' | 'italic' }>>();
+for (const f of Object.values(directions).flatMap((d) => d.fontFiles)) {
+  const files = byFamily.get(f.family) ?? new Map();
+  for (const x of f.files) files.set(`${x.weight}-${x.style}`, x);
+  byFamily.set(f.family, files);
+}
+const ALL = [...byFamily].map(([family, files]) => ({
+  fontFamily: family,
+  fontDefinitions: [...files.values()].map((x) => ({ path: x.path, weight: x.weight, style: x.style })),
 }));
 
 export function useAppFonts(): boolean {

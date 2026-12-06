@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Fragment, useCallback } from 'react';
+import { FxProvider } from '../components/fx';
 import { Splash } from '../components/Splash';
 import { DataProvider, useData } from '../data/store';
 import { LookProvider, useAppFonts, useDirection, useLookChoice, useTheme, type LookId } from '../theme';
@@ -21,7 +22,9 @@ function SavedLook() {
   const save = useCallback((id: LookId) => repos.settings.setLook(id), [repos]);
   return (
     <LookProvider initial={repos.settings.getLook()} onChange={save}>
-      <Navigation />
+      <FxProvider>
+        <Navigation />
+      </FxProvider>
     </LookProvider>
   );
 }
@@ -56,6 +59,9 @@ function Navigation() {
           <Stack.Screen name="courses" options={{ title: 'Liste de courses' }} />
           <Stack.Screen name="plaisir" options={{ title: 'Adapter un plat' }} />
           <Stack.Screen name="suivi" options={{ title: 'Suivi' }} />
+          <Stack.Screen name="seance/[id]" options={{ title: 'Séance' }} />
+          <Stack.Screen name="modele/[id]" options={{ title: 'Séance type' }} />
+          <Stack.Screen name="exercice/[id]" options={{ title: 'Exercice' }} />
         </Stack>
       </Fragment>
     </ThemeProvider>

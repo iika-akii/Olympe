@@ -25,7 +25,10 @@ function openDriver(): { db: SqlDriver; repos: Repositories } {
     all: <T,>(sql: string, params: (string | number | null)[] = []) => sqlite.getAllSync<T>(sql, params),
   };
   migrate(db);
-  return { db, repos: createRepositories(db) };
+  const repos = createRepositories(db);
+  // Programme d'entraînement de départ : inséré au premier lancement seulement.
+  repos.training.ensureSeeded();
+  return { db, repos };
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {

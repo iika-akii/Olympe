@@ -31,4 +31,5 @@ export const nuit: Theme = {
   partner: palette.papier, partnerSoft: palette.encrePresse,
   warn: palette.sang, warnSoft: palette.sangOmbre,
   danger: palette.sang, dangerSoft: palette.sangOmbre,
+  success: palette.sang, successSoft: palette.sangOmbre,
 };

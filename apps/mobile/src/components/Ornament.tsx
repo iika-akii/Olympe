@@ -25,6 +25,14 @@ export function Ornament({ kind, color, ground, size = 12 }: { kind: Direction['
           <Path d="M 5.4 10.8 L 5.4 9.6 M 6.6 10.8 L 6.6 9.6" stroke={ground} strokeWidth={0.5} />
         </Svg>
       );
+    case 'chevron':
+      // Double chevron d'instrument.
+      return (
+        <Svg width={size} height={size} viewBox="0 0 12 12" {...HIDDEN}>
+          <Path d="M 1 1.5 L 5.5 6 L 1 10.5 L 3.2 10.5 L 7.7 6 L 3.2 1.5 Z" fill={color} />
+          <Path d="M 5.5 1.5 L 10 6 L 5.5 10.5 L 7.2 10.5 L 11.7 6 L 7.2 1.5 Z" fill={color} opacity={0.5} />
+        </Svg>
+      );
     case 'plume':
       // Une plume de corbeau, le rachis en creux.
       return (

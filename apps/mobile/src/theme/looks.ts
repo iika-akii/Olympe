@@ -7,6 +7,7 @@ import { palettes, type PaletteName } from './palettes';
 import type { Direction, DirectionName, Theme } from './types';
 
 export const LOOKS = [
+  { id: 'eternal', direction: 'eternal', palette: 'eternal', label: 'Eternal' },
   { id: 'gravure', direction: 'gravure', palette: 'gravure', label: 'Rouge sang' },
   { id: 'gravure-verdegris', direction: 'gravure', palette: 'verdegris', label: 'Vert-de-gris' },
   { id: 'gravure-outremer', direction: 'gravure', palette: 'outremer', label: 'Outremer' },
@@ -16,7 +17,7 @@ export const LOOKS = [
 ] as const satisfies readonly { id: string; direction: DirectionName; palette: PaletteName; label: string }[];
 
 export type LookId = (typeof LOOKS)[number]['id'];
-export const DEFAULT_LOOK: LookId = 'gravure';
+export const DEFAULT_LOOK: LookId = 'eternal';
 
 export interface Look { id: LookId; direction: Direction; theme: Theme }
 

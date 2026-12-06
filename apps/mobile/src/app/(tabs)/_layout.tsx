@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '../../components/ui';
 import { useDirection, useTheme } from '../../theme';
 
-/** Icône d'onglet : pleine et surmontée d'un trait de braise quand l'onglet est actif. */
+/** Icône d'onglet : pleine et surmontée d'un trait de rehaut quand l'onglet est actif. */
 const icon = (outline: IconName, filled: IconName) => ({ color, focused }: { color: ColorValue; size: number; focused: boolean }) => (
   <View style={styles.icon}>
     <View style={[styles.marker, focused && { backgroundColor: color }]} />
@@ -31,11 +31,15 @@ export default function TabLayout() {
         sceneStyle: { backgroundColor: t.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Olympe', tabBarIcon: icon('flame-outline', 'flame') }} />
+      <Tabs.Screen name="index" options={{ title: 'Aujourd’hui', tabBarIcon: icon('flash-outline', 'flash') }} />
       <Tabs.Screen name="entrainement" options={{ title: 'Entraînement', tabBarIcon: icon('barbell-outline', 'barbell') }} />
-      <Tabs.Screen name="forger" options={{ title: 'Forger', tabBarIcon: icon('hammer-outline', 'hammer') }} />
-      <Tabs.Screen name="cuisine" options={{ title: 'Cuisine', tabBarIcon: icon('restaurant-outline', 'restaurant') }} />
-      <Tabs.Screen name="profil" options={{ title: 'Profil', tabBarIcon: icon('person-outline', 'person') }} />
+      <Tabs.Screen name="poids" options={{ title: 'Poids', tabBarIcon: icon('trending-down-outline', 'trending-down') }} />
+      <Tabs.Screen name="bilan" options={{ title: 'Bilan', tabBarIcon: icon('stats-chart-outline', 'stats-chart') }} />
+      {/* Hors de la V1 : le code reste, les onglets sont masqués. */}
+      <Tabs.Screen name="repas" options={{ href: null }} />
+      <Tabs.Screen name="cuisine" options={{ href: null }} />
+      <Tabs.Screen name="forger" options={{ href: null }} />
+      <Tabs.Screen name="profil" options={{ href: null }} />
     </Tabs>
   );
 }

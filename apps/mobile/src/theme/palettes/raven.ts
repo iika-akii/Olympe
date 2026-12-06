@@ -32,4 +32,5 @@ export const raven: Theme = {
   partner: palette.lueur, partnerSoft: palette.plumePresse,
   warn: palette.amethyste, warnSoft: palette.amethysteOmbre,
   danger: palette.amethyste, dangerSoft: palette.amethysteOmbre,
+  success: palette.amethyste, successSoft: palette.amethysteOmbre,
 };

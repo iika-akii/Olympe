@@ -32,4 +32,5 @@ export const gravure: Theme = {
   partner: palette.encre, partnerSoft: palette.papierOmbre,
   warn: palette.sang, warnSoft: palette.sangPale,
   danger: palette.sang, dangerSoft: palette.sangPale,
+  success: palette.sang, successSoft: palette.sangPale,
 };

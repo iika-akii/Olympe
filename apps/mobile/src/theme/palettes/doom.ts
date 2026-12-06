@@ -34,4 +34,5 @@ export const doom: Theme = {
   partner: palette.armure, partnerSoft: palette.armureOmbre,
   warn: palette.rouge, warnSoft: palette.rougeOmbre,
   danger: palette.rouge, dangerSoft: palette.rougeOmbre,
+  success: palette.armure, successSoft: palette.armureOmbre,
 };

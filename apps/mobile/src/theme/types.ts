@@ -13,6 +13,8 @@ export interface Theme {
   partner: string; partnerSoft: string;
   warn: string; warnSoft: string;
   danger: string; dangerSoft: string;
+  /** Réussite : record, poids qui baisse, objectif tenu. Reprend le rehaut là où la palette n'a pas de vert. */
+  success: string; successSoft: string;
 }
 
 /** Rôles typographiques. Chaque direction artistique donne un style complet pour chacun. */
@@ -34,6 +36,8 @@ export interface Shape {
   card: ViewStyle;
   /** Filet qui prolonge un titre de section. */
   sectionLine: ViewStyle;
+  /** Coins coupés des cartes (px), 0 : rectangle. */
+  chamfer?: number;
 }
 
 /** Scènes vectorielles de Raven (components/RavenScene.tsx). */
@@ -54,7 +58,7 @@ export interface FontFamily {
   files: { path: number; weight: number; style: 'normal' | 'italic' }[];
 }
 
-export type DirectionName = 'gravure' | 'doom' | 'raven';
+export type DirectionName = 'gravure' | 'doom' | 'raven' | 'eternal';
 
 /** Une direction artistique : tout le visuel sauf la couleur, qui vient d'une palette. */
 export interface Direction {
@@ -65,10 +69,11 @@ export interface Direction {
   type: TypeScale;
   shape: Shape;
   /** Puce des titres de section. */
-  ornament: 'quadrilobe' | 'crane' | 'plume';
+  ornament: 'quadrilobe' | 'crane' | 'plume' | 'chevron';
   /** Mise en page de l'en-tête d'onglet. */
-  hero: 'gravure' | 'doom' | 'raven';
-  images: Record<EngravingName, HeroImage>;
+  hero: 'gravure' | 'doom' | 'raven' | 'eternal';
+  /** null : la direction n'a pas d'image (en-têtes et écran d'attente dessinés). */
+  images: Record<EngravingName, HeroImage> | null;
   /** Mention des sources, affichée dans Profil. */
   credit: string;
 }

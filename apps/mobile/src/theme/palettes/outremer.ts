@@ -28,4 +28,5 @@ export const outremer: Theme = {
   partner: palette.noir, partnerSoft: palette.blancPresse,
   warn: palette.outremer, warnSoft: palette.outremerPale,
   danger: palette.outremer, dangerSoft: palette.outremerPale,
+  success: palette.outremer, successSoft: palette.outremerPale,
 };

@@ -1,111 +1,148 @@
+/**
+ * Aujourd'hui : la pesée du matin, la séance du jour (ou le prochain entraînement), l'état de la semaine.
+ * Tout tient en un écran : un geste pour peser, un pour démarrer.
+ */
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { addDays, formatDayLong, localISODate, planningWeekStart, weekdayName, type Reminder } from '@olympe/core';
+import {
+  formatDate, formatNumber, localISODate, previousPerformances, suggestNext, trainingWeekStart, weekReport, weekdayName, workoutRecords,
+} from '@olympe/core';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pulse } from '../../components/fx';
 import { Hero } from '../../components/Hero';
-import { FreeMealRow, MealRow } from '../../components/MealRow';
 import { WeighInCard } from '../../components/WeighInCard';
-import { Badge, Body, Button, Card, Row, Screen, SectionTitle, text, type IconName } from '../../components/ui';
-import { SLOT_LABEL, recipeById } from '../../data/catalog';
+import { Banner, Body, Button, Card, Row, Screen, SectionTitle } from '../../components/ui';
 import { useData } from '../../data/store';
-import { useTheme } from '../../theme';
-
-const REMINDER_ICON: Record<Reminder['kind'], IconName> = {
-  batch: 'cube-outline',
-  congeler: 'snow-outline',
-  decongeler: 'thermometer-outline',
-  cuire_riz_veille: 'time-outline',
-};
+import { WEEKDAYS, startWorkout, useTraining } from '../../data/training';
+import { useDirection, useTheme } from '../../theme';
 
 export default function Today() {
   const { repos, version, refresh } = useData();
+  const data = useTraining();
   const t = useTheme();
-  const today = localISODate(new Date());
-  const yesterday = addDays(today, -1);
+  const d = useDirection();
+  const now = new Date();
+  const today = localISODate(now);
+  const wd = now.getDay();
 
-  const { stored, yesterdayDinner } = useMemo(() => {
-    const s = repos.plans.get(planningWeekStart(today));
-    const ys = planningWeekStart(yesterday) === planningWeekStart(today) ? s : repos.plans.get(planningWeekStart(yesterday));
-    const yd = ys?.plan.meals.find((m) => m.date === yesterday && m.slot === 'diner' && m.eaters.includes('partner'));
-    return { stored: s, yesterdayDinner: yd };
-  }, [repos, today, yesterday, version]);
+  const planned = data.templates.find((x) => x.weekday === wd) ?? null;
+  const doneToday = data.workouts.filter((w) => w.date === today);
+  const next = useMemo(() => {
+    for (let k = 1; k <= 7; k++) {
+      const tpl = data.templates.find((x) => x.weekday === (wd + k) % 7);
+      if (tpl) return { tpl, inDays: k };
+    }
+    return null;
+  }, [data.templates, wd]);
+  const week = useMemo(() => weekReport({
+    weekStart: trainingWeekStart(today), weighIns: repos.weighIns.all(), workouts: data.workouts, templates: data.templates, catalog: data.catalog, baselines: data.baselines,
+  }), [repos, version, today, data]);
 
-  const askFeedback = yesterdayDinner && repos.ratings.get(yesterdayDinner.recipeId).partnerVerdict === 'a_tester';
-  const setVerdict = (verdict: 'oui' | 'non') => {
-    if (!yesterdayDinner) return;
-    repos.ratings.setPartnerVerdict(yesterdayDinner.recipeId, verdict, new Date().toISOString());
+  const start = (tplId: string | null) => {
+    const tpl = tplId ? data.templates.find((x) => x.id === tplId) ?? null : null;
+    const id = startWorkout(repos, tpl, today);
     refresh();
+    router.push({ pathname: '/seance/[id]', params: { id } });
   };
 
-  // « mercredi 11 novembre » → sur-titre « Mercredi », titre « 11 novembre ».
-  const dayAndMonth = formatDayLong(today).split(' ').slice(1).join(' ');
-  const plan = stored?.plan;
-  const meals = plan?.meals.filter((m) => m.date === today) ?? [];
-  const free = plan?.freeMeals.filter((f) => f.date === today) ?? [];
-  const reminders = plan?.reminders.filter((r) => r.date === today) ?? [];
-  const order = ['petit_dej', 'dejeuner', 'collation', 'diner'] as const;
+  const dateTitle = formatDate(today).replace(/ \d{4}$/, '');
 
   return (
-    <Screen hero={<Hero engraving="adam" kicker={weekdayName(today)} title={dayAndMonth} />}>
-      {askFeedback && yesterdayDinner && (
-        <Card tone="partner">
-          <Row style={{ flexWrap: 'nowrap' }}>
-            <Ionicons name="heart-outline" size={18} color={t.partner} />
-            <Body bold style={{ flex: 1 }}>Hier soir : {recipeById(yesterdayDinner.recipeId)?.name}</Body>
-          </Row>
-          <Body muted>Elle a aimé ? Sa réponse décide si le plat revient dans les prochains plannings.</Body>
-          <Row>
-            <View style={{ flex: 1 }}><Button label="Oui" icon="thumbs-up-outline" onPress={() => setVerdict('oui')} /></View>
-            <View style={{ flex: 1 }}><Button label="Non" icon="thumbs-down-outline" variant="secondary" onPress={() => setVerdict('non')} /></View>
-          </Row>
-        </Card>
+    <Screen hero={<Hero glyph="sigil" kicker={weekdayName(today)} title={dateTitle} />}>
+      {wd === 0 && (
+        <Banner tone="accent" icon="stats-chart-outline">Dimanche : ton bilan de la semaine est prêt dans l’onglet Bilan.</Banner>
       )}
 
       <SectionTitle>Pesée du matin</SectionTitle>
-      <WeighInCard onOpenTracking={() => router.push('/suivi')} />
+      <WeighInCard onOpenTracking={() => router.push('/poids')} />
 
-      {!plan && (
+      <SectionTitle>Séance du jour</SectionTitle>
+      {doneToday.length > 0 ? (
+        doneToday.map((w) => {
+          const records = workoutRecords(w, data.workouts, data.catalog, data.baselines).length;
+          return (
+            <Card key={w.id} onPress={() => router.push({ pathname: '/seance/[id]', params: { id: w.id } })}>
+              <Row style={{ flexWrap: 'nowrap', gap: 12 }}>
+                <Ionicons name="checkmark-circle" size={30} color={t.success} />
+                <View style={{ flex: 1 }}>
+                  <Text style={[d.type.heading, { color: t.text }]}>{w.name}</Text>
+                  <Text style={[d.type.small, { color: t.muted }]}>{w.sets.length} séries{records > 0 ? ` · ${records} record${records > 1 ? 's' : ''}` : ''}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={t.faint} />
+              </Row>
+            </Card>
+          );
+        })
+      ) : planned ? (
+        <Card tone="accent">
+          <Text style={[d.type.label, { color: t.accent }]}>Au programme</Text>
+          <Text style={[d.type.title, { color: t.text }]}>{planned.name}</Text>
+          <View style={{ gap: 6 }}>
+            {planned.exercises.slice(0, 6).map((te, i) => {
+              const ex = data.catalog.get(te.exerciseId);
+              if (!ex) return null;
+              const prev = previousPerformances(data.workouts, ex.id, today);
+              const base = te.lastKnown ?? data.baselines.get(ex.id);
+              const g = suggestNext(ex, te, prev.length ? prev : base ? [base] : []);
+              return (
+                <Row key={`${ex.id}-${i}`} style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
+                  <Text style={[d.type.body, { color: t.text, flex: 1 }]} numberOfLines={1}>{ex.name}</Text>
+                  <Text style={[d.type.number, { color: g.advice === 'monter' ? t.success : t.muted, fontSize: 14 }]}>
+                    {te.sets}×{te.repMin === te.repMax ? te.repMin : `${te.repMin}-${te.repMax}`}{g.loadKg ? ` @${formatNumber(g.loadKg)}` : ''}{g.advice === 'monter' ? ' ▲' : ''}
+                  </Text>
+                </Row>
+              );
+            })}
+            {planned.exercises.length > 6 && <Body muted>+ {planned.exercises.length - 6} exercices</Body>}
+          </View>
+          <Pulse>
+            <Button label="Démarrer la séance" icon="play" onPress={() => start(planned.id)} />
+          </Pulse>
+        </Card>
+      ) : (
         <Card>
-          <Body bold>Pas encore de planning cette semaine</Body>
-          <Body muted>Indique les soirs où ta compagne mange avec toi, puis génère la semaine.</Body>
-          <Button label="Préparer ma semaine" icon="restaurant-outline" onPress={() => router.navigate('/cuisine')} />
+          <Text style={[d.type.label, { color: t.muted }]}>Jour de repos</Text>
+          <Text style={[d.type.heading, { color: t.text }]}>Abdos courts et marche inclinée</Text>
+          {next && <Body muted>Prochaine séance : {next.tpl.name}, {next.inDays === 1 ? 'demain' : WEEKDAYS[(wd + next.inDays) % 7]!.toLowerCase()}.</Body>}
+          <Button label="Séance libre" icon="flash-outline" variant="secondary" onPress={() => start(null)} />
         </Card>
       )}
 
-      {plan && (
-        <>
-          <SectionTitle>Au menu</SectionTitle>
-          <Card>
-            {order.map((slot) => {
-              const m = meals.find((x) => x.slot === slot);
-              if (m) return <MealRow key={slot} meal={m} onPress={() => router.push({ pathname: '/recette/[id]', params: { id: m.recipeId, date: m.date, slot: m.slot } })} />;
-              if (free.some((f) => f.slot === slot)) return <FreeMealRow key={slot} label={SLOT_LABEL[slot]} onPress={() => router.push('/plaisir')} />;
-              return null;
-            })}
-            <Row style={{ justifyContent: 'space-between', marginTop: 4 }}>
-              <Body muted>Total planifié</Body>
-              <Badge label={`${plan.dailyKcal[today] ?? 0} kcal${free.length ? ' + repas libre' : ''}`} tone="accent" />
-            </Row>
-          </Card>
-
-          {reminders.length > 0 && (
-            <>
-              <SectionTitle>À faire aujourd'hui</SectionTitle>
-              <Card>
-                {reminders.map((r, i) => (
-                  <Row key={i} style={{ alignItems: 'flex-start', flexWrap: 'nowrap', gap: 10 }}>
-                    <Ionicons name={REMINDER_ICON[r.kind]} size={18} color={t.accent} style={{ marginTop: 2 }} />
-                    <Text style={[text.body, { flex: 1, color: t.text }]}>{r.text}</Text>
-                  </Row>
-                ))}
-              </Card>
-            </>
-          )}
-
-          <Button label="Liste de courses" icon="cart-outline" variant="secondary" onPress={() => router.push({ pathname: '/courses', params: { start: plan.startDate } })} />
-        </>
-      )}
+      <SectionTitle>Cette semaine</SectionTitle>
+      <Card onPress={() => router.push('/bilan')}>
+        <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
+          <View style={styles.kpi}>
+            <Text style={[d.type.label, { color: t.muted }]}>Séances</Text>
+            <Text style={[d.type.statValue, { color: t.text }]}>{week.sessions.done}<Text style={[d.type.small, { color: t.muted }]}> / {week.sessions.planned}</Text></Text>
+          </View>
+          <View style={styles.kpi}>
+            <Text style={[d.type.label, { color: t.muted }]}>Poids</Text>
+            <Text style={[d.type.statValue, { color: week.weight.deltaKg === null ? t.text : week.weight.deltaKg < 0 ? t.success : t.danger }]}>
+              {week.weight.deltaKg === null ? '—' : `${week.weight.deltaKg > 0 ? '+' : week.weight.deltaKg < 0 ? '−' : ''}${formatNumber(Math.abs(week.weight.deltaKg))}`}
+            </Text>
+          </View>
+          <View style={styles.kpi}>
+            <Text style={[d.type.label, { color: t.muted }]}>Séries</Text>
+            <Text style={[d.type.statValue, { color: t.text }]}>{formatNumber(week.totalSets)}</Text>
+          </View>
+          <View style={styles.kpi}>
+            <Text style={[d.type.label, { color: t.muted }]}>Records</Text>
+            <Text style={[d.type.statValue, { color: week.records > 0 ? t.success : t.text }]}>{week.records}</Text>
+          </View>
+        </Row>
+        <View style={styles.segments}>
+          {Array.from({ length: Math.max(week.sessions.planned, week.sessions.done) }, (_, i) => (
+            <View key={i} style={[styles.segment, { backgroundColor: i < week.sessions.done ? t.accent : t.raised }]} />
+          ))}
+        </View>
+      </Card>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  kpi: { alignItems: 'flex-start', gap: 2 },
+  segments: { flexDirection: 'row', gap: 4 },
+  segment: { flex: 1, height: 6 },
+});

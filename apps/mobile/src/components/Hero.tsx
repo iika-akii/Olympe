@@ -6,10 +6,15 @@
 import { useId } from 'react';
 import { Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, Line, LinearGradient, Polygon, Rect, Stop } from 'react-native-svg';
 import { useDirection, useTheme, type EngravingName } from '../theme';
+import { Embers } from './fx';
 import { Ornament } from './Ornament';
 import { RavenScene } from './RavenScene';
+import { Glyph, type GlyphName } from './Sigil';
+
+/** Symbole d'en-tête par défaut quand la direction n'a pas d'image (Eternal). */
+const GLYPH_OF: Record<EngravingName, GlyphName> = { adam: 'sigil', hercule: 'barbell', forge: 'forge', bacchus: 'wave', ange: 'sigil', phaeton: 'sigil' };
 
 export type { EngravingName };
 
@@ -22,6 +27,10 @@ const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: '
 export function Engraving({ name, width, height }: { name: EngravingName; width: number; height: number }) {
   const t = useTheme();
   const d = useDirection();
+  if (!d.images) {
+    const size = Math.min(width, height);
+    return <View style={{ width, height, alignItems: 'center', justifyContent: 'center' }} {...HIDDEN}><Glyph name={GLYPH_OF[name]} size={size} color={t.accent} dim={t.faint} spin /></View>;
+  }
   const img = d.images[name];
   if ('scene' in img) return <RavenScene name={img.scene} width={width} height={height} />;
   const trait = <Image source={img.source} resizeMode="cover" accessible={false} {...HIDDEN} style={{ width, height, tintColor: t.text }} />;
@@ -53,11 +62,59 @@ function Ember({ width, height }: { width: number; height: number }) {
   );
 }
 
-export function Hero({ engraving, title, kicker }: { engraving: EngravingName; title: string; kicker?: string }) {
+/** En-tête d'instrument (Eternal) : titre lourd, symbole qui tourne, braises, règle graduée. */
+function HudHero({ glyph, title, kicker }: { glyph: GlyphName; title: string; kicker?: string }) {
   const t = useTheme();
   const d = useDirection();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const H = 176;
+  return (
+    <View style={{ backgroundColor: t.bg, paddingTop: insets.top }}>
+      <View style={{ width, height: H }}>
+        <Svg width={width} height={H} style={StyleSheet.absoluteFill} {...HIDDEN}>
+          <Defs>
+            <LinearGradient id={`chaleur${id}`} x1="1" y1="0" x2="0.2" y2="1">
+              <Stop offset="0" stopColor={t.accent} stopOpacity={0.2} />
+              <Stop offset="0.6" stopColor={t.danger} stopOpacity={0.05} />
+              <Stop offset="1" stopColor={t.bg} stopOpacity={0} />
+            </LinearGradient>
+          </Defs>
+          <Rect x={0} y={0} width={width} height={H} fill={`url(#chaleur${id})`} />
+          {/* Trame de balayage, très discrète. */}
+          {Array.from({ length: Math.floor(H / 4) }, (_, i) => <Line key={i} x1={0} x2={width} y1={i * 4 + 0.5} y2={i * 4 + 0.5} stroke={t.text} strokeOpacity={0.025} strokeWidth={1} />)}
+        </Svg>
+        <Embers width={width} height={H} />
+        <View style={styles.hudGlyph} pointerEvents="none">
+          <Glyph name={glyph} size={150} color={t.accent} dim={t.faint} spin />
+        </View>
+        <View style={styles.hudText}>
+          {kicker && (
+            <View style={styles.hudKickerRow}>
+              <Svg width={14} height={14} {...HIDDEN}><Polygon points="0,0 14,0 14,14" fill={t.accent} /></Svg>
+              <Text style={[d.type.heroKicker, { color: t.accent }]}>{kicker}</Text>
+            </View>
+          )}
+          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={[d.type.heroTitle, { color: t.text }]}>{title}</Text>
+        </View>
+      </View>
+      {/* Règle graduée : un segment de rehaut, puis des graduations. */}
+      <Svg width={width} height={10} {...HIDDEN}>
+        <Line x1={16} x2={width - 16} y1={5} y2={5} stroke={t.border} strokeWidth={1} />
+        <Line x1={16} x2={80} y1={5} y2={5} stroke={t.accent} strokeWidth={3} />
+        {Array.from({ length: Math.floor((width - 112) / 12) }, (_, i) => <Line key={i} x1={96 + i * 12} x2={96 + i * 12} y1={i % 5 === 0 ? 0 : 3} y2={5} stroke={t.faint} strokeWidth={1} />)}
+      </Svg>
+    </View>
+  );
+}
+
+export function Hero({ engraving = 'adam', glyph, title, kicker }: { engraving?: EngravingName; glyph?: GlyphName; title: string; kicker?: string }) {
+  const t = useTheme();
+  const d = useDirection();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  if (!d.images || d.hero === 'eternal') return <HudHero glyph={glyph ?? GLYPH_OF[engraving]} title={title} kicker={kicker} />;
   const height = Math.round(width / d.images[engraving].ratio);
   const image = <Engraving name={engraving} width={width} height={height} />;
 
@@ -120,4 +177,7 @@ const styles = StyleSheet.create({
   ravenText: { marginTop: -14, paddingHorizontal: 16, alignItems: 'center', gap: 4 },
   ravenRule: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
   ravenLine: { width: 48, height: 1 },
+  hudGlyph: { position: 'absolute', right: -22, top: 4, opacity: 0.9 },
+  hudText: { position: 'absolute', left: 16, right: 16, bottom: 14, gap: 4 },
+  hudKickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });

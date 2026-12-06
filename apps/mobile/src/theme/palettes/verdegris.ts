@@ -22,4 +22,5 @@ export const verdegris: Theme = {
   partner: palette.encre, partnerSoft: palette.papierOmbre,
   warn: palette.vert, warnSoft: palette.vertPale,
   danger: palette.vert, dangerSoft: palette.vertPale,
+  success: palette.vert, successSoft: palette.vertPale,
 };
