@@ -6,7 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   addDays, elbowStatus, exerciseHistory, formatDayShort, localISODate, muscleLabel, reportElbowPain, setsVolume, workoutRecords,
   type Muscle, type SessionTemplate,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';

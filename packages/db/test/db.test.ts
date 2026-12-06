@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SEED_RATINGS } from '@olympe/core';
+import { SEED_RATINGS } from '@kcal0/core';
 import { LATEST_VERSION, MIGRATIONS, createRepositories, currentVersion, generateWeek, isPlanStale, migrate } from '../src';
 import { memoryDriver } from './helpers';
 

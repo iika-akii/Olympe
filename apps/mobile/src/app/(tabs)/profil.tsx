@@ -1,4 +1,4 @@
-import { DAY_TEMPLATES, NUTRITION_TARGETS, recipesToMarkdown } from '@olympe/core';
+import { DAY_TEMPLATES, NUTRITION_TARGETS, recipesToMarkdown } from '@kcal0/core';
 import { useMemo } from 'react';
 import { router } from 'expo-router';
 import { Pressable, Share, Text, View } from 'react-native';
@@ -25,7 +25,7 @@ export default function Profil() {
   };
 
   return (
-    <Screen hero={<Hero engraving="ange" kicker="Olympe" title="Profil" />}>
+    <Screen hero={<Hero engraving="ange" kicker="KCAL // 0" title="Profil" />}>
       <SectionTitle>Mon suivi</SectionTitle>
       <Button label="Poids, objectif, activité" icon="trending-down-outline" onPress={() => router.push('/suivi')} />
 

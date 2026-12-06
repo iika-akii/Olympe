@@ -1,9 +1,12 @@
 {
-  "_": "Runes d'Olympe : traits gravés (x1, y1, x2, y2) dans un repère 100 × 100 centré en 50 ; 50. Formes du vieux futhark (alphabet runique historique, domaine public) ; « olympe » est une rune liée (bind-rune) dessinée pour l'app. Lues par components/Sigil.tsx et scripts/render-icons.js.",
-  "olympe": [[50, 18, 50, 82], [50, 18, 28, 40], [50, 18, 72, 40], [50, 62, 28, 40], [50, 62, 72, 40], [50, 68, 36, 82], [50, 68, 64, 82]],
+  "_": "Runes de KCAL // 0 : traits gravés (x1, y1, x2, y2) dans un repère 100 × 100 centré en 50 ; 50. Formes du vieux futhark (alphabet runique historique, domaine public) ; « sceau » est la rune liée de l'app (Tiwaz + Algiz). Lues par components/Sigil.tsx et scripts/render-icons.js.",
+  "sceau": [[50, 18, 50, 82], [50, 18, 28, 40], [50, 18, 72, 40], [50, 62, 28, 40], [50, 62, 72, 40], [50, 68, 36, 82], [50, 68, 64, 82]],
   "uruz": [[36, 24, 36, 78], [36, 24, 65, 41], [65, 41, 65, 78]],
   "naudiz": [[50, 20, 50, 80], [32, 38, 68, 62]],
   "dagaz": [[31, 27, 31, 73], [69, 27, 69, 73], [31, 27, 69, 73], [69, 27, 31, 73]],
   "kenaz": [[62, 26, 38, 50], [38, 50, 62, 74]],
-  "jera": [[49, 21, 30, 40], [30, 40, 49, 59], [51, 41, 70, 60], [70, 60, 51, 79]]
+  "jera": [[49, 21, 30, 40], [30, 40, 49, 59], [51, 41, 70, 60], [70, 60, 51, 79]],
+  "tiwaz": [[50, 20, 50, 80], [50, 20, 32, 39], [50, 20, 68, 39]],
+  "ehwaz": [[32, 24, 32, 78], [68, 24, 68, 78], [32, 24, 50, 46], [50, 46, 68, 24]],
+  "thurisaz": [[40, 20, 40, 80], [40, 32, 63, 50], [63, 50, 40, 68]]
 }

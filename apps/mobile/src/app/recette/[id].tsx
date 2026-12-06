@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   formatDayLong, planningWeekStart, portionView, recipeMacros, type MealSlot, type PartnerVerdict, type PortionViewLine,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';

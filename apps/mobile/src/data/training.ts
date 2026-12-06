@@ -1,6 +1,7 @@
 /** Lecture des données d'entraînement, relue après chaque écriture (compteur `version` du store). */
-import { catalogOf, type Exercise, type SessionTemplate, type SetPerf, type Workout } from '@olympe/core';
+import { catalogOf, type Exercise, type SessionTemplate, type SetPerf, type Workout } from '@kcal0/core';
 import { useMemo } from 'react';
+import type { GlyphName } from '../components/Sigil';
 import { useData } from './store';
 
 export interface TrainingData {
@@ -26,6 +27,17 @@ export function useTraining(): TrainingData {
       baselines: repos.training.baselines(),
     };
   }, [repos, version]);
+}
+
+/**
+ * Rune d'une séance, d'après son type : Upper → Tiwaz (le guerrier), Lower → Ehwaz (le cheval, l'élan),
+ * grip G1 / G2 → Thurisaz (l'épine, la poigne) ; séance libre ou autre → Uruz (la force).
+ */
+export function sessionRune(name: string, templateId: string | null): GlyphName {
+  if (templateId === 'g1' || templateId === 'g2' || /^g\d\b/i.test(name.trim()) || /grip/i.test(name)) return 'thurisaz';
+  if (/upper|haut/i.test(name)) return 'tiwaz';
+  if (/lower|bas|jambes/i.test(name)) return 'ehwaz';
+  return 'uruz';
 }
 
 /** Identifiant unique local (pas de serveur). */

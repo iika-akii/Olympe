@@ -1,6 +1,6 @@
 import {
   DAY_TEMPLATES, NUTRITION_TARGETS, adaptRecipe, displayQuantity, type AdaptationMode, type AdaptationResult, type MealSlot,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Badge, Banner, Body, Card, Chip, Row, Screen, SectionTitle, text } from '../components/ui';

@@ -1,7 +1,7 @@
 import {
   DAY_TEMPLATES, NUTRITION_TARGETS, START_WEIGHT_KG, addDays, compareDeficits, decideAdjustment, formatNumber,
   healthAverages, localISODate, projectGoal, summarizeProgress, weightTrend, type AdjustmentDecision,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { useMemo } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
 import { GoalPath } from '../components/GoalPath';

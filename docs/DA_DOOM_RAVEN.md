@@ -1,4 +1,4 @@
-# Olympe : directions artistiques « Doom » et « Raven »
+# KCAL // 0 (anciennement Olympe) : directions artistiques « Doom » et « Raven »
 
 > 14 novembre 2026, revu le 3 décembre · Branche `claude/da-couleurs` · Directions : `apps/mobile/src/theme/directions/` · Palettes : `apps/mobile/src/theme/palettes/` · Planches : `docs/couleurs/`
 

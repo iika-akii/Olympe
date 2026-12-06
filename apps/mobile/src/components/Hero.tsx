@@ -14,7 +14,7 @@ import { RavenScene } from './RavenScene';
 import { Glyph, type GlyphName } from './Sigil';
 
 /** Symbole d'en-tête par défaut quand la direction n'a pas d'image (Eternal). */
-const GLYPH_OF: Record<EngravingName, GlyphName> = { adam: 'olympe', hercule: 'uruz', forge: 'kenaz', bacchus: 'jera', ange: 'olympe', phaeton: 'olympe' };
+const GLYPH_OF: Record<EngravingName, GlyphName> = { adam: 'sceau', hercule: 'uruz', forge: 'kenaz', bacchus: 'jera', ange: 'sceau', phaeton: 'sceau' };
 
 export type { EngravingName };
 
@@ -159,6 +159,16 @@ function ArcadeHero({ glyph, title, kicker }: { glyph: GlyphName; title: string;
       </Svg>
     </View>
   );
+}
+
+/**
+ * Rune d'un écran de travail (séance, séance type) : fixe, sans braises ni grille, à côté du titre.
+ * Orange braise (Eternal) ou cyan d'information (Arcade).
+ */
+export function ScreenRune({ name, size = 80 }: { name: GlyphName; size?: number }) {
+  const t = useTheme();
+  const d = useDirection();
+  return <Glyph name={name} size={size} color={d.shape.tactical ? t.info : t.accent} dim={d.shape.tactical ? t.border : t.faint} />;
 }
 
 export function Hero({ engraving = 'adam', glyph, title, kicker }: { engraving?: EngravingName; glyph?: GlyphName; title: string; kicker?: string }) {

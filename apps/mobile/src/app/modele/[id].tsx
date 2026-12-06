@@ -4,16 +4,17 @@
  * Les séances déjà faites ne changent pas.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { DEFAULT_REST_SEC, METHOD_LABELS, formatNumber, methodOf, type Exercise, type Progression, type ProgressionMethod, type SessionTemplate, type TemplateExercise } from '@olympe/core';
+import { DEFAULT_REST_SEC, METHOD_LABELS, formatNumber, methodOf, type Exercise, type Progression, type ProgressionMethod, type SessionTemplate, type TemplateExercise } from '@kcal0/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ExerciseForm } from '../../components/ExerciseForm';
+import { ScreenRune } from '../../components/Hero';
 import { StepBox } from '../../components/training';
 import { Body, Button, Card, Chip, Row, Screen, SectionTitle } from '../../components/ui';
 import { confirmAction } from '../../data/confirm';
 import { useData } from '../../data/store';
-import { WEEKDAYS_SHORT, newId, useTraining } from '../../data/training';
+import { WEEKDAYS_SHORT, newId, sessionRune, useTraining } from '../../data/training';
 import { useDirection, useTheme } from '../../theme';
 
 const SUPERSETS = ['A', 'B', 'C'] as const;
@@ -73,7 +74,8 @@ export default function Modele() {
 
   return (
     <Screen>
-      <View style={{ gap: 4 }}>
+      <Row style={{ flexWrap: 'nowrap', gap: 12, alignItems: 'flex-end' }}>
+      <View style={{ flex: 1, gap: 4 }}>
         <Text style={[d.type.label, { color: t.muted }]}>Nom de la séance</Text>
         <TextInput
           accessibilityLabel="Nom de la séance"
@@ -84,6 +86,8 @@ export default function Modele() {
           style={[d.type.heading, { color: t.text, borderWidth: 1, borderColor: t.borderStrong, paddingHorizontal: 12, minHeight: 52 }]}
         />
       </View>
+        <ScreenRune name={sessionRune(tpl.name, isNew ? null : tpl.id)} size={76} />
+      </Row>
       <Text style={[d.type.label, { color: t.muted }]}>Jour</Text>
       <Row>
         {DAY_ORDER.map((wd) => <Chip key={wd} label={WEEKDAYS_SHORT[wd]!} selected={tpl.weekday === wd} onPress={() => setTpl((x) => ({ ...x, weekday: x.weekday === wd ? null : wd }))} />)}

@@ -5,7 +5,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   START_WEIGHT_KG, addDays, formatDayLong, formatDayShort, formatNumber, localISODate, projectGoal, summarizeProgress, weightTrend,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CountUp, haptic } from '../../components/fx';

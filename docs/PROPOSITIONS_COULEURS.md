@@ -1,4 +1,4 @@
-# Olympe : propositions de couleurs
+# KCAL // 0 (anciennement Olympe) : propositions de couleurs
 
 > 14 novembre 2026 · Branche `claude/da-couleurs` · Palettes : `apps/mobile/src/theme/palettes/` · Planches : `docs/couleurs/`
 >

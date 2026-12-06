@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXERCISES, SESSION_TEMPLATES } from '@olympe/core';
+import { EXERCISES, SESSION_TEMPLATES } from '@kcal0/core';
 import { MIGRATIONS, createRepositories, migrate } from '../src';
 import { memoryDriver } from './helpers';
 

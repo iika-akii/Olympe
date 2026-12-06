@@ -69,5 +69,5 @@ export const eternal: Direction = {
   ornament: 'chevron',
   hero: 'eternal',
   images: null,
-  credit: 'Symboles et animations dessinés pour Olympe.',
+  credit: 'Symboles et animations dessinés pour KCAL // 0.',
 };

@@ -1,7 +1,7 @@
 /**
  * Un exercice : courbe de progression (force estimée par séance), records, historique, et sa fiche modifiable.
  */
-import { exerciseHistory, formatDayShort, formatNumber, setScore, type Exercise } from '@olympe/core';
+import { exerciseHistory, formatDayShort, formatNumber, setScore, type Exercise } from '@kcal0/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';

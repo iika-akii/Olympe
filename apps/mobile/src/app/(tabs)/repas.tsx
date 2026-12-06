@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { addDays, formatDayLong, localISODate, planningWeekStart, weekdayName, type Reminder } from '@olympe/core';
+import { addDays, formatDayLong, localISODate, planningWeekStart, weekdayName, type Reminder } from '@kcal0/core';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';

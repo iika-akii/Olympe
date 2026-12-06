@@ -5,7 +5,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   WEEKLY_SETS_TARGET, addDays, formatDayShort, formatNumber, localISODate, muscleLabel, trainingWeekStart, volumeZone, weekReport,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CountUp, Gauge } from '../../components/fx';

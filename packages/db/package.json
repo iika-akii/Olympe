@@ -1,5 +1,5 @@
 {
-  "name": "@olympe/db",
+  "name": "@kcal0/db",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
   },
   "dependencies": {
-    "@olympe/core": "workspace:*"
+    "@kcal0/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.10.2",

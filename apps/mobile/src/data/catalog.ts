@@ -1,4 +1,4 @@
-import { INGREDIENTS, RECIPES, SUBSTITUTIONS, indexIngredients, type MealSlot, type PartnerVerdict, type Recipe } from '@olympe/core';
+import { INGREDIENTS, RECIPES, SUBSTITUTIONS, indexIngredients, type MealSlot, type PartnerVerdict, type Recipe } from '@kcal0/core';
 
 export const INDEX = indexIngredients(INGREDIENTS);
 const BY_ID = new Map(RECIPES.map((r) => [r.id, r]));

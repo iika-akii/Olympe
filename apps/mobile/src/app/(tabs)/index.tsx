@@ -6,7 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   addDays, elbowStatus, formatDate, formatDayShort, formatNumber, localISODate, previousPerformances, suggestNext, trainingWeekStart,
   weekReport, weekdayName, workoutRecords, type Exercise, type Suggestion, type TemplateExercise,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -65,7 +65,7 @@ export default function Today() {
   const dateTitle = formatDate(today).replace(/ \d{4}$/, '');
 
   return (
-    <Screen hero={<Hero glyph="olympe" kicker={weekdayName(today)} title={dateTitle} />}>
+    <Screen hero={<Hero glyph="sceau" kicker={weekdayName(today)} title={dateTitle} />}>
       {wd === 0 && (
         <Banner tone="accent" icon="stats-chart-outline">Dimanche : ton bilan de la semaine est prêt dans l’onglet Bilan.</Banner>
       )}

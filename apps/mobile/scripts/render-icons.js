@@ -1,5 +1,5 @@
 /**
- * Icône, icône adaptative Android, écran de lancement et favicon : la rune « olympe » dans son cadran,
+ * Icône, icône adaptative Android, écran de lancement et favicon : le sceau (rune liée de l'app) dans son cadran,
  * mêmes tracés que l'app (src/components/runes.json, src/components/Sigil.tsx).
  * Usage : node scripts/render-icons.js   (Playwright et Chromium doivent être installés)
  */
@@ -16,7 +16,7 @@ function chiselCut([x1, y1, x2, y2], w) {
   return [[x1, y1], [x1 + ux * t + nx * h, y1 + uy * t + ny * h], [x2 - ux * t + nx * h, y2 - uy * t + ny * h], [x2, y2], [x2 - ux * t - nx * h, y2 - uy * t - ny * h], [x1 + ux * t - nx * h, y1 + uy * t - ny * h]]
     .map((p) => p.map((v) => v.toFixed(2)).join(',')).join(' ');
 }
-const rune = (color, w, glow) => RUNES.olympe.map((s) => chiselCut(s, w)).map((pts) =>
+const rune = (color, w, glow) => RUNES.sceau.map((s) => chiselCut(s, w)).map((pts) =>
   (glow ? `<polygon points="${pts}" fill="${color}" opacity="0.4" filter="url(#halo)"/>` : '') + `<polygon points="${pts}" fill="${color}"/>`).join('');
 const ring = (color, dim) => `
   <path d="M 50 4 A 46 46 0 0 1 89.8 27" fill="none" stroke="${color}" stroke-width="2.6"/>

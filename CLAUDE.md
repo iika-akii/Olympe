@@ -1,6 +1,6 @@
-# Olympe
+# KCAL // 0
 
-App perso diète, cuisine, courses, entraînement, suivi. Utilisateur unique, interface en français.
+App perso diète, cuisine, courses, entraînement, suivi. Utilisateur unique, interface en français. Anciennement « Olympe » : paquets `@kcal0/*` ; l'identifiant Android `com.iikaakii.olympe` et la base `olympe.db` gardent l'ancien nom exprès (les changer installerait une autre app, ou repartirait d'une base vide).
 
 - Contexte et règles métier : `docs/CONTEXTE_UTILISATEUR.md` (fait foi)
 - Architecture et décisions : `docs/ARCHITECTURE.md`

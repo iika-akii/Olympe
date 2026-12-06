@@ -1,7 +1,7 @@
 import {
   DAY_TEMPLATES, INGREDIENTS, NUTRITION_TARGETS, RECIPES, addDays, indexIngredients, partnerMealsFromDates, planWeek,
   type ISODate, type PartnerMeal,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { transaction, type SqlDriver } from './driver';
 import type { Repositories, StoredPlan } from './repositories';
 

@@ -1,4 +1,4 @@
-# Olympe : architecture
+# KCAL // 0 : architecture
 
 > Mise à jour : 12 novembre 2026 · Règles métier : `docs/CONTEXTE_UTILISATEUR.md` · Direction artistique : `docs/DIRECTION_ARTISTIQUE.md`
 > Légende : **[Certain]** preuve concrète · **[Probable]** déduction forte · **[Incertain]** hypothèse à valider
@@ -79,7 +79,7 @@ app/            Écrans (Expo Router). Lisent les données, appellent core, asse
   recette/[id] · courses · plaisir · suivi      écrans empilés, avec barre de titre et retour
 components/
   Hero.tsx           En-tête d'onglet : panneau sur grille (Arcade), en-tête d'instrument (Eternal) ou gravure teintée (autres DA), titre
-  Sigil.tsx · runes.json · fx.tsx · Chamfer.tsx    Runes gravées (vieux futhark, rune liée d'Olympe), animations (braises, pulsation, compteurs, jauges, flash ou bandeau de record, vibrations), plaques à coins coupés (deux sens, trapèze, dégradé, liseré, lueur)
+  Sigil.tsx · runes.json · fx.tsx · Chamfer.tsx    Runes gravées (vieux futhark, sceau de l'app), animations (braises, pulsation, compteurs, jauges, flash ou bandeau de record, vibrations), plaques à coins coupés (deux sens, trapèze, dégradé, liseré, lueur)
   training.tsx · ExerciseForm.tsx     Saisie d'une série, minuteur de repos, courbe de progression, fiche d'exercice
   ui.tsx             Primitives : Screen, Card, Title, SectionTitle, Body, Stat, Stepper, NumberField, Badge, Banner, Button, Chip, CheckBox, Keycap, Segments…
   MealRow · WeighInCard · WeightChart · GoalPath      composants métier, sans calcul : ils affichent un résultat de core

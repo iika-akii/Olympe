@@ -7,16 +7,17 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   DEFAULT_REST_SEC, addDays, formatDayLong, formatNumber, nextSetTarget, previousPerformances, setScore, suggestNext,
   type Advice, type Exercise, type LoggedSet, type SetPerf, type SetRole, type TemplateExercise, type Workout,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { haptic, useFx } from '../../components/fx';
+import { ScreenRune } from '../../components/Hero';
 import { RestTimer, StepBox, methodLabel, restLabel, roleLabel, schemeLabel, shortSet } from '../../components/training';
 import { Banner, Body, Button, Card, Keycap, Row, SectionTitle, Segments, type IconName, type Tone } from '../../components/ui';
 import { useData } from '../../data/store';
 import { confirmAction } from '../../data/confirm';
-import { useTraining } from '../../data/training';
+import { sessionRune, useTraining } from '../../data/training';
 import { useDirection, useTheme } from '../../theme';
 
 const ADVICE: Record<Advice, { tone: Tone; icon: IconName }> = {
@@ -119,9 +120,9 @@ export default function Seance() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView contentContainerStyle={[styles.screen, { paddingBottom: rest ? 140 : 56 }]} keyboardShouldPersistTaps="handled">
-        <View style={{ gap: 4 }}>
+        <Row style={{ flexWrap: 'nowrap', gap: 12, alignItems: 'center' }}>
+        <View style={{ flex: 1, gap: 4 }}>
           <Text style={[d.type.label, { color: t.accent }]}>{doneSets} / {plannedSets} séries</Text>
-          <Segments total={Math.min(plannedSets, 40)} filled={Math.round((doneSets / Math.max(1, plannedSets)) * Math.min(plannedSets, 40))} color={t.accent} label={`${doneSets} séries sur ${plannedSets}`} />
           <Text accessibilityRole="header" style={[d.type.title, { color: t.text }]}>{workout.name}</Text>
           <Row style={{ flexWrap: 'nowrap', gap: 4 }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Jour précédent" hitSlop={8} onPress={() => save({ ...workout, date: addDays(workout.date, -1) })}>
@@ -133,6 +134,9 @@ export default function Seance() {
             </Pressable>
           </Row>
         </View>
+          <ScreenRune name={sessionRune(workout.name, workout.templateId)} size={84} />
+        </Row>
+        <Segments total={Math.min(plannedSets, 40)} filled={Math.round((doneSets / Math.max(1, plannedSets)) * Math.min(plannedSets, 40))} color={t.accent} label={`${doneSets} séries sur ${plannedSets}`} />
 
         {template?.note ? <Banner tone="info" icon="information-circle-outline">{template.note}</Banner> : null}
 

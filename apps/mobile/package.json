@@ -1,5 +1,5 @@
 {
-  "name": "@olympe/mobile",
+  "name": "@kcal0/mobile",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
@@ -17,8 +17,8 @@
     "@expo-google-fonts/spectral": "^0.4.1",
     "@expo-google-fonts/teko": "^0.4.1",
     "@expo/vector-icons": "^15.1.1",
-    "@olympe/core": "workspace:*",
-    "@olympe/db": "workspace:*",
+    "@kcal0/core": "workspace:*",
+    "@kcal0/db": "workspace:*",
     "expo": "~58.0.24",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",

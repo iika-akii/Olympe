@@ -1,4 +1,4 @@
-import { daysBetween, formatDayShort, formatNumber, type WeightPoint } from '@olympe/core';
+import { daysBetween, formatDayShort, formatNumber, type WeightPoint } from '@kcal0/core';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { useTheme } from '../theme';

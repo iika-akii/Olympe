@@ -1,10 +1,10 @@
-# Olympe V1 : direction artistique « Eternal »
+# KCAL // 0 V1 : direction artistique « Eternal »
 
 > 6 décembre 2026 · Palette : `apps/mobile/src/theme/palettes/eternal.ts` · Direction : `apps/mobile/src/theme/directions/eternal.ts` · Runes : `apps/mobile/src/components/Sigil.tsx`, `runes.json` · Animations : `apps/mobile/src/components/fx.tsx`
 
 ## Idée
 
-L'interface d'un équipement de combat, dans les couleurs de Doom Eternal : métal noirci, orange braise, rouge, vert armure. **Aucun démon, aucune image, aucun élément graphique du jeu** (ni logo, ni symbole du Slayer, ni police du jeu) : seulement des symboles d'instrument dessinés pour Olympe et des animations qui ponctuent les vrais événements (une série validée, un record, un chiffre qui change).
+L'interface d'un équipement de combat, dans les couleurs de Doom Eternal : métal noirci, orange braise, rouge, vert armure. **Aucun démon, aucune image, aucun élément graphique du jeu** (ni logo, ni symbole du Slayer, ni police du jeu) : seulement des symboles d'instrument dessinés pour l'app et des animations qui ponctuent les vrais événements (une série validée, un record, un chiffre qui change).
 
 ## Couleurs
 
@@ -45,15 +45,21 @@ Contrastes mesurés (WCAG 2.1) :
 - **Plaques à coins coupés** (12 px) : cartes et boutons. Une encoche de rehaut souligne le coin coupé des cartes actives.
 - **Double chevron** devant chaque titre de section.
 - **En-tête d'instrument** : grand titre en capitales, étiquette d'angle orange, trame de balayage, chaleur orange en haut à droite, règle graduée.
-- **Runes gravées** dans un cadran gradué qui tourne lentement (6/12/2026, demande de l'utilisateur : des runes à la place des symboles). Formes du **vieux futhark** (alphabet runique historique, domaine public), traits taillés en pointe comme au ciseau ; tracés dans `src/components/runes.json`. La rune de l'app est une rune liée dessinée pour Olympe : **aucune rune, aucun symbole ni aucune écriture tirés d'un jeu** (ni marque du Slayer, ni écriture Maykr, ni sceau de démon).
+- **Runes gravées** dans un cadran gradué qui tourne lentement (6/12/2026, demande de l'utilisateur : des runes à la place des symboles). Formes du **vieux futhark** (alphabet runique historique, domaine public), traits taillés en pointe comme au ciseau ; tracés dans `src/components/runes.json`. La rune de l'app (le sceau) est une rune liée dessinée pour l'app : **aucune rune, aucun symbole ni aucune écriture tirés d'un jeu** (ni marque du Slayer, ni écriture Maykr, ni sceau de démon).
 
 | Écran | Rune | Sens |
 |---|---|---|
-| Icône, écran de démarrage, Aujourd'hui | **Olympe** : Tiwaz ᛏ et Algiz ᛉ liées en fer de lance sur une hampe, racines d'Algiz renversée | Victoire et protection |
+| Icône, écran de démarrage, Aujourd'hui | **Sceau** : Tiwaz ᛏ et Algiz ᛉ liées en fer de lance sur une hampe, racines d'Algiz renversée | Victoire et protection |
 | Entraînement | Uruz ᚢ | La force (l'aurochs) |
 | Poids | Naudiz ᚾ | La nécessité, la discipline |
 | Bilan | Dagaz ᛞ | Le jour, le cycle qui se boucle |
 | Forger, Repas (masqués) | Kenaz ᚲ, Jera ᛃ | Le feu de la forge, la récolte |
+| Séance et séance type Upper | Tiwaz ᛏ | Le guerrier |
+| Séance et séance type Lower | Ehwaz ᛖ | Le cheval, l'élan |
+| Séance et séance type G1, G2 (grip) | Thurisaz ᚦ | L'épine, le marteau : la poigne |
+| Séance libre ou autre | Uruz ᚢ | La force |
+
+Sur les écrans de travail (séance, séance type), la rune est fixe, à côté du titre, sans braises ; elle suit le nom de la séance (`sessionRune`, `data/training.ts`).
 
 L'icône et l'écran de lancement se régénèrent depuis les mêmes tracés : `node scripts/render-icons.js` (dans `apps/mobile`).
 

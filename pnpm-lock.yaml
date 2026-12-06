@@ -52,10 +52,10 @@ importers:
       '@expo/vector-icons':
         specifier: ^15.1.1
         version: 15.1.1(expo-font@58.0.12(expo@58.0.24)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@olympe/core':
+      '@kcal0/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@olympe/db':
+      '@kcal0/db':
         specifier: workspace:*
         version: link:../../packages/db
       expo:
@@ -128,7 +128,7 @@ importers:
 
   packages/db:
     dependencies:
-      '@olympe/core':
+      '@kcal0/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

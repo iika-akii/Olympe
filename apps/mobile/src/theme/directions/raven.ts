@@ -75,5 +75,5 @@ export const raven: Direction = {
     ange: { scene: 'portrait', ratio: 400 / 245 },
     phaeton: { scene: 'nuee', ratio: 1 },
   },
-  credit: 'Corbeaux dessinés pour Olympe.',
+  credit: 'Corbeaux dessinés pour KCAL // 0.',
 };

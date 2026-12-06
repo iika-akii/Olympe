@@ -73,5 +73,5 @@ export const arcade: Direction = {
   ornament: 'bloc',
   hero: 'arcade',
   images: null,
-  credit: 'Règles d’interface du guide fourni ; symboles dessinés pour Olympe.',
+  credit: 'Règles d’interface du guide fourni ; symboles dessinés pour KCAL // 0.',
 };

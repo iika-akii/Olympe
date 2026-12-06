@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { START_WEIGHT_KG, formatNumber, localISODate, summarizeProgress } from '@olympe/core';
+import { START_WEIGHT_KG, formatNumber, localISODate, summarizeProgress } from '@kcal0/core';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useData } from '../data/store';

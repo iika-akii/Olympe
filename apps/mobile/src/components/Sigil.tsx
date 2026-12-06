@@ -1,16 +1,19 @@
 /**
- * Symboles d'Olympe : des runes gravées dans un cadran. Formes du vieux futhark (alphabet runique historique,
+ * Symboles de KCAL // 0 : des runes gravées dans un cadran. Formes du vieux futhark (alphabet runique historique,
  * domaine public) et une rune liée dessinée pour l'app ; aucun logo ni symbole de jeu. Tracés : runes.json
  * (partagés avec scripts/render-icons.js, qui en tire l'icône). Décoratifs : masqués aux lecteurs d'écran.
  *
  * | Rune | Sens | Où |
  * |---|---|---|
- * | olympe : Tiwaz + Algiz liées en fer de lance, racines d'Algiz inversée | victoire, protection | icône, écran d'attente, Aujourd'hui |
+ * | sceau : Tiwaz + Algiz liées en fer de lance, racines d'Algiz inversée | victoire, protection | icône, écran d'attente, Aujourd'hui |
  * | uruz ᚢ | force, l'aurochs | Entraînement |
  * | naudiz ᚾ | nécessité, discipline | Poids |
  * | dagaz ᛞ | le jour, le cycle qui se boucle | Bilan |
  * | kenaz ᚲ | le feu de la forge | Forger (masqué) |
  * | jera ᛃ | la récolte | Repas (masqué) |
+ * | tiwaz ᛏ | le guerrier | séances Upper |
+ * | ehwaz ᛖ | le cheval, l'élan | séances Lower |
+ * | thurisaz ᚦ | l'épine, le marteau : la poigne | séances de grip (G1, G2) |
  */
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
@@ -20,7 +23,7 @@ import RUNES from './runes.json';
 const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 const native = Platform.OS !== 'web';
 
-export type GlyphName = 'olympe' | 'uruz' | 'naudiz' | 'dagaz' | 'kenaz' | 'jera';
+export type GlyphName = 'sceau' | 'uruz' | 'naudiz' | 'dagaz' | 'kenaz' | 'jera' | 'tiwaz' | 'ehwaz' | 'thurisaz';
 
 /**
  * Un trait gravé : losange étiré aux deux bouts pointus, comme une entaille au ciseau.

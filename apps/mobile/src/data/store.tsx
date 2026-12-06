@@ -1,4 +1,4 @@
-import { createRepositories, migrate, type Repositories, type SqlDriver } from '@olympe/db';
+import { createRepositories, migrate, type Repositories, type SqlDriver } from '@kcal0/db';
 import { openDatabaseAsync, openDatabaseSync } from 'expo-sqlite';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
@@ -13,6 +13,7 @@ interface DataContextValue {
 }
 
 const DataContext = createContext<DataContextValue | null>(null);
+// Nom d'avant le renommage en KCAL // 0 (6/12/2026), gardé exprès : le changer ferait repartir l'app d'une base vide.
 const DB_NAME = 'olympe.db';
 
 function openDriver(): { db: SqlDriver; repos: Repositories } {

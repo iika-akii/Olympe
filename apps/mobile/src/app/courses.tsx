@@ -1,4 +1,4 @@
-import { AISLES, AISLE_LABELS, formatShoppingAmount, formatShoppingListText, formatWeekRange } from '@olympe/core';
+import { AISLES, AISLE_LABELS, formatShoppingAmount, formatShoppingListText, formatWeekRange } from '@kcal0/core';
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, Share, StyleSheet, Text, View } from 'react-native';

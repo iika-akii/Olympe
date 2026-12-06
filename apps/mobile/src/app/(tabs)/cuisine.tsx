@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   addDays, formatDayShort, formatWeekRange, localISODate, planningWeekStart, shareableMeals, weekDates, weekdayName, type PartnerMeal,
-} from '@olympe/core';
-import { generateWeek, isPlanStale } from '@olympe/db';
+} from '@kcal0/core';
+import { generateWeek, isPlanStale } from '@kcal0/db';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Switch, Text, View } from 'react-native';

@@ -3,7 +3,7 @@
  * étiquettes de muscles et de tendance. Toutes les couleurs et polices viennent du thème.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { METHOD_LABELS, formatNumber, methodOf, muscleLabel, type Exercise, type Muscle, type SetRole, type TemplateExercise, type Trend } from '@olympe/core';
+import { METHOD_LABELS, formatNumber, methodOf, muscleLabel, type Exercise, type Muscle, type SetRole, type TemplateExercise, type Trend } from '@kcal0/core';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Circle, Line, Path, Polyline } from 'react-native-svg';

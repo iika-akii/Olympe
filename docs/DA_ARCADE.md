@@ -1,17 +1,17 @@
-# Olympe V1 : 2e interface « Arcade »
+# KCAL // 0 V1 : 2e interface « Arcade »
 
 > 6 décembre 2026 · Source : guide « Design System & Consignes UI » fourni par l'utilisateur (PDF, 7 pages), préréglage **Default (Arcade)**
 > Palette : `apps/mobile/src/theme/palettes/arcade.ts` · Direction : `apps/mobile/src/theme/directions/arcade.ts` · Primitives : `apps/mobile/src/components/ui.tsx`, `Chamfer.tsx`, `fx.tsx`, `Hero.tsx`
 
 ## Statut
 
-Essai, au choix avec Eternal en bas de l'écran **Aujourd'hui**. Arcade s'ouvre par défaut à la mise à jour ; le choix est gardé dans la base (clé `apparence`). Aucun logo, symbole, personnage ni police de jeu : seulement les règles d'ergonomie et de couleur du guide, et les symboles dessinés pour Olympe.
+Essai, au choix avec Eternal en bas de l'écran **Aujourd'hui**. Arcade s'ouvre par défaut à la mise à jour ; le choix est gardé dans la base (clé `apparence`). Aucun logo, symbole, personnage ni police de jeu : seulement les règles d'ergonomie et de couleur du guide, et les runes gravées pour KCAL // 0.
 
 ## Couleurs : rôles du guide → rôles de l'app
 
 Règle 80 / 15 / 5 : surfaces sombres neutres, texte et filets, néons réservés aux états (sélection, jauges, alertes).
 
-| Guide | Valeur | Rôle dans Olympe |
+| Guide | Valeur | Rôle dans KCAL // 0 |
 |---|---|---|
 | Abyssal Void | `#0A0D10` | Fond |
 | Obsidian Slate | `#12171D` | Cartes, panneaux, minuteur |
@@ -56,7 +56,7 @@ Contrastes mesurés (WCAG 2.1, seuil 4,5:1 pour le texte, 3:1 pour les composant
 
 ## Composants : guide → implémentation
 
-| Guide | Dans Olympe |
+| Guide | Dans KCAL // 0 |
 |---|---|
 | Aucun arrondi, chanfreins à 45° | Rayon 0 partout ; panneaux coupés à 16 px en haut à droite et en bas à gauche (`Chamfer`, coins `tr-bl`), comme l'exemple CSS du guide |
 | Boutons trapézoïdaux : repos olive + filet ambre atténué ; focus en dégradé 135° `#FF8F00` → `#FF6F00`, texte sombre ; clic : +2 px à droite et lueur de 4 px | `Button` : deux coins du haut coupés ; action principale en dégradé ; secondaire olive à filet ambre à 55 % ; pressé : décalage de 2 px et lueur sur les bords |

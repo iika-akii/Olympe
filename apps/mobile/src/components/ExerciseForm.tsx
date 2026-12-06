@@ -1,5 +1,5 @@
 /** Formulaire d'un exercice : nom, muscles principaux et secondaires, unilatéral, mesure, pas de charge. */
-import { MUSCLES, type Exercise, type Muscle } from '@olympe/core';
+import { MUSCLES, type Exercise, type Muscle } from '@kcal0/core';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 import { useDirection, useTheme } from '../theme';

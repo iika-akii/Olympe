@@ -1,4 +1,6 @@
-# Olympe
+# KCAL // 0
+
+> Anciennement Olympe (renommé le 6/12/2026). Le dépôt GitHub garde son nom `olympe` tant qu'il n'est pas renommé dans ses réglages.
 
 App personnelle : diète, cuisine et courses, base de plats adaptable aux macros, entraînement, suivi du poids.
 

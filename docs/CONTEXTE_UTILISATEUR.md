@@ -10,6 +10,8 @@
 
 L'utilisateur a déjà un projet **Olympe** (React Native + Expo, 5 onglets : Olympe, Entraînement, Forger, Cuisine, Profil), qui couvre déjà le suivi de diète, la planification de repas avec liste de courses et l'entraînement. L'ordre de construction prévu est : Cuisine → Entraînement → Socle métriques → Podomètre → Journal nutrition → Tes travaux → Forger → Coach.
 
+**Renommage du 6/12/2026** : le projet et l'app s'appellent désormais **KCAL // 0** (paquets `@kcal0/*`).
+
 **Décision du 9/11/2026** : le dépôt `iika-akii/Olympe` est créé de zéro (aucun code Olympe n'existait). Ce fichier sert de contexte à tout le projet.
 
 Discipline de développement imposée : **headless-first**. Les règles métier, le modèle de données et les tests passent avant l'UI.

@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { PlannedMeal } from '@olympe/core';
+import type { PlannedMeal } from '@kcal0/core';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SLOT_LABEL, recipeById } from '../data/catalog';
 import { TOUCH, useTheme } from '../theme';

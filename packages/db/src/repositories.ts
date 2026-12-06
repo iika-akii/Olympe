@@ -1,7 +1,7 @@
 import {
   DEFAULT_DAY_TEMPLATE_ID, DEFAULT_GOAL_KG, SEED_RATINGS,
   type DailyHealth, type ElbowPause, type ISODate, type PartnerMeal, type PartnerVerdict, type RecipeRating, type WeekPlan, type WeighIn,
-} from '@olympe/core';
+} from '@kcal0/core';
 import type { SqlDriver } from './driver';
 import { trainingRepo } from './training';
 

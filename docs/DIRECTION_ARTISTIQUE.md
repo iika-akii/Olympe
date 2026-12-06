@@ -1,4 +1,4 @@
-# Olympe : direction artistique « Gravure »
+# KCAL // 0 (anciennement Olympe) : direction artistique « Gravure »
 
 > 12 novembre 2026 · Palette : `apps/mobile/src/theme/palettes/gravure.ts` · En-tête gravé : `apps/mobile/src/components/Hero.tsx` · Primitives : `apps/mobile/src/components/ui.tsx`
 

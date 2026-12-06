@@ -1,4 +1,4 @@
-import { TARGET_PACE_KG_PER_WEEK, formatDate, formatNumber, type GoalProjection, type ProgressSummary } from '@olympe/core';
+import { TARGET_PACE_KG_PER_WEEK, formatDate, formatNumber, type GoalProjection, type ProgressSummary } from '@kcal0/core';
 import { StyleSheet, Text, View } from 'react-native';
 import { radius, useTheme } from '../theme';
 import { Body, text } from './ui';

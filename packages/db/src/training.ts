@@ -1,11 +1,11 @@
 /**
  * Stockage de l'entraînement : exercices, modèles de séance (ajoutés, modifiés, supprimés par l'utilisateur),
- * séances réalisées. Le programme de départ (`@olympe/core`, seed) est inséré une seule fois.
+ * séances réalisées. Le programme de départ (`@kcal0/core`, seed) est inséré une seule fois.
  */
 import {
   EXERCISES, OBSOLETE_EXERCISES, PROGRAM_VERSION, SESSION_TEMPLATES,
   type Exercise, type ISODate, type LoggedSet, type Muscle, type Progression, type SessionTemplate, type SetPerf, type TemplateExercise, type Workout,
-} from '@olympe/core';
+} from '@kcal0/core';
 import { transaction, type SqlDriver } from './driver';
 
 interface ExerciseRow { id: string; name: string; primary_json: string; secondary_json: string; unilateral: number; measure: Exercise['measure']; load_step_kg: number; archived: number }

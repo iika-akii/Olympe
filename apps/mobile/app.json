@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Olympe",
-    "slug": "olympe",
+    "name": "KCAL // 0",
+    "slug": "kcal0",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -37,6 +37,6 @@
         }
       ]
     ],
-    "scheme": "olympe"
+    "scheme": "kcal0"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Modèle de domaine Olympe : types purs, aucune dépendance React Native ni base de données.
+ * Modèle de domaine KCAL // 0 : types purs, aucune dépendance React Native ni base de données.
  * Source des règles : docs/CONTEXTE_UTILISATEUR.md (les § cités renvoient à ce fichier).
  */
 
