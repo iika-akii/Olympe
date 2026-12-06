@@ -16,7 +16,9 @@ App perso diète, cuisine, courses, entraînement, suivi. Utilisateur unique, in
 - Commandes : `pnpm install`, `pnpm test`, `pnpm typecheck`, `pnpm mobile` (serveur Expo).
 - App : `apps/mobile`, Expo SDK 58, doit rester compatible Expo Go (pas de module natif hors Expo Go avant la tranche Health Connect). Lire `apps/mobile/AGENTS.md` avant de toucher une API Expo.
 - Dans un conteneur sans accès à api.expo.dev : `EXPO_OFFLINE=1 npx expo install <paquet>` et `EXPO_OFFLINE=1 npx expo export --platform android|web`.
-- Interface : apparence par défaut « Gravure » (papier, encre, rouge sang) ; d'autres apparences (palettes de Gravure, DA Doom et Raven) se choisissent dans Profil. Chaque palette a trois couleurs seulement. Un écran n'écrit jamais une couleur ni une police en dur : il passe par `src/theme` (`useTheme`, `useDirection`, `text`) et les primitives de `src/components/ui.tsx`.
+- Interface (V1) : DA « Eternal » (noir métal, orange braise, rouge, vert armure ; voir `docs/DA_ETERNAL.md`). Aucun démon ni élément graphique de Doom : des symboles dessinés et des animations. Un écran n'écrit jamais une couleur ni une police en dur : il passe par `src/theme` (`useTheme`, `useDirection`, `text`) et les primitives de `src/components/ui.tsx`.
+- Périmètre V1 : Aujourd'hui, Entraînement, Poids, Bilan. La cuisine (repas, courses, recettes) est masquée, pas supprimée.
+- Entraînement : toute règle (volume, progression, bilan) dans `packages/core/src/training`. Volume = séries effectives (1 muscle principal, 0,5 secondaire).
 - Suivi : on juge sur la balance (moyenne sur 7 jours, verdict après 3 semaines). La dépense du bracelet s'affiche et se compare, elle ne modifie jamais le budget.
 - Unités canoniques : g, ml, piece.
 - Ne jamais ajouter au budget calorique les calories « brûlées » du Fitbit.

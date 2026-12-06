@@ -43,7 +43,9 @@
 | Levier calorique | **Féculents** | La collation seule ne pouvait retirer que 70 kcal |
 | Journée | 2 modèles stockés comme données ; **défaut : 3 repas** (petit-déj banane + whey 230 kcal, repas 750, collation 400) | Choix de l'utilisateur. Les plats diète sont réajustés de ~650 à ~750 kcal |
 | Logique | **Headless-first** : toute règle dans `packages/core`, fonctions pures testées | Imposé |
-| Interface | **Apparence = direction artistique + palette à trois couleurs.** Défaut : « Gravure » (papier, encre, rouge sang). Trois autres palettes pour Gravure, deux DA sombres (Doom, Raven), au choix dans Profil, mémorisé en base. Aucun écran ne code une couleur ou une police en dur | Demande de l'utilisateur (12 et 14/11/2026) : couleurs claires ou tranchées, trois au plus ; essayer d'autres DA sur le téléphone avant de choisir |
+| Interface | **V1 : DA « Eternal »** (noir métal, orange braise, rouge, vert armure), sans image : symboles d'instrument dessinés et animations. Apparence = direction artistique + palette ; les anciennes (Gravure et ses palettes, Doom, Raven) restent dans `theme/`, sans sélecteur visible. Aucun écran ne code une couleur ou une police en dur | Demande de l'utilisateur (6/12/2026) : couleurs de Doom Eternal, orange compris, aucun démon ; l'UI précédente faisait « vieux et générique » |
+| Périmètre V1 | Aujourd'hui, Entraînement, Poids, Bilan. Cuisine, courses, recettes et plats plaisir **masqués** (code conservé, onglets `href: null`) | Demande de l'utilisateur (6/12/2026) |
+| Entraînement | Séances types et exercices en base (modifiables), séances réalisées série par série ; double progression, force estimée (Epley), séries effectives par muscle, bilan lundi → dimanche, tous dans `packages/core/src/training` | §8 du contexte |
 | Images | **Embarquées dans l'app**, teintées par le thème : gravures « encre seule » pour Gravure, démons ailés de Doré en clair sur la nuit, avec un halo, pour Doom, scènes de corbeaux en vectoriel pour Raven | Hors ligne, domaine public ou dessinées pour l'app ; une nouvelle palette ne demande pas de refaire les images |
 | Polices | Grenze Gotisch, Barlow, Barlow Condensed, chargées à l'exécution par `expo-font` | Seul mode compatible Expo Go |
 | Compagne | Présence saisie **repas par repas** (`PartnerMeal`), plus par jour | Un jour compte plusieurs repas ; seuls les repas cuisinés frais se partagent (7 dîners, samedi midi) |
@@ -71,10 +73,13 @@ packages/core  (TypeScript pur, sans React / Expo / base)                       
 ```
 app/            Écrans (Expo Router). Lisent les données, appellent core, assemblent des composants.
   _layout.tsx        polices → base de données → apparence enregistrée → pile de navigation
-  (tabs)/            5 onglets sans barre de titre : Olympe (aujourd'hui), Entraînement, Forger, Cuisine, Profil
+  (tabs)/            4 onglets V1 : Aujourd'hui, Entraînement, Poids, Bilan ; repas, cuisine, forger, profil masqués
+  seance/[id] · modele/[id] · exercice/[id]   séance en direct, séance type, fiche exercice
   recette/[id] · courses · plaisir · suivi      écrans empilés, avec barre de titre et retour
 components/
-  Hero.tsx           En-tête d'onglet : gravure teintée à l'encre, titre
+  Hero.tsx           En-tête d'onglet : en-tête d'instrument (Eternal) ou gravure teintée (autres DA), titre
+  Sigil.tsx · fx.tsx · Chamfer.tsx    Symboles dessinés, animations (braises, pulsation, compteurs, jauges, flash de record, vibrations), plaques à coins coupés
+  training.tsx · ExerciseForm.tsx     Saisie d'une série, minuteur de repos, courbe de progression, fiche d'exercice
   ui.tsx             Primitives : Screen, Card, Title, SectionTitle, Body, Stat, Stepper, NumberField, Badge, Banner, Button, Chip, CheckBox…
   MealRow · WeighInCard · WeightChart · GoalPath      composants métier, sans calcul : ils affichent un résultat de core
 theme/          palettes/ (couleurs) · directions/ (polices, échelle typographique, formes, images) · looks.ts (apparences)
@@ -134,7 +139,8 @@ Typé dans `packages/core/src/domain.ts`. Unités canoniques g / ml / pièce ; l
 | **3e** | Préparation pas à pas de chaque plat du seed (24 recettes) | **Fait** |
 | 4 (reste) | Import Google Takeout, bilan du dimanche, application automatique de l'ajustement au plan | |
 | 5 | Health Connect (pas, sommeil total) | |
-| 6 | Entraînement : séance du jour, saisie, minuteur, double progression (Hevy en attendant) | Programme à fournir |
+| **6** | Entraînement : séances types modifiables, séance du jour, saisie série par série, minuteur, double progression, records, historique et courbe par exercice, séries effectives par muscle | **Fait** (V1) |
+| **4b** | Bilan de fin de semaine : poids, séances, volume par muscle, progression | **Fait** (V1) |
 
 Données nutritionnelles : valeurs **[Estimé]** à remplacer par la table **CIQUAL** (ANSES, licence ouverte), ingrédient par ingrédient (`ciqualCode`).
 

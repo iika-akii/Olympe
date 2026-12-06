@@ -197,10 +197,12 @@ Valeurs par portion utilisateur. Toutes **[Estimé]** ±10 %.
 | Finishers | Avant-bras et abdos (2-3 exercices) en fin de séance | Certain |
 | Jours de repos | Salle légère le matin : abdos courts et marche inclinée | Certain |
 | Matériel à la maison | Élastiques uniquement | Certain |
-| Liste exacte des exercices, séries, répétitions | Non fournie | **À confirmer** |
+| Liste exacte des exercices, séries, répétitions | Fournie le 6/12/2026 (Upper A/B, Lower A/B) : seed `packages/core/src/seed/training.ts`, modifiable dans l'app | Certain |
+| Volume | Séries effectives par muscle : 1 pour le principal, 0,5 pour les secondaires | Certain |
+| Jours des séances | Upper A lundi, Lower A mercredi, Upper B jeudi, Lower B vendredi | Supposé (modifiable) |
 | Objectif abdos | Esthétique (la visibilité dépend du taux de masse grasse, pas du volume d'abdos) | Certain |
 
-Fonctions attendues : séance du jour, saisie charge × reps par série, suggestion de progression (double progression), minuteur de repos, historique par exercice, plan B si un poste est occupé (on abandonne le superset).
+Fonctions attendues : séance du jour, saisie charge × reps par série, suggestion de progression (double progression), minuteur de repos, historique par exercice, plan B si un poste est occupé (on abandonne le superset). Les séances types s'ajoutent, se modifient et se suppriment dans l'app (demande du 6/12/2026).
 
 ---
 
@@ -229,7 +231,7 @@ L'app affiche la tendance et applique les règles du §2. Pas de réaction aux v
 Résolues le 9/11/2026 : nouveau projet (§0) ; crevettes, coriandre, champignons exclus ; pas de wok ni de cuiseur à riz ; Android ; levier = féculents ; pesées historiques dans l'app Fitbit (import via l'export Google Takeout).
 
 Restantes, à poser au début de la tranche concernée :
-1. Programme d'entraînement détaillé : exercices, séries, répétitions, charges actuelles (tranche Entraînement). L'utilisateur le fournira.
+1. ~~Programme d'entraînement détaillé~~ : fourni le 6/12/2026.
 2. Clé API Anthropic pour l'import de recettes par IA (tranche Import) : saisie dans l'app, jamais dans le chat ni dans le dépôt.
 
 Résolues ensuite (9/11/2026) : modèle de journée par défaut = 3 repas ; recettes du seed toutes aimées, compagne « à tester » ; dates de la compagne saisies dans l'app.
