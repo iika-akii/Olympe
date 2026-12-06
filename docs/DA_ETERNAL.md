@@ -92,5 +92,7 @@ Tout se corrige dans l'app (séance type, fiche exercice).
 
 ## Limites
 
+- L'apparence est imposée en V1 (`LOCKED_LOOK` dans `theme/looks.ts`) : un téléphone qui avait choisi Gravure, Doom ou Raven avant la V1 repasse en Eternal au démarrage (corrigé le 6/12/2026 après une mise à jour restée en Raven).
+
 - Rendu vérifié sur l'export web (412 × 915) ; l'APK reste à essayer sur le téléphone.
 - Dans le navigateur, la base SQLite tourne dans un worker et ses appels synchrones échouent parfois : un écran peut rester vide jusqu'au rechargement. Ce n'est pas le cas sur Android, où l'accès est vraiment synchrone.

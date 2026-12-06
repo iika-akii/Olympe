@@ -1,10 +1,10 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Fragment, useCallback } from 'react';
+import { Fragment, useCallback, useEffect } from 'react';
 import { FxProvider } from '../components/fx';
 import { Splash } from '../components/Splash';
 import { DataProvider, useData } from '../data/store';
-import { LookProvider, useAppFonts, useDirection, useLookChoice, useTheme, type LookId } from '../theme';
+import { LOCKED_LOOK, LookProvider, startupLook, useAppFonts, useDirection, useLookChoice, useTheme, type LookId } from '../theme';
 
 export default function RootLayout() {
   const fontsReady = useAppFonts();
@@ -16,12 +16,19 @@ export default function RootLayout() {
   );
 }
 
-/** L'apparence choisie dans Profil est mémorisée dans la base. */
+/**
+ * L'apparence est mémorisée dans la base. En V1 elle est imposée (Eternal) : un choix fait avant la V1
+ * est remplacé, sinon le téléphone rouvrirait l'ancienne apparence sans moyen d'en changer.
+ */
 function SavedLook() {
   const { repos } = useData();
   const save = useCallback((id: LookId) => repos.settings.setLook(id), [repos]);
+  const saved = repos.settings.getLook();
+  useEffect(() => {
+    if (LOCKED_LOOK && saved !== LOCKED_LOOK) repos.settings.setLook(LOCKED_LOOK);
+  }, [repos, saved]);
   return (
-    <LookProvider initial={repos.settings.getLook()} onChange={save}>
+    <LookProvider initial={startupLook(saved)} onChange={save}>
       <FxProvider>
         <Navigation />
       </FxProvider>

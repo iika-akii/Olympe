@@ -1,4 +1,4 @@
-export { DEFAULT_LOOK, LOOKS, isLookId, resolveLook, type Look, type LookId } from './looks';
+export { DEFAULT_LOOK, LOCKED_LOOK, LOOKS, isLookId, resolveLook, startupLook, type Look, type LookId } from './looks';
 export { LookProvider, fonts, radius, text, useDirection, useLookChoice, useTheme } from './current';
 export { useAppFonts } from './fonts';
 export { directions } from './directions';

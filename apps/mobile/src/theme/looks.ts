@@ -19,6 +19,19 @@ export const LOOKS = [
 export type LookId = (typeof LOOKS)[number]['id'];
 export const DEFAULT_LOOK: LookId = 'eternal';
 
+/**
+ * V1 : une seule apparence, Eternal. Le sélecteur (Profil) est masqué ; une apparence choisie avant la V1
+ * et restée dans la base du téléphone (Gravure, Doom, Raven…) est donc ignorée au démarrage.
+ * Mettre `null` pour rendre le choix à l'utilisateur.
+ */
+export const LOCKED_LOOK: LookId | null = 'eternal';
+
+/** Apparence au démarrage : l'apparence imposée, sinon celle enregistrée, sinon le défaut. */
+export function startupLook(saved: string | null): LookId {
+  if (LOCKED_LOOK) return LOCKED_LOOK;
+  return isLookId(saved) ? saved : DEFAULT_LOOK;
+}
+
 export interface Look { id: LookId; direction: Direction; theme: Theme }
 
 export function isLookId(value: string | null | undefined): value is LookId {
