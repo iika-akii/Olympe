@@ -52,6 +52,59 @@ export const MIGRATIONS: Migration[] = [
       );
     `,
   },
+  {
+    // Entraînement : catalogue d'exercices, modèles de séance modifiables, séances réalisées et leurs séries.
+    version: 3,
+    sql: `
+      CREATE TABLE exercises (
+        id TEXT PRIMARY KEY NOT NULL,
+        name TEXT NOT NULL,
+        primary_json TEXT NOT NULL,
+        secondary_json TEXT NOT NULL,
+        unilateral INTEGER NOT NULL DEFAULT 0,
+        measure TEXT NOT NULL CHECK (measure IN ('reps', 'secondes')),
+        load_step_kg REAL NOT NULL,
+        archived INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE session_templates (
+        id TEXT PRIMARY KEY NOT NULL,
+        name TEXT NOT NULL,
+        weekday INTEGER CHECK (weekday BETWEEN 0 AND 6),
+        position INTEGER NOT NULL
+      );
+      CREATE TABLE template_exercises (
+        template_id TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        exercise_id TEXT NOT NULL,
+        sets INTEGER NOT NULL,
+        rep_min INTEGER NOT NULL,
+        rep_max INTEGER NOT NULL,
+        to_failure INTEGER NOT NULL DEFAULT 0,
+        superset TEXT,
+        last_known_json TEXT,
+        note TEXT,
+        PRIMARY KEY (template_id, position)
+      );
+      CREATE TABLE workouts (
+        id TEXT PRIMARY KEY NOT NULL,
+        date TEXT NOT NULL,
+        template_id TEXT,
+        name TEXT NOT NULL,
+        note TEXT
+      );
+      CREATE INDEX workouts_date ON workouts (date);
+      CREATE TABLE workout_sets (
+        workout_id TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        exercise_id TEXT NOT NULL,
+        load_kg REAL NOT NULL,
+        reps INTEGER NOT NULL,
+        reps_other INTEGER,
+        PRIMARY KEY (workout_id, position)
+      );
+      CREATE INDEX workout_sets_exercise ON workout_sets (exercise_id);
+    `,
+  },
 ];
 
 export const LATEST_VERSION = MIGRATIONS.at(-1)?.version ?? 0;

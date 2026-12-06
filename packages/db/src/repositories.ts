@@ -3,6 +3,7 @@ import {
   type DailyHealth, type ISODate, type PartnerMeal, type PartnerVerdict, type RecipeRating, type WeekPlan, type WeighIn,
 } from '@olympe/core';
 import type { SqlDriver } from './driver';
+import { trainingRepo } from './training';
 
 // ───────── Réglages
 export function settingsRepo(db: SqlDriver) {
@@ -150,7 +151,7 @@ export function shoppingRepo(db: SqlDriver) {
 export function createRepositories(db: SqlDriver) {
   return {
     settings: settingsRepo(db), partner: partnerRepo(db), ratings: ratingsRepo(db), plans: plansRepo(db), shopping: shoppingRepo(db),
-    weighIns: weighInsRepo(db), health: healthRepo(db),
+    weighIns: weighInsRepo(db), health: healthRepo(db), training: trainingRepo(db),
   };
 }
 export type Repositories = ReturnType<typeof createRepositories>;

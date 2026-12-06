@@ -16,3 +16,8 @@ export { INGREDIENTS } from './seed/ingredients';
 export { RECIPES } from './seed/recipes';
 export * from './seed/reference';
 export * from './planner/week';
+export * from './training/types';
+export * from './training/volume';
+export * from './training/progression';
+export * from './training/report';
+export { EXERCISES, SESSION_TEMPLATES } from './seed/training';
