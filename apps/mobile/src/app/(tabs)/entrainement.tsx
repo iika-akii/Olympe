@@ -4,7 +4,7 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
-  addDays, elbowStatus, exerciseHistory, formatDayShort, localISODate, muscleLabel, reportElbowPain, setsVolume, workoutRecords,
+  addDays, elbowStatus, exerciseEvolution, exerciseHistory, formatDayShort, formatNumber, localISODate, muscleLabel, reportElbowPain, setsVolume, workoutRecords,
   type Muscle, type SessionTemplate,
 } from '@kcal0/core';
 import { router } from 'expo-router';
@@ -38,6 +38,11 @@ export default function Entrainement() {
     () => { repos.settings.setElbowPause(reportElbowPain(pause, today)); refresh(); },
     'Confirmer',
   );
+
+  // Exercices déjà faits d'abord (le plus récent en tête), puis les autres par ordre alphabétique.
+  const evolution = useMemo(() => data.exercises
+    .map((ex) => ({ ex, rows: exerciseEvolution(exerciseHistory(data.workouts, ex), ex, data.baselines.get(ex.id)) }))
+    .sort((a, b) => (b.rows.at(-1)?.date ?? '').localeCompare(a.rows.at(-1)?.date ?? '') || a.ex.name.localeCompare(b.ex.name)), [data]);
 
   const recent = useMemo(() => [...data.workouts].reverse().slice(0, 12), [data.workouts]);
   const muscles = (tpl: SessionTemplate) => {
@@ -110,19 +115,34 @@ export default function Entrainement() {
         </Card>
       )}
 
-      <SectionTitle>Exercices</SectionTitle>
+      <SectionTitle>Évolution par exercice</SectionTitle>
       <Card>
-        {data.exercises.map((ex, i) => {
-          const h = exerciseHistory(data.workouts, ex);
-          const last = h.at(-1);
+        {evolution.map(({ ex, rows }, i) => {
+          const last = rows.at(-1);
+          const unit = ex.measure === 'secondes' ? 's' : ex.loadStepKg > 0 ? 'kg' : 'reps';
+          const delta = last?.deltaBest ?? null;
           return (
-            <Pressable key={ex.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/exercice/[id]', params: { id: ex.id } })} style={({ pressed }) => [styles.row, i > 0 && { borderTopColor: t.border, borderTopWidth: StyleSheet.hairlineWidth }, pressed && { backgroundColor: t.raised }]}>
-              <Text style={[d.type.body, { color: t.text, flex: 1 }]}>{ex.name}</Text>
-              <Text style={[d.type.number, { color: t.muted, fontSize: 14 }]}>{last ? `${h.length} séance${h.length > 1 ? 's' : ''}` : '—'}</Text>
+            <Pressable key={ex.id} accessibilityRole="button" accessibilityLabel={`Évolution : ${ex.name}`} onPress={() => router.push({ pathname: '/exercice/[id]', params: { id: ex.id } })} style={({ pressed }) => [styles.row, i > 0 && { borderTopColor: t.border, borderTopWidth: StyleSheet.hairlineWidth }, pressed && { backgroundColor: t.raised }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={[d.type.body, { color: t.text }]}>{ex.name}</Text>
+                {last && <Text style={[d.type.small, { color: t.muted }]}>{rows.length} séance{rows.length > 1 ? 's' : ''} · dernière le {formatDayShort(last.date)}</Text>}
+              </View>
+              {last ? (
+                <View style={{ alignItems: 'flex-end' }}>
+                  <Text style={[d.type.number, { color: t.text, fontSize: 14 }]}>{formatNumber(Math.round(last.best))} {unit}</Text>
+                  {delta !== null && (
+                    <Text style={[d.type.number, { fontSize: 12, color: delta > 0 ? t.success : delta < 0 ? t.danger : t.muted }]}>
+                      {delta > 0 ? '▲ +' : delta < 0 ? '▼ −' : '= '}{formatNumber(Math.abs(delta))}
+                    </Text>
+                  )}
+                </View>
+              ) : <Text style={[d.type.number, { color: t.muted, fontSize: 14 }]}>—</Text>}
+              {last?.record && <Ionicons name="trophy" size={14} color={t.success} accessibilityLabel="Record à la dernière séance" />}
               <Ionicons name="chevron-forward" size={16} color={t.faint} />
             </Pressable>
           );
         })}
+        <Body muted>Meilleure série de la dernière séance (force estimée pour les exercices chargés) et écart avec la séance d’avant.</Body>
       </Card>
     </Screen>
   );

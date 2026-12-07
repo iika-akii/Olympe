@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EXERCISES, OBSOLETE_EXERCISES, SESSION_TEMPLATES, STALL_NOTE, backoffLoad, catalogOf, elbowStatus, exerciseHistory, nextSetTarget,
+  EXERCISES, OBSOLETE_EXERCISES, SESSION_HEAT, SESSION_TEMPLATES, STALL_NOTE, WEEKLY_HEAT, backoffLoad, catalogOf, elbowStatus, exerciseEvolution,
+  exerciseHistory, heatLevel, muscleHeat, nextSetTarget, templateVolume, volumeZone as zoneOf,
   previousPerformances, reportElbowPain, setScore, setsVolume, suggestNext, trainingWeekStart, volumeZone, weekReport, workoutRecords,
   type Exercise, type LoggedSet, type TemplateExercise, type Workout,
 } from '../src';
@@ -58,6 +59,27 @@ describe('séries effectives par muscle', () => {
   });
   it('zones du repère hebdomadaire', () => {
     expect([volumeZone(6), volumeZone(12), volumeZone(24)]).toEqual(['bas', 'cible', 'haut']);
+  });
+});
+
+describe('carte de chaleur des muscles', () => {
+  it('séance : 0 rien, 1 sous 2 séries, 2 de 2 à 4, 3 de 4 à 6, 4 au-delà', () => {
+    expect([0, 1, 2, 3.5, 4, 6, 6.5].map((x) => heatLevel(x, SESSION_HEAT))).toEqual([0, 1, 2, 2, 3, 3, 4]);
+  });
+  it('semaine : le niveau 3 correspond exactement au repère de 10 à 20 séries', () => {
+    for (const x of [0.5, 4, 5, 9.5, 10, 15, 20, 20.5, 30]) expect(heatLevel(x, WEEKLY_HEAT) === 3).toBe(zoneOf(x) === 'cible');
+  });
+  it('un niveau pour chacun des muscles, 0 pour ceux qui n’ont pas travaillé', () => {
+    const h = muscleHeat({ pectoraux: 3, triceps: 1.5 }, SESSION_HEAT);
+    expect(Object.keys(h)).toHaveLength(12);
+    expect(h).toMatchObject({ pectoraux: 2, triceps: 1, quadriceps: 0 });
+  });
+  it('volume prévu d’une séance type : séries prévues, muscles principaux et secondaires', () => {
+    const upperA = SESSION_TEMPLATES.find((t) => t.id === 'upper-a')!;
+    const v = templateVolume(upperA.exercises, CATALOG);
+    expect(v.pectoraux).toBe(3); // développé couché 1 + 2
+    expect(v.dos).toBe(6); // rowing barre 3 + tirage vertical 3
+    expect(v.quadriceps).toBeUndefined();
   });
 });
 
@@ -230,6 +252,25 @@ describe('force estimée, historique et records', () => {
     expect(workoutRecords(ws[1]!, ws, CATALOG)).toEqual(['developpe-couche']);
     const baselines = new Map([['developpe-couche', [{ loadKg: 100, reps: 5 }]]]);
     expect(workoutRecords(ws[1]!, ws, CATALOG, baselines)).toEqual([]);
+  });
+});
+
+describe('évolution par exercice', () => {
+  const bench = exo('developpe-couche');
+  const ws = [
+    w('a', '2026-12-07', [s('developpe-couche', 80, 6), s('developpe-couche', 72.5, 8)]),
+    w('b', '2026-12-14', [s('developpe-couche', 80, 8)]),
+    w('c', '2026-12-21', [s('developpe-couche', 82.5, 5)]),
+  ];
+  const rows = exerciseEvolution(exerciseHistory(ws, bench), bench);
+  it('écart avec la séance précédente : meilleure série et charge max', () => {
+    expect(rows.map((r) => r.deltaLoadKg)).toEqual([null, 0, 2.5]);
+    expect(rows[1]!.deltaBest).toBe(Math.round((setScore({ loadKg: 80, reps: 8 }, bench) - setScore({ loadKg: 80, reps: 6 }, bench)) * 10) / 10);
+    expect(rows[2]!.deltaBest).toBeLessThan(0);
+  });
+  it('records : la première séance en est un sans performance notée avant, pas avec', () => {
+    expect(rows.map((r) => r.record)).toEqual([true, true, false]);
+    expect(exerciseEvolution(exerciseHistory(ws, bench), bench, [{ loadKg: 100, reps: 5 }]).some((r) => r.record)).toBe(false);
   });
 });
 

@@ -208,6 +208,30 @@ export function exerciseHistory(workouts: readonly Workout[], ex: Exercise): Exe
     .filter((h) => h.sets.length > 0);
 }
 
+export interface EvolutionRow extends ExerciseSession {
+  /** La meilleure série bat tout ce qui précède (dernière performance notée avant l'app comprise). */
+  record: boolean;
+  /** Écart avec la séance précédente : meilleure série, charge max ; null pour la première. */
+  deltaBest: number | null;
+  deltaLoadKg: number | null;
+}
+
+/** Évolution d'un exercice séance par séance, de la plus ancienne à la plus récente. */
+export function exerciseEvolution(history: readonly ExerciseSession[], ex: Exercise, baseline: readonly SetPerf[] = []): EvolutionRow[] {
+  let best = Math.max(0, ...baseline.map((s) => setScore(s, ex)));
+  return history.map((h, i) => {
+    const prev = history[i - 1];
+    const record = h.best > best;
+    if (record) best = h.best;
+    return {
+      ...h,
+      record,
+      deltaBest: prev ? Math.round((h.best - prev.best) * 10) / 10 : null,
+      deltaLoadKg: prev ? round(h.topLoadKg - prev.topLoadKg) : null,
+    };
+  });
+}
+
 /** Performances précédentes d'un exercice avant `beforeDate` (exclue), de la plus récente à la plus ancienne. */
 export function previousPerformances(workouts: readonly Workout[], exerciseId: string, beforeDate: ISODate, excludeWorkoutId?: string): SetPerf[][] {
   return [...workouts]

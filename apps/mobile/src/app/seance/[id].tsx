@@ -5,7 +5,7 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
-  DEFAULT_REST_SEC, addDays, formatDayLong, formatNumber, nextSetTarget, previousPerformances, setScore, suggestNext,
+  DEFAULT_REST_SEC, addDays, formatDayLong, formatNumber, nextSetTarget, previousPerformances, setScore, setsVolume, suggestNext, templateVolume,
   type Advice, type Exercise, type LoggedSet, type SetPerf, type SetRole, type TemplateExercise, type Workout,
 } from '@kcal0/core';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -13,6 +13,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { haptic, useFx } from '../../components/fx';
 import { ScreenRune } from '../../components/Hero';
+import { MuscleMap } from '../../components/MuscleMap';
 import { RestTimer, StepBox, methodLabel, restLabel, roleLabel, schemeLabel, shortSet } from '../../components/training';
 import { Banner, Body, Button, Card, Keycap, Row, SectionTitle, Segments, type IconName, type Tone } from '../../components/ui';
 import { useData } from '../../data/store';
@@ -170,6 +171,12 @@ export default function Seance() {
         ) : (
           <Button label="Ajouter un exercice" icon="add" variant="secondary" onPress={() => setPicking(true)} />
         )}
+
+        <SectionTitle>Muscles travaillés</SectionTitle>
+        <Card>
+          <Text style={[d.type.label, { color: t.muted }]}>{doneSets > 0 ? 'Séries effectives faites' : 'Prévu : séries effectives de la séance'}</Text>
+          <MuscleMap scale="seance" volume={doneSets > 0 ? setsVolume(workout.sets, data.catalog) : templateVolume(plan.map((p) => p.te), data.catalog)} />
+        </Card>
 
         <SectionTitle>Fin de séance</SectionTitle>
         <Button label="Terminer la séance" icon="flag" onPress={finish} />

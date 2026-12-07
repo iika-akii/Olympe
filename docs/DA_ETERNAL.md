@@ -63,6 +63,10 @@ Sur les écrans de travail (séance, séance type), la rune est fixe, à côté 
 
 L'icône et l'écran de lancement se régénèrent depuis les mêmes tracés : `node scripts/render-icons.js` (dans `apps/mobile`).
 
+## Carte des muscles
+
+Silhouette de face et de dos en plaques taillées, une par muscle (`components/MuscleMap.tsx`), chauffée selon les séries effectives : piste sans travail, puis orange de plus en plus plein, rouge au-delà. Seuils dans `packages/core` (`SESSION_HEAT` : 2, 4, 6 séries par séance ; `WEEKLY_HEAT` : 5, 10, 20 séries par semaine, le niveau plein étant exactement le repère). Légende chiffrée et liste des muscles sous la carte : la couleur n'est jamais seule.
+
 ## Animations
 
 API Animated de React Native : rien à installer, compatible Expo Go. Toutes respectent le réglage « réduire les animations » du téléphone.
@@ -83,9 +87,9 @@ API Animated de React Native : rien à installer, compatible Expo Go. Toutes res
 | Onglet | Contenu |
 |---|---|
 | **Aujourd'hui** | Pesée du matin ; séance du jour avec la charge proposée pour chaque exercice ; le dimanche, rappel du bilan ; la semaine en quatre chiffres |
-| **Entraînement** | Séances types (ajouter, modifier, supprimer, réordonner les exercices, supersets, jusqu'à l'échec) ; démarrer une séance ; séance libre ; historique ; fiche de chaque exercice (courbe, records, historique, modification) |
+| **Entraînement** | Séances types (ajouter, modifier, supprimer, réordonner les exercices, supersets, jusqu'à l'échec) ; démarrer une séance ; séance libre ; historique ; fiche de chaque exercice (courbe, records, historique, modification) ; évolution par exercice (dernière meilleure série, écart avec la séance d'avant, record) ; fiche d'un exercice : courbe de force estimée, de charge max ou de tonnage, historique séance par séance avec écarts ; en séance, carte des muscles travaillés (prévue avant la 1re série, faite ensuite) |
 | **Poids** | Moyenne sur 7 jours, pesée du jour ou d'un jour passé, courbe, objectif et date d'arrivée selon le rythme actuel, liste des pesées (suppression) |
-| **Bilan** | Semaine du lundi au dimanche, comparée à la précédente : poids moyen, séances faites, séries effectives par muscle (repère 10 à 20), progression et records par exercice |
+| **Bilan** | Semaine du lundi au dimanche, comparée à la précédente : poids moyen, séances faites, séries effectives par muscle (repère 10 à 20), progression et records par exercice ; carte des muscles de la semaine (niveau plein = repère de 10 à 20 séries) ; chaque exercice ouvre sa fiche d'évolution |
 
 La cuisine (repas, courses, recettes, plats plaisir) est masquée, pas supprimée.
 

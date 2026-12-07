@@ -6,10 +6,12 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   WEEKLY_SETS_TARGET, addDays, formatDayShort, formatNumber, localISODate, muscleLabel, trainingWeekStart, volumeZone, weekReport,
 } from '@kcal0/core';
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CountUp, Gauge } from '../../components/fx';
 import { Hero } from '../../components/Hero';
+import { MuscleMap } from '../../components/MuscleMap';
 import { TrendTag } from '../../components/training';
 import { Body, Card, Row, Screen, SectionTitle, Segments } from '../../components/ui';
 import { useData } from '../../data/store';
@@ -98,6 +100,12 @@ export default function Bilan() {
         </Card>
       </View>
 
+      <SectionTitle>Carte des muscles</SectionTitle>
+      <Card>
+        <MuscleMap scale="semaine" list={false} volume={Object.fromEntries(r.volume.map((v) => [v.muscle, v.sets]))} />
+        <Body muted>Plein orange : dans le repère de {WEEKLY_SETS_TARGET.min} à {WEEKLY_SETS_TARGET.max} séries de la semaine. Rouge : au-delà.</Body>
+      </Card>
+
       <SectionTitle>Volume par muscle</SectionTitle>
       <Card>
         {r.volume.length === 0 && <Body muted>Aucune série cette semaine.</Body>}
@@ -128,7 +136,7 @@ export default function Bilan() {
           const ex = data.catalog.get(p.exerciseId);
           const unit = ex && ex.measure === 'reps' && ex.loadStepKg > 0 ? 'kg' : ex?.measure === 'secondes' ? 's' : 'reps';
           return (
-            <Row key={p.exerciseId} style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
+            <Pressable key={p.exerciseId} accessibilityRole="link" accessibilityLabel={`Évolution : ${p.name}`} onPress={() => router.push({ pathname: '/exercice/[id]', params: { id: p.exerciseId } })} style={({ pressed }) => [styles.progRow, pressed && { backgroundColor: t.raised }]}>
               <View style={{ flex: 1 }}>
                 <Text style={[d.type.strong, { color: t.text }]}>{p.name}</Text>
                 <Text style={[d.type.number, { color: t.muted, fontSize: 13 }]}>
@@ -136,7 +144,8 @@ export default function Bilan() {
                 </Text>
               </View>
               <TrendTag trend={p.trend} />
-            </Row>
+              <Ionicons name="chevron-forward" size={16} color={t.faint} />
+            </Pressable>
           );
         })}
       </Card>
@@ -146,6 +155,7 @@ export default function Bilan() {
 
 const styles = StyleSheet.create({
   nav: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  progRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, paddingVertical: 4 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { flexBasis: '47%', flexGrow: 1, gap: 4 },
 });
