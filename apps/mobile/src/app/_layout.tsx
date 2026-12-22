@@ -18,8 +18,8 @@ export default function RootLayout() {
 }
 
 /**
- * L'apparence est mémorisée dans la base. En V1, deux choix (Arcade, Eternal), sous une clé à part :
- * un choix fait avant (Gravure, Doom, Raven, ou Eternal imposée) est ignoré et le téléphone ouvre Arcade.
+ * L'apparence est mémorisée dans la base (quatre choix, écran Réglages), sous une clé propre aux propositions de charte :
+ * un choix fait avant elles (Arcade, Eternal, ou plus ancien) est ignoré une fois et le téléphone ouvre Forge écarlate.
  */
 function SavedLook() {
   const { repos } = useData();

@@ -25,8 +25,8 @@ export const DEFAULT_LOOK: LookId = 'eternal';
 /**
  * V1 : quatre apparences au choix : les deux propositions de charte du 22/12/2026 (Forge écarlate, Marque de fer),
  * Arcade (guide fourni le 6/12/2026) et Eternal. Gravure, Doom et Raven restent dans le code mais ne se choisissent plus (Profil est masqué).
- * L'apparence V1 est enregistrée sous sa propre clé : un téléphone resté sur l'ancienne apparence
- * (Eternal imposée, ou Raven d'avant la V1) ouvre Arcade à la mise à jour.
+ * L'apparence est enregistrée sous une clé propre aux propositions de charte (`apparence_charte`) : un choix fait avant
+ * (Arcade ou Eternal) est ignoré une fois, et la mise à jour ouvre Forge écarlate. Réglages permet d'y revenir.
  */
 export const V1_LOOKS = ['forge', 'marque', 'arcade', 'eternal'] as const satisfies readonly LookId[];
 export type V1LookId = (typeof V1_LOOKS)[number];

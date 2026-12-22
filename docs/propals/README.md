@@ -20,7 +20,7 @@ sur celui de Marque de fer vient du vieux futhark (domaine public).
 Planches : `docs/couleurs/propal-1-forge-ecarlate.jpg`, `docs/couleurs/propal-2-marque-de-fer.jpg`.
 Code : `theme/palettes/<kit>.ts`, `theme/directions/<kit>.ts`, `components/kits/<kit>.tsx` (Hero, Logo, Card, Button, Chip,
 SectionTitle, Banner remplacent les primitives de `ui.tsx` quand la direction a un `kit`), logo en `assets/logos/<kit>.svg`.
-L'icône de l'app reste la rune orange tant qu'aucun heaume n'est choisi.
+À la mise à jour, un choix d'apparence fait avant les propositions (Arcade, Eternal) est ignoré une fois : l'app ouvre Forge écarlate (clé `apparence_charte`) ; Réglages permet d'y revenir. L'icône de l'app est la rune-logo (voir plus bas).
 
 ## Logo et personnage (22/12/2026, suite)
 

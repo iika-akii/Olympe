@@ -36,11 +36,12 @@ export function settingsRepo(db: SqlDriver) {
     getLook: (): string | null => get('look'),
     setLook: (look: string) => set('look', look),
     /**
-     * Apparence de la V1, au choix entre Eternal et Arcade (essai du 6/12/2026). Clé distincte de `look` :
-     * un téléphone resté sur l'ancienne apparence imposée découvre Arcade à la mise à jour.
+     * Apparence de la V1 (Forge écarlate, Marque de fer, Arcade, Eternal). Clé `apparence_charte` depuis les
+     * propositions de charte du 22/12/2026 : un choix fait avant (clé `apparence`, Arcade ou Eternal) est ignoré une fois,
+     * pour que la mise à jour ouvre la nouvelle charte ; le nouveau choix fait dans Réglages est ensuite gardé.
      */
-    getAppearance: (): string | null => get('apparence'),
-    setAppearance: (look: string) => set('apparence', look),
+    getAppearance: (): string | null => get('apparence_charte'),
+    setAppearance: (look: string) => set('apparence_charte', look),
     /** Pause du grip après une douleur au coude ; null : aucune. */
     getElbowPause: (): ElbowPause | null => {
       const raw = get('coude');

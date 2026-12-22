@@ -93,6 +93,14 @@ describe('suivi', () => {
     expect(repos.settings.getAppearance()).toBe('arcade');
   });
 
+  it('apparence : un choix fait avant les propositions de charte est ignoré une fois, le suivant est gardé', () => {
+    const { db, repos } = setup();
+    db.run("INSERT INTO settings (key, value) VALUES ('apparence', 'eternal')"); // choix d'une version précédente
+    expect(repos.settings.getAppearance()).toBeNull(); // la nouvelle charte s'ouvre
+    repos.settings.setAppearance('marque');
+    expect(repos.settings.getAppearance()).toBe('marque');
+  });
+
   it('détails : tous éteints au départ, mémorisés, sans toucher aux autres réglages', () => {
     const { db, repos } = setup();
     repos.settings.setGoalKg(88);
