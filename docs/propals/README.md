@@ -22,6 +22,24 @@ Code : `theme/palettes/<kit>.ts`, `theme/directions/<kit>.ts`, `components/kits/
 SectionTitle, Banner remplacent les primitives de `ui.tsx` quand la direction a un `kit`), logo en `assets/logos/<kit>.svg`.
 L'icône de l'app reste la rune orange tant qu'aucun heaume n'est choisi.
 
+## Logo et personnage (22/12/2026, suite)
+
+Demande : « inspire-toi des runes et de la couleur rouge intense, électrique, et des formes de l'épée […] crée un personnage
+qui incarnerait l'image de l'application […] et une rune au rouge électrique en termes de logo ». Références envoyées : art
+de Doom Eternal (Maraudeur, marque du Slayer, runes du jeu, épée Crucible) : **ambiance seulement**, aucun de ces dessins
+n'est repris.
+
+- **Rune-logo** (`assets/logos/rune-kcal.svg`, tracée par `scripts/gen-rune.js`) : le nom de l'app en monogramme runique.
+  Hampe et bras du **K**, deux entailles **//** en garde, anneau ouvert **0** en pommeau : la rune se lit aussi comme une épée.
+  Traits au pinceau, rouge électrique `#FF1E2D` à cœur blanc-chaud `#FFE6E0`, arcs électriques. Ni barre en T ni crochet en J
+  (pour ne pas rappeler la marque du Slayer). Icône, icône adaptative et à thème Android, écran de lancement et favicon :
+  `node scripts/render-icons.js`. Dans l'app : en-tête d'Aujourd'hui de Forge écarlate (`assets/logos/rune-kcal.png`).
+- **Le Calcineur** (`assets/mascotte/calcineur.svg`, rendus `calcineur.png` et `calcineur-buste.png`) : le personnage de l'app,
+  « il réduit les calories en cendres, jusqu'à zéro ». Chevalier en armure lourde gris-bleu, heaume ailé à fentes d'yeux
+  rouges (ni cornes, ni crâne, ni visière en T), grande épée droite plantée devant lui, lame au rouge électrique gravée
+  ᚲ ᚲ ᚨ ᛚ (« KCAL » en futhark), sceau de l'app sur le plastron, cercle de 24 runes du futhark derrière lui. Dans l'app :
+  écran d'attente et carte « KCAL // 0 » de Réglages.
+
 ## Règle de design : l'essentiel d'abord, le détail au choix
 
 - Trois types de détails, éteints au départ, réglés à un seul endroit (écran **Réglages**, avec « L'essentiel » et

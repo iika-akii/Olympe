@@ -1,17 +1,27 @@
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../theme';
-import { Engraving } from './Hero';
-import { useKit } from './kits';
 
-/** Écran d'attente (polices, base de données). Aucune police personnalisée ici : elles ne sont pas encore chargées. */
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const CALCINEUR = require('../../assets/mascotte/calcineur.png') as number;
+
+/**
+ * Écran d'attente (polices, base de données) : le Calcineur, le personnage de l'app (assets/mascotte).
+ * Aucune police personnalisée ici : elles ne sont pas encore chargées. Image décorative, masquée aux lecteurs d'écran.
+ */
 export function Splash() {
   const t = useTheme();
-  const kit = useKit();
-  const Logo = kit?.Logo;
+  const { width, height } = useWindowDimensions();
+  // Le portrait entier (2:3), centré ; le fond noir du dessin se fond dans celui de l'écran.
+  const w = Math.min(width, height / 1.5);
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28, backgroundColor: t.bg }}>
-      {Logo ? <Logo size={200} /> : <Engraving name="phaeton" width={240} height={240} />}
-      <ActivityIndicator color={t.accent} />
+    <View style={[styles.screen, { backgroundColor: t.bg }]}>
+      <Image source={CALCINEUR} resizeMode="contain" style={{ width: w, height: w * 1.5 }} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+      <ActivityIndicator color={t.accent} style={styles.spinner} accessibilityLabel="Chargement" />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  spinner: { position: 'absolute', left: 0, right: 0, bottom: 56 },
+});

@@ -7,7 +7,7 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useId, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, G, Line, LinearGradient, Polygon, Rect, Stop } from 'react-native-svg';
 import { TOUCH, useDirection, useTheme, type Theme } from '../../theme';
@@ -42,8 +42,19 @@ const pts = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
 const mirror = (p: number[][]) => p.map(([x, y]) => [1024 - x!, y!]);
 const whole = [...SHELL, ...mirror(SHELL).slice(0, -1).reverse()];
 
-/** Logo « tête de fer » : carré de `size` px, décoratif (le titre porte l'information). */
+/**
+ * Logo de l'app : la rune KCAL // 0 au rouge électrique (assets/logos/rune-kcal.png, tracée par scripts/gen-rune.js,
+ * comme l'icône). Décoratif : le titre porte l'information.
+ */
 function Logo({ size }: { size: number }) {
+  return <Image source={RUNE} style={{ width: size, height: size }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const RUNE = require('../../../assets/logos/rune-kcal.png') as number;
+
+/** Heaume « tête de fer » de la proposition (assets/logos/forge.svg), gardé pour mémoire ; le logo est désormais la rune. */
+export function Heaume({ size }: { size: number }) {
   const t = useTheme();
   // Une plaque : un aplat d'acier sur fond sombre, séparée des voisines par un joint.
   const plate = (points: number[][], color: string, opacity = 1) => (
