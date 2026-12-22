@@ -6,6 +6,24 @@ import type { SqlDriver } from './driver';
 import { trainingRepo } from './training';
 
 // ───────── Réglages
+/**
+ * Détails affichés en plus de l'essentiel, par type (règle de design du 22/12/2026) : explications (consignes,
+ * phrases de conseil, légendes), chiffres (objectifs série par série, dernière fois, stats secondaires), listes
+ * (exercices du jour, pesées, volume détaillé, progression). Tous éteints au départ.
+ */
+export interface DetailsPrefs { explications: boolean; chiffres: boolean; listes: boolean }
+export const ESSENTIAL_DETAILS: DetailsPrefs = { explications: false, chiffres: false, listes: false };
+
+function parseDetails(raw: string | null): DetailsPrefs {
+  if (!raw) return { ...ESSENTIAL_DETAILS };
+  try {
+    const v = JSON.parse(raw) as Partial<Record<keyof DetailsPrefs, unknown>>;
+    return { explications: v.explications === true, chiffres: v.chiffres === true, listes: v.listes === true };
+  } catch {
+    return { ...ESSENTIAL_DETAILS };
+  }
+}
+
 export function settingsRepo(db: SqlDriver) {
   const get = (key: string): string | null => db.all<{ value: string }>('SELECT value FROM settings WHERE key = ?', [key])[0]?.value ?? null;
   const set = (key: string, value: string) => db.run('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [key, value]);
@@ -29,6 +47,9 @@ export function settingsRepo(db: SqlDriver) {
       return raw ? (JSON.parse(raw) as ElbowPause) : null;
     },
     setElbowPause: (p: ElbowPause | null) => (p ? set('coude', JSON.stringify(p)) : db.run("DELETE FROM settings WHERE key = 'coude'")),
+    /** Détails affichés en plus de l'essentiel ; tous éteints tant que rien n'est choisi (ou si la valeur est illisible). */
+    getDetails: (): DetailsPrefs => parseDetails(get('details')),
+    setDetails: (p: DetailsPrefs) => set('details', JSON.stringify({ explications: p.explications, chiffres: p.chiffres, listes: p.listes })),
   };
 }
 

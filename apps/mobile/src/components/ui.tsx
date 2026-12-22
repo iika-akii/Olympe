@@ -8,6 +8,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StylePro
 import Svg, { Polygon } from 'react-native-svg';
 import { TOUCH, text, useDirection, useTheme, type Theme } from '../theme';
 import { Chamfer } from './Chamfer';
+import { useKit } from './kits';
 import { Ornament } from './Ornament';
 
 export { text };
@@ -48,6 +49,8 @@ export function Card({
 }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; tone?: CardTone }) {
   const t = useTheme();
   const d = useDirection();
+  const kit = useKit();
+  if (kit?.Card) { const K = kit.Card; return <K {...{ children, style, onPress, tone }} />; }
   const borderColor = tone && tone !== 'info' ? toneColor(t, tone) : t.border;
   if (d.shape.chamfer) {
     const tactical = !!d.shape.tactical;
@@ -87,6 +90,8 @@ export function Title({ children }: { children: ReactNode }) {
 export function SectionTitle({ children }: { children: ReactNode }) {
   const t = useTheme();
   const d = useDirection();
+  const kit = useKit();
+  if (kit?.SectionTitle) { const K = kit.SectionTitle; return <K {...{ children }} />; }
   return (
     <View style={styles.sectionRow}>
       <Ornament kind={d.ornament} color={t.accent} ground={t.bg} />
@@ -139,6 +144,8 @@ export function Badge({ label, tone = 'muted' }: { label: string; tone?: Tone })
 export function Banner({ children, tone = 'warn', icon = 'alert-circle-outline' }: { children: ReactNode; tone?: Tone; icon?: IconName }) {
   const t = useTheme();
   const d = useDirection();
+  const kit = useKit();
+  if (kit?.Banner) { const K = kit.Banner; return <K {...{ children, tone, icon }} />; }
   if (d.shape.tactical) {
     const c = tacticalTone(t, tone);
     return (
@@ -210,6 +217,8 @@ export function Button({
 }: { label: string; onPress: () => void; variant?: 'primary' | 'secondary' | 'danger'; icon?: IconName; disabled?: boolean }) {
   const t = useTheme();
   const d = useDirection();
+  const kit = useKit();
+  if (kit?.Button) { const K = kit.Button; return <K {...{ label, onPress, variant, icon, disabled }} />; }
   const fg = variant === 'primary' ? t.onInk : variant === 'danger' ? t.danger : t.text;
   const border = variant === 'danger' ? t.danger : t.ink;
   if (d.shape.tactical) {
@@ -269,10 +278,12 @@ export function Chip({
 }: { label: string; selected: boolean; onPress: () => void; tone?: 'accent' | 'partner'; disabled?: boolean; grow?: boolean }) {
   const t = useTheme();
   const d = useDirection();
+  const kit = useKit();
+  if (kit?.Chip) { const K = kit.Chip; return <K {...{ label, selected, onPress, disabled, grow }} />; }
   if (d.shape.tactical) {
     // Sélection active : aplat en dégradé ambre, texte sombre ; au repos : filet, texte clair.
     return (
-      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: selected, disabled: !!disabled }} disabled={disabled} onPress={onPress} style={grow ? { flex: 1 } : undefined}>
+      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: selected, disabled: !!disabled }} aria-checked={selected} aria-disabled={!!disabled} disabled={disabled} onPress={onPress} style={grow ? { flex: 1 } : undefined}>
         {({ pressed }) => (
           <Chamfer
             cut={7}
@@ -295,7 +306,7 @@ export function Chip({
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: selected, disabled: !!disabled }}
+      accessibilityState={{ checked: selected, disabled: !!disabled }} aria-checked={selected} aria-disabled={!!disabled}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [styles.chip, grow && styles.chipGrow, { borderRadius: d.shape.chip, borderColor: border, backgroundColor: bg }, pressed && styles.pressed]}
@@ -344,7 +355,7 @@ export function Stepper({
       accessibilityRole="button"
       accessibilityLabel={a11y}
       onPress={() => onChange(clamp(value + delta))}
-      style={({ pressed }) => [styles.stepButton, { borderColor: t.ink, borderWidth: d.shape.buttonBorder, borderRadius: d.shape.button === 999 ? TOUCH / 2 : d.shape.md }, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.stepButton, { borderColor: d.kit ? t.borderStrong : t.ink, borderWidth: d.shape.buttonBorder, borderRadius: d.shape.button === 999 ? TOUCH / 2 : d.shape.md }, pressed && styles.pressed]}
     >
       <Ionicons name={icon} size={20} color={t.text} />
     </Pressable>
@@ -425,7 +436,7 @@ const styles = StyleSheet.create({
   button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 16, minHeight: TOUCH, overflow: 'hidden' },
   pressed: { opacity: 0.72 },
   disabled: { opacity: 0.4 },
-  chip: { paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, minHeight: 40, justifyContent: 'center' },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, minHeight: 48, justifyContent: 'center' },
   chipGrow: { flex: 1, alignItems: 'center' },
   stat: { flex: 1, minWidth: 96, borderWidth: 1, paddingVertical: 10, paddingHorizontal: 8, alignItems: 'center', gap: 2 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 8 },

@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, Line, LinearGradient, Polygon, Rect, Stop } from 'react-native-svg';
 import { useDirection, useTheme, type EngravingName } from '../theme';
 import { Embers } from './fx';
+import { useKit } from './kits';
 import { Ornament } from './Ornament';
 import { RavenScene } from './RavenScene';
 import { Glyph, type GlyphName } from './Sigil';
@@ -168,14 +169,18 @@ function ArcadeHero({ glyph, title, kicker }: { glyph: GlyphName; title: string;
 export function ScreenRune({ name, size = 80 }: { name: GlyphName; size?: number }) {
   const t = useTheme();
   const d = useDirection();
-  return <Glyph name={name} size={size} color={d.shape.tactical ? t.info : t.accent} dim={d.shape.tactical ? t.border : t.faint} />;
+  // Propositions de charte (kit) : la rune est un décor, elle ne prend pas l'accent réservé à l'action.
+  const color = d.kit ? t.muted : d.shape.tactical ? t.info : t.accent;
+  return <Glyph name={name} size={size} color={color} dim={d.shape.tactical || d.kit ? t.border : t.faint} />;
 }
 
 export function Hero({ engraving = 'adam', glyph, title, kicker }: { engraving?: EngravingName; glyph?: GlyphName; title: string; kicker?: string }) {
   const t = useTheme();
   const d = useDirection();
+  const kit = useKit();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  if (kit?.Hero) { const K = kit.Hero; return <K {...{ glyph: glyph ?? GLYPH_OF[engraving], title, kicker }} />; }
   if (d.hero === 'arcade') return <ArcadeHero glyph={glyph ?? GLYPH_OF[engraving]} title={title} kicker={kicker} />;
   if (!d.images || d.hero === 'eternal') return <HudHero glyph={glyph ?? GLYPH_OF[engraving]} title={title} kicker={kicker} />;
   const height = Math.round(width / d.images[engraving].ratio);

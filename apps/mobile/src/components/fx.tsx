@@ -81,6 +81,10 @@ export function Embers({ width, height, count = 18, color }: { width: number; he
 // ───────── Pulsation : un halo qui respire derrière un élément important (bouton « démarrer », chrono).
 export function Pulse({ children, color, active = true, style }: { children: ReactNode; color?: string; active?: boolean; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
+  const d = useDirection();
+  // Boutons taillés (Arcade, propositions de charte) : un halo rectangulaire trahirait la découpe, et un bouton
+  // qui grossit en boucle devient une cible mouvante. Rien ne pulse : la couleur d'action suffit à le désigner.
+  const shaped = !!d.shape.tactical || !!d.kit;
   const reduced = useReducedMotion();
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -92,6 +96,7 @@ export function Pulse({ children, color, active = true, style }: { children: Rea
     loop.start();
     return () => loop.stop();
   }, [active, reduced, v]);
+  if (shaped) return <View style={style}>{children}</View>;
   return (
     <View style={style}>
       <Animated.View

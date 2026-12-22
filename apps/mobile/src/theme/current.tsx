@@ -5,10 +5,11 @@
  */
 import * as SystemUI from 'expo-system-ui';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { DEFAULT_LOOK, resolveLook, type Look, type LookId } from './looks';
+import { V1_DEFAULT_LOOK, resolveLook, type Look, type LookId } from './looks';
 import type { Direction, Theme, TypeScale } from './types';
 
-let current: Look = resolveLook(DEFAULT_LOOK);
+// Avant l'ouverture de la base (écran d'attente) : l'apparence par défaut de la V1.
+let current: Look = resolveLook(V1_DEFAULT_LOOK);
 
 interface LookContextValue extends Look { setLook: (id: LookId) => void }
 const LookContext = createContext<LookContextValue | null>(null);

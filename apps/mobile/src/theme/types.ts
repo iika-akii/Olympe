@@ -72,7 +72,10 @@ export interface FontFamily {
   files: { path: number; weight: number; style: 'normal' | 'italic' }[];
 }
 
-export type DirectionName = 'gravure' | 'doom' | 'raven' | 'eternal' | 'arcade';
+export type DirectionName = 'gravure' | 'doom' | 'raven' | 'eternal' | 'arcade' | 'forge' | 'marque';
+
+/** Jeu de composants propre à une direction (components/kits) : il remplace ceux de ui.tsx qu'il fournit. */
+export type KitName = 'forge' | 'marque';
 
 /** Une direction artistique : tout le visuel sauf la couleur, qui vient d'une palette. */
 export interface Direction {
@@ -90,4 +93,6 @@ export interface Direction {
   images: Record<EngravingName, HeroImage> | null;
   /** Mention des sources, affichée dans Profil. */
   credit: string;
+  /** Jeu de composants dédié (propositions de charte du 22/12/2026) ; absent : les primitives de ui.tsx. */
+  kit?: KitName;
 }

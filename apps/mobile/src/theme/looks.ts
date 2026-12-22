@@ -9,6 +9,8 @@ import type { Direction, DirectionName, Theme } from './types';
 export const LOOKS = [
   { id: 'eternal', direction: 'eternal', palette: 'eternal', label: 'Eternal' },
   { id: 'arcade', direction: 'arcade', palette: 'arcade', label: 'Arcade' },
+  { id: 'forge', direction: 'forge', palette: 'forge', label: 'Forge écarlate' },
+  { id: 'marque', direction: 'marque', palette: 'marque', label: 'Marque de fer' },
   { id: 'gravure', direction: 'gravure', palette: 'gravure', label: 'Rouge sang' },
   { id: 'gravure-verdegris', direction: 'gravure', palette: 'verdegris', label: 'Vert-de-gris' },
   { id: 'gravure-outremer', direction: 'gravure', palette: 'outremer', label: 'Outremer' },
@@ -21,19 +23,24 @@ export type LookId = (typeof LOOKS)[number]['id'];
 export const DEFAULT_LOOK: LookId = 'eternal';
 
 /**
- * V1 : deux apparences au choix (bas de l'écran Aujourd'hui) : Arcade, essai du guide fourni le 6/12/2026,
- * et Eternal. Gravure, Doom et Raven restent dans le code mais ne se choisissent plus (Profil est masqué).
+ * V1 : quatre apparences au choix : les deux propositions de charte du 22/12/2026 (Forge écarlate, Marque de fer),
+ * Arcade (guide fourni le 6/12/2026) et Eternal. Gravure, Doom et Raven restent dans le code mais ne se choisissent plus (Profil est masqué).
  * L'apparence V1 est enregistrée sous sa propre clé : un téléphone resté sur l'ancienne apparence
  * (Eternal imposée, ou Raven d'avant la V1) ouvre Arcade à la mise à jour.
  */
-export const V1_LOOKS = ['arcade', 'eternal'] as const satisfies readonly LookId[];
+export const V1_LOOKS = ['forge', 'marque', 'arcade', 'eternal'] as const satisfies readonly LookId[];
 export type V1LookId = (typeof V1_LOOKS)[number];
-export const V1_DEFAULT_LOOK: V1LookId = 'arcade';
+/** Propositions de charte du 22/12/2026 : Forge écarlate s'ouvre tant qu'aucune apparence n'a été choisie. */
+export const V1_DEFAULT_LOOK: V1LookId = 'forge';
 
 export const isV1Look = (value: string | null | undefined): value is V1LookId => (V1_LOOKS as readonly string[]).includes(value ?? '');
 
 /** Apparence au démarrage : celle choisie en V1, sinon Arcade. */
 export function startupLook(saved: string | null): V1LookId {
+  // Navigateur seulement (essais, captures) : `?look=marque` impose une apparence sans toucher à la base.
+  const forced = typeof window !== 'undefined' && typeof window.location?.search === 'string'
+    ? new URLSearchParams(window.location.search).get('look') : null;
+  if (isV1Look(forced)) return forced;
   return isV1Look(saved) ? saved : V1_DEFAULT_LOOK;
 }
 

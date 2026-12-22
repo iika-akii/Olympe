@@ -1,6 +1,6 @@
 /**
  * Un exercice : son évolution séance par séance (force estimée, charge max ou tonnage), les records,
- * l'écart avec la séance précédente, et sa fiche modifiable. Le calcul vient de `exerciseEvolution` (packages/core).
+ * l'écart avec la séance précédente, et sa fiche modifiable. La légende de la courbe est un détail (explications). Le calcul vient de `exerciseEvolution` (packages/core).
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { exerciseEvolution, exerciseHistory, formatDayShort, formatNumber, type Exercise } from '@kcal0/core';
@@ -10,7 +10,9 @@ import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { ExerciseForm } from '../../components/ExerciseForm';
 import { MuscleTags, ProgressChart, shortSet } from '../../components/training';
 import { Body, Button, Card, Chip, Row, Screen, SectionTitle, Stat } from '../../components/ui';
+import { DetailsButton } from '../../components/Details';
 import { confirmAction } from '../../data/confirm';
+import { useViewDetails } from '../../data/details';
 import { useData } from '../../data/store';
 import { useTraining } from '../../data/training';
 import { useDirection, useTheme } from '../../theme';
@@ -30,6 +32,7 @@ export default function ExerciceScreen() {
   const d = useDirection();
   const { width } = useWindowDimensions();
   const [editing, setEditing] = useState(false);
+  const details = useViewDetails(['explications']);
   const ex = data.catalog.get(id);
 
   const [metric, setMetric] = useState<Metric>('force');
@@ -85,11 +88,11 @@ export default function ExerciceScreen() {
           </Row>
         )}
         <ProgressChart points={points} width={width - 32 - 30} unit={metricUnit} />
-        <Body muted>
+        {details.show('explications') && <Body muted>
           {metric === 'force'
             ? weighted ? 'Force estimée sur une répétition (formule d’Epley), meilleure série de chaque séance.' : 'Meilleure série de chaque séance.'
             : metric === 'charge' ? 'Charge la plus lourde de chaque séance.' : 'Tonnage de chaque séance : charge × répétitions, toutes séries.'} Points verts : records.
-        </Body>
+        </Body>}
       </Card>
 
       <SectionTitle>Historique</SectionTitle>
@@ -114,6 +117,8 @@ export default function ExerciceScreen() {
         ))}
         {baseline && <Body muted>Avant l’app (notes) : {baseline.map((s) => shortSet(s, ex)).join(' · ')}</Body>}
       </Card>
+
+      <DetailsButton open={details.open} hidden={details.hidden} onToggle={details.toggle} />
 
       <SectionTitle>Fiche</SectionTitle>
       {editing ? (

@@ -81,6 +81,8 @@ components/
   Hero.tsx           En-tête d'onglet : panneau sur grille (Arcade), en-tête d'instrument (Eternal) ou gravure teintée (autres DA), titre
   Sigil.tsx · runes.json · fx.tsx · Chamfer.tsx    Runes gravées (vieux futhark, sceau de l'app), animations (braises, pulsation, compteurs, jauges, flash ou bandeau de record, vibrations), plaques à coins coupés (deux sens, trapèze, dégradé, liseré, lueur)
   training.tsx · ExerciseForm.tsx     Saisie d'une série, minuteur de repos, courbe de progression, fiche d'exercice
+  kits/              Composants propres à une direction (Forge écarlate, Marque de fer) : ils remplacent ceux de ui.tsx
+  Details.tsx        Détails au choix : bouton Détails, interrupteurs, lignes de liste, choix en onglets
   ui.tsx             Primitives : Screen, Card, Title, SectionTitle, Body, Stat, Stepper, NumberField, Badge, Banner, Button, Chip, CheckBox, Keycap, Segments…
   MuscleMap · MealRow · WeighInCard · WeightChart · GoalPath      composants métier, sans calcul : ils affichent un résultat de core
 theme/          palettes/ (couleurs) · directions/ (polices, échelle typographique, formes, images) · looks.ts (apparences)
@@ -143,6 +145,7 @@ Typé dans `packages/core/src/domain.ts`. Unités canoniques g / ml / pièce ; l
 | **6** | Entraînement : séances types modifiables, séance du jour, saisie série par série, minuteur, double progression, records, historique et courbe par exercice, séries effectives par muscle | **Fait** (V1) |
 | **6b** | Programme v2 (fichier Excel : 6 séances dont 2 de grip) et ses quatre méthodes de progression, repos par exercice, garde-fou du coude ; 2e interface « Arcade » selon le guide fourni, au choix avec Eternal | **Fait** (V1) |
 | **6c** | Carte de chaleur des muscles (séance, bilan de la semaine), évolution par exercice (liste, courbes force / charge / tonnage, écarts séance par séance) ; sans migration de la base | **Fait** (V1) |
+| **6d** | Règle de design (l'essentiel d'abord, détails au choix réglés dans Réglages) et deux propositions de charte, Forge écarlate et Marque de fer, avec leur kit de composants et leur heaume ; sans migration | **Fait** (V1, à choisir) |
 | **4b** | Bilan de fin de semaine : poids, séances, volume par muscle, progression | **Fait** (V1) |
 
 Données nutritionnelles : valeurs **[Estimé]** à remplacer par la table **CIQUAL** (ANSES, licence ouverte), ingrédient par ingrédient (`ciqualCode`).

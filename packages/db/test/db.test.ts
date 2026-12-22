@@ -93,6 +93,22 @@ describe('suivi', () => {
     expect(repos.settings.getAppearance()).toBe('arcade');
   });
 
+  it('détails : tous éteints au départ, mémorisés, sans toucher aux autres réglages', () => {
+    const { db, repos } = setup();
+    repos.settings.setGoalKg(88);
+    repos.settings.setAppearance('arcade');
+    expect(repos.settings.getDetails()).toEqual({ explications: false, chiffres: false, listes: false });
+    repos.settings.setDetails({ explications: true, chiffres: false, listes: true });
+    expect(repos.settings.getDetails()).toEqual({ explications: true, chiffres: false, listes: true });
+    repos.settings.setDetails({ explications: false, chiffres: false, listes: false });
+    expect(repos.settings.getDetails()).toEqual({ explications: false, chiffres: false, listes: false });
+    expect(repos.settings.getGoalKg()).toBe(88);
+    expect(repos.settings.getAppearance()).toBe('arcade');
+    // Valeur illisible : on revient à l'essentiel au lieu de planter.
+    db.run("UPDATE settings SET value = 'pas du json' WHERE key = 'details'");
+    expect(repos.settings.getDetails()).toEqual({ explications: false, chiffres: false, listes: false });
+  });
+
   it('pause du coude : enregistrée, relue, levée', () => {
     const { repos } = setup();
     expect(repos.settings.getElbowPause()).toBeNull();

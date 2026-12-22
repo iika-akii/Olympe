@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Fragment, useCallback } from 'react';
 import { FxProvider } from '../components/fx';
 import { Splash } from '../components/Splash';
+import { DetailsProvider } from '../data/details';
 import { DataProvider, useData } from '../data/store';
 import { LookProvider, isV1Look, startupLook, useAppFonts, useDirection, useLookChoice, useTheme, type LookId } from '../theme';
 
@@ -26,9 +27,11 @@ function SavedLook() {
   const saved = repos.settings.getAppearance();
   return (
     <LookProvider initial={startupLook(saved)} onChange={save}>
-      <FxProvider>
-        <Navigation />
-      </FxProvider>
+      <DetailsProvider>
+        <FxProvider>
+          <Navigation />
+        </FxProvider>
+      </DetailsProvider>
     </LookProvider>
   );
 }
@@ -66,6 +69,7 @@ function Navigation() {
           <Stack.Screen name="seance/[id]" options={{ title: 'Séance' }} />
           <Stack.Screen name="modele/[id]" options={{ title: 'Séance type' }} />
           <Stack.Screen name="exercice/[id]" options={{ title: 'Exercice' }} />
+          <Stack.Screen name="reglages" options={{ title: 'Réglages' }} />
         </Stack>
       </Fragment>
     </ThemeProvider>

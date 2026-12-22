@@ -1,5 +1,7 @@
 import type { PaletteTheme, Theme } from '../types';
 import { arcade } from './arcade';
+import { forge } from './forge';
+import { marque } from './marque';
 import { doom } from './doom';
 import { eternal } from './eternal';
 import { gravure } from './gravure';
@@ -12,7 +14,7 @@ import { verdegris } from './verdegris';
 const complete = (p: PaletteTheme): Theme => ({ info: p.accent, infoSoft: p.accentSoft, energy: p.success, ...p });
 
 export const palettes = {
-  eternal: complete(eternal), arcade: complete(arcade),
+  eternal: complete(eternal), arcade: complete(arcade), forge: complete(forge), marque: complete(marque),
   gravure: complete(gravure), verdegris: complete(verdegris), outremer: complete(outremer), nuit: complete(nuit),
   doom: complete(doom), raven: complete(raven),
 } satisfies Record<string, Theme>;

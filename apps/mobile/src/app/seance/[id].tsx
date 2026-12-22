@@ -1,25 +1,31 @@
 /**
- * Séance en cours (ou à corriger) : exercice par exercice, la suggestion selon la méthode de la ligne
- * (top set + back-offs, double progression, séries max, palier de grip), la saisie série par série,
- * le minuteur de repos propre à chaque exercice, les records. Chaque série validée est enregistrée tout de suite.
+ * Séance en cours (ou à corriger) — « quelle série maintenant ? » : seul l'exercice en cours est déplié
+ * (nom, étiquette de progression, cible de la série suivante, saisie, « Valider ») ; les autres sont des lignes
+ * courtes (nom, séries faites, coche) qu'un appui déplie. Chaque série validée est enregistrée tout de suite.
+ * Au choix (Réglages ou « Plus ») : la phrase de conseil, la méthode et le repos, la consigne de l'exercice,
+ * l'objectif série par série, « dernière fois » ; « Plus » ouvre aussi le changement de date et l'ajout d'un exercice.
+ * Jamais caché : minuteur de repos, « Annuler la dernière série », « Terminer la séance », la suppression
+ * (avec confirmation), la consigne de la séance, la carte des muscles (en bas).
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   DEFAULT_REST_SEC, addDays, formatDayLong, formatNumber, nextSetTarget, previousPerformances, setScore, setsVolume, suggestNext, templateVolume,
-  type Advice, type Exercise, type LoggedSet, type SetPerf, type SetRole, type TemplateExercise, type Workout,
+  type Advice, type Exercise, type LoggedSet, type SetPerf, type SetRole, type Suggestion, type TemplateExercise, type Workout,
 } from '@kcal0/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { DetailsButton, IconButton, ListRow, LIST_ITEM } from '../../components/Details';
 import { haptic, useFx } from '../../components/fx';
 import { ScreenRune } from '../../components/Hero';
 import { MuscleMap } from '../../components/MuscleMap';
 import { RestTimer, StepBox, methodLabel, restLabel, roleLabel, schemeLabel, shortSet } from '../../components/training';
 import { Banner, Body, Button, Card, Keycap, Row, SectionTitle, Segments, type IconName, type Tone } from '../../components/ui';
+import { useViewDetails } from '../../data/details';
 import { useData } from '../../data/store';
 import { confirmAction } from '../../data/confirm';
 import { sessionRune, useTraining } from '../../data/training';
-import { useDirection, useTheme } from '../../theme';
+import { TOUCH, useDirection, useTheme } from '../../theme';
 
 const ADVICE: Record<Advice, { tone: Tone; icon: IconName }> = {
   premiere: { tone: 'info', icon: 'flag-outline' },
@@ -40,10 +46,13 @@ export default function Seance() {
   const fx = useFx();
   const t = useTheme();
   const d = useDirection();
+  const details = useViewDetails(['explications', 'chiffres']);
   const workout = useMemo(() => repos.training.workout(id), [repos, id, version]);
   const [extraIds, setExtraIds] = useState<string[]>([]);
   const [picking, setPicking] = useState(false);
   const [rest, setRest] = useState<{ until: number; total: number } | null>(null);
+  /** Exercice déplié à la main ; null : celui en cours (le premier qui n'est pas fini). */
+  const [chosen, setChosen] = useState<string | null>(null);
 
   const template = workout?.templateId ? data.templates.find((x) => x.id === workout.templateId) ?? null : null;
   const plan = useMemo<PlanItem[]>(() => {
@@ -70,6 +79,10 @@ export default function Seance() {
   const save = (w: Workout) => { repos.training.saveWorkout(w); refresh(); };
   const doneSets = workout.sets.length;
   const plannedSets = plan.reduce((s, p) => s + Math.max(p.te.sets, p.logged.length), 0);
+  const keyOf = (p: PlanItem) => p.ex.id;
+  const active = plan.find((p) => p.logged.length < p.te.sets) ?? null;
+  const openKey = chosen !== null && plan.some((p) => keyOf(p) === chosen) ? chosen : active ? keyOf(active) : null;
+  const allDone = active === null && doneSets > 0;
 
   const validate = (item: PlanItem, set: LoggedSet) => {
     const others = data.workouts.filter((w) => w.id !== workout.id && w.date <= workout.date);
@@ -89,10 +102,13 @@ export default function Seance() {
     // Superset : on enchaîne sur l'exercice associé avant de souffler.
     const partners = item.te.superset ? plan.filter((p) => p !== item && p.te.superset === item.te.superset) : [];
     const count = item.logged.length + 1;
-    const partnerPending = partners.some((p) => p.logged.length < count && p.logged.length < p.te.sets);
+    const partner = partners.find((p) => p.logged.length < count && p.logged.length < p.te.sets);
+    if (partner) setChosen(keyOf(partner));
+    // Exercice fini : on déplie le suivant.
+    else if (count >= item.te.sets && item.logged.length < item.te.sets) setChosen(null);
     // Repos de la ligne de programme (après le duo pour un superset).
     const restSec = item.te.restSec ?? DEFAULT_REST_SEC;
-    if (!partnerPending) setRest({ until: Date.now() + restSec * 1000, total: restSec });
+    if (!partner) setRest({ until: Date.now() + restSec * 1000, total: restSec });
   };
 
   const undo = (item: PlanItem) => {
@@ -118,69 +134,76 @@ export default function Seance() {
     router.back();
   });
 
+  const history = (item: PlanItem): SetPerf[][] => {
+    const prev = previousPerformances(data.workouts, item.ex.id, workout.date, workout.id);
+    const base = item.te.lastKnown ?? data.baselines.get(item.ex.id);
+    return prev.length > 0 ? prev : base ? [base] : [];
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView contentContainerStyle={[styles.screen, { paddingBottom: rest ? 140 : 56 }]} keyboardShouldPersistTaps="handled">
         <Row style={{ flexWrap: 'nowrap', gap: 12, alignItems: 'center' }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text style={[d.type.label, { color: t.accent }]}>{doneSets} / {plannedSets} séries</Text>
-          <Text accessibilityRole="header" style={[d.type.title, { color: t.text }]}>{workout.name}</Text>
-          <Row style={{ flexWrap: 'nowrap', gap: 4 }}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Jour précédent" hitSlop={8} onPress={() => save({ ...workout, date: addDays(workout.date, -1) })}>
-              <Ionicons name="chevron-back" size={18} color={t.muted} />
-            </Pressable>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={[d.type.label, { color: t.accent }]}>{doneSets} / {plannedSets} séries</Text>
+            <Text accessibilityRole="header" style={[d.type.title, { color: t.text }]}>{workout.name}</Text>
             <Text style={[d.type.body, { color: t.muted }]}>{formatDayLong(workout.date)}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="Jour suivant" hitSlop={8} onPress={() => save({ ...workout, date: addDays(workout.date, 1) })}>
-              <Ionicons name="chevron-forward" size={18} color={t.muted} />
-            </Pressable>
-          </Row>
-        </View>
+          </View>
           <ScreenRune name={sessionRune(workout.name, workout.templateId)} size={84} />
         </Row>
         <Segments total={Math.min(plannedSets, 40)} filled={Math.round((doneSets / Math.max(1, plannedSets)) * Math.min(plannedSets, 40))} color={t.accent} label={`${doneSets} séries sur ${plannedSets}`} />
 
-        {template?.note ? <Banner tone="info" icon="information-circle-outline">{template.note}</Banner> : null}
+        {template?.note ? <Text style={[d.type.small, { color: t.muted }]}>{template.note}</Text> : null}
 
-        {plan.map((item, i) => (
-          <ExerciseBlock
-            key={`${item.ex.id}-${i}`}
-            item={item}
-            active={i === plan.findIndex((p) => p.logged.length < p.te.sets)}
-            workout={workout}
-            history={(() => {
-              const prev = previousPerformances(data.workouts, item.ex.id, workout.date, workout.id);
-              const base = item.te.lastKnown ?? data.baselines.get(item.ex.id);
-              return prev.length > 0 ? prev : base ? [base] : [];
-            })()}
-            onValidate={(set) => validate(item, set)}
-            onUndo={() => undo(item)}
-          />
-        ))}
-
-        {picking ? (
-          <Card>
-            <Text style={[d.type.heading, { color: t.text }]}>Ajouter un exercice</Text>
-            {data.exercises.filter((e) => !plan.some((p) => p.ex.id === e.id)).map((e) => (
-              <Pressable key={e.id} accessibilityRole="button" onPress={() => { setExtraIds((x) => [...x, e.id]); setPicking(false); }} style={({ pressed }) => [styles.pickRow, { borderBottomColor: t.border }, pressed && { backgroundColor: t.raised }]}>
-                <Body>{e.name}</Body>
-                <Ionicons name="add" size={18} color={t.accent} />
-              </Pressable>
-            ))}
-            <Button label="Annuler" variant="secondary" onPress={() => setPicking(false)} />
-          </Card>
-        ) : (
-          <Button label="Ajouter un exercice" icon="add" variant="secondary" onPress={() => setPicking(true)} />
-        )}
+        <View style={{ gap: 8 }}>
+          {plan.map((item) => (keyOf(item) === openKey ? (
+            <ExerciseBlock
+              key={keyOf(item)}
+              item={item}
+              workout={workout}
+              history={history(item)}
+              show={details.show}
+              onValidate={(set) => validate(item, set)}
+              onUndo={() => undo(item)}
+            />
+          ) : (
+            <ExerciseRow key={keyOf(item)} item={item} onOpen={() => setChosen(keyOf(item))} />
+          )))}
+        </View>
 
         <SectionTitle>Muscles travaillés</SectionTitle>
         <Card>
-          <Text style={[d.type.label, { color: t.muted }]}>{doneSets > 0 ? 'Séries effectives faites' : 'Prévu : séries effectives de la séance'}</Text>
+          {details.show('explications') && <Text style={[d.type.label, { color: t.muted }]}>{doneSets > 0 ? 'Séries effectives faites' : 'Prévu : séries effectives de la séance'}</Text>}
           <MuscleMap scale="seance" volume={doneSets > 0 ? setsVolume(workout.sets, data.catalog) : templateVolume(plan.map((p) => p.te), data.catalog)} />
         </Card>
 
-        <SectionTitle>Fin de séance</SectionTitle>
-        <Button label="Terminer la séance" icon="flag" onPress={finish} />
+        <Button label="Terminer la séance" icon="flag" variant={allDone ? 'primary' : 'secondary'} onPress={finish} />
         <Button label="Supprimer la séance" icon="trash-outline" variant="danger" onPress={remove} />
+
+        <DetailsButton open={details.open} onToggle={details.toggle} labels={['Plus', 'Moins']} />
+        {details.open && (
+          <Card>
+            <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
+              <IconButton icon="chevron-back" label="Jour précédent" color={t.accent} onPress={() => save({ ...workout, date: addDays(workout.date, -1) })} />
+              <Text style={[d.type.strong, { color: t.text, flex: 1, textAlign: 'center' }]}>Date : {formatDayLong(workout.date)}</Text>
+              <IconButton icon="chevron-forward" label="Jour suivant" color={t.accent} onPress={() => save({ ...workout, date: addDays(workout.date, 1) })} />
+            </Row>
+            {picking ? (
+              <>
+                <Text style={[d.type.heading, { color: t.text }]}>Ajouter un exercice</Text>
+                {data.exercises.filter((e) => !plan.some((p) => p.ex.id === e.id)).map((e, i) => (
+                  <ListRow key={e.id} first={i === 0} label={`Ajouter ${e.name}`} onPress={() => { setExtraIds((x) => [...x, e.id]); setChosen(e.id); setPicking(false); }}>
+                    <Body style={{ flex: 1 }}>{e.name}</Body>
+                    <Ionicons name="add" size={18} color={t.accent} />
+                  </ListRow>
+                ))}
+                <Button label="Annuler" variant="secondary" onPress={() => setPicking(false)} />
+              </>
+            ) : (
+              <Button label="Ajouter un exercice" icon="add" variant="secondary" onPress={() => setPicking(true)} />
+            )}
+          </Card>
+        )}
       </ScrollView>
       {rest && (
         <RestTimer
@@ -194,8 +217,45 @@ export default function Seance() {
   );
 }
 
-function ExerciseBlock({ item, active, workout, history, onValidate, onUndo }: {
-  item: PlanItem; active: boolean; workout: Workout; history: SetPerf[][];
+/** Exercice replié : nom, séries faites sur prévues, coche quand c'est fini. Un appui le déplie. */
+function ExerciseRow({ item, onOpen }: { item: PlanItem; onOpen: () => void }) {
+  const t = useTheme();
+  const d = useDirection();
+  const { te, ex, logged } = item;
+  const done = logged.length >= te.sets;
+  return (
+    <View style={[styles.collapsed, { borderColor: t.border, backgroundColor: t.card, borderRadius: d.shape.sm }]}>
+      <ListRow first label={`${ex.name} : ${logged.length} séries sur ${te.sets}${done ? ', terminé' : ''}. Déplier`} onPress={onOpen} style={{ paddingHorizontal: 12 }}>
+        {te.superset ? <Keycap label={te.superset} tone="accent" /> : null}
+        <Text numberOfLines={1} style={[d.type.strong, { color: done ? t.muted : t.text, flex: 1 }]}>{ex.name}</Text>
+        <Text style={[d.type.number, { color: t.muted, fontSize: 14 }]}>{logged.length}/{te.sets}</Text>
+        {done ? <Ionicons name="checkmark-circle" size={20} color={t.success} /> : <Ionicons name="chevron-down" size={18} color={t.muted} />}
+      </ListRow>
+    </View>
+  );
+}
+
+/** Écart de charge proposé par rapport à la dernière fois : ▲ « +2,5 kg », ▼ « −2,5 kg », « = ». */
+function AdviceTag({ s, history }: { s: Suggestion; history: SetPerf[][] }) {
+  const t = useTheme();
+  const d = useDirection();
+  if (s.advice === 'premiere') return null;
+  const before = history[0] && history[0].length > 0 ? Math.max(...history[0].map((x) => x.loadKg)) : null;
+  const delta = s.loadKg !== null && before !== null ? Math.round((s.loadKg - before) * 100) / 100 : 0;
+  const up = s.advice === 'monter';
+  const down = s.advice === 'baisser';
+  const color = up ? t.success : down ? t.danger : t.muted;
+  const label = up ? (delta > 0 ? `▲ +${formatNumber(delta)} kg` : '▲ Monter') : down ? (delta < 0 ? `▼ −${formatNumber(-delta)} kg` : '▼ Baisser') : '= Garde';
+  const a11y = up ? `Monter${delta > 0 ? ` de ${formatNumber(delta)} kilos` : ''}` : down ? `Baisser${delta < 0 ? ` de ${formatNumber(-delta)} kilos` : ''}` : 'Garder la charge';
+  return (
+    <View accessible accessibilityLabel={a11y} style={[styles.tag, { borderColor: color, borderRadius: d.shape.sm }]}>
+      <Text style={[d.type.badge, { color }]}>{label}</Text>
+    </View>
+  );
+}
+
+function ExerciseBlock({ item, workout, history, show, onValidate, onUndo }: {
+  item: PlanItem; workout: Workout; history: SetPerf[][]; show: (k: 'explications' | 'chiffres') => boolean;
   onValidate: (s: LoggedSet) => void; onUndo: () => void;
 }) {
   const t = useTheme();
@@ -221,47 +281,38 @@ function ExerciseBlock({ item, active, workout, history, onValidate, onUndo }: {
   const allDone = next >= te.sets;
   const unit = ex.measure === 'secondes' ? 'Secondes' : 'Reps';
   const step = ex.loadStepKg > 0 ? ex.loadStepKg : 1;
-  // L'exercice en cours en rehaut, les terminés en réussite, les autres neutres.
-  const tone = allDone ? 'success' : active ? 'accent' : undefined;
   const advice = ADVICE[suggestion.advice];
   const roleAt = (i: number): SetRole => suggestion.sets[i]?.role ?? (te.progression?.method === 'top-backoff' ? (i === 0 ? 'top' : 'backoff') : 'serie');
   const objective = suggestion.sets.map((x) => `${x.loadKg ? `${formatNumber(x.loadKg)}×` : ''}${x.reps}${ex.measure === 'secondes' ? ' s' : ''}`).join(' · ');
+  const cible = shortSet({ loadKg: target.loadKg, reps: target.reps }, ex);
 
   return (
-    <Card tone={tone}>
-      <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          {te.superset ? (
-            <Row style={{ gap: 6 }}>
-              <Keycap label={te.superset} tone="accent" />
-              <Text style={[d.type.badge, { color: t.muted }]}>Superset</Text>
-            </Row>
-          ) : null}
-          <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: '/exercice/[id]', params: { id: ex.id } })}>
-            <Text style={[d.type.heading, { color: allDone ? t.muted : t.text }]}>{ex.name}</Text>
-          </Pressable>
-          <Text style={[d.type.label, { color: t.muted }]}>{schemeLabel(ex, te)}</Text>
-          <Text style={[d.type.small, { color: t.muted }]}>{methodLabel(te)} · repos {restLabel(te.restSec ?? DEFAULT_REST_SEC)}</Text>
-        </View>
-        {allDone && <Ionicons name="checkmark-circle" size={26} color={t.success} accessibilityLabel="Exercice terminé" />}
+    <Card tone={allDone ? 'success' : 'accent'}>
+      <Row style={{ flexWrap: 'nowrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        {te.superset ? <Keycap label={te.superset} tone="accent" /> : null}
+        <Pressable accessibilityRole="link" accessibilityHint="Ouvre la fiche de l’exercice" onPress={() => router.push({ pathname: '/exercice/[id]', params: { id: ex.id } })} style={styles.nameLink}>
+          <Text style={[d.type.heading, { color: allDone ? t.muted : t.text }]}>{ex.name}</Text>
+        </Pressable>
+        {allDone ? <Ionicons name="checkmark-circle" size={26} color={t.success} accessibilityLabel="Exercice terminé" /> : <AdviceTag s={suggestion} history={history} />}
       </Row>
 
-      {te.note ? (
+      {show('chiffres') && <Text style={[d.type.label, { color: t.muted }]}>{schemeLabel(ex, te)}</Text>}
+      {show('explications') && <Text style={[d.type.small, { color: t.muted }]}>{methodLabel(te)} · repos {restLabel(te.restSec ?? DEFAULT_REST_SEC)}</Text>}
+      {show('explications') && te.note ? (
         <Row style={{ flexWrap: 'nowrap', gap: 6, alignItems: 'flex-start' }}>
           <Ionicons name="information-circle-outline" size={16} color={t.muted} style={{ marginTop: 1 }} />
           <Text style={[d.type.small, { color: t.muted, flex: 1 }]}>{te.note}</Text>
         </Row>
       ) : null}
-
-      {!allDone && <Banner tone={advice.tone} icon={advice.icon}>{suggestion.message}</Banner>}
-      {!allDone && suggestion.note ? <Banner tone="muted" icon="trending-down-outline">{suggestion.note}</Banner> : null}
-      {!allDone && <Text style={[d.type.number, { color: t.muted, fontSize: 13 }]}>Objectif : {objective}</Text>}
-      {history[0] && history[0].length > 0 && (
+      {show('explications') && !allDone && <Banner tone={advice.tone} icon={advice.icon}>{suggestion.message}</Banner>}
+      {show('explications') && !allDone && suggestion.note ? <Banner tone="muted" icon="trending-down-outline">{suggestion.note}</Banner> : null}
+      {show('chiffres') && !allDone && <Text style={[d.type.number, { color: t.muted, fontSize: 13 }]}>Objectif : {objective}</Text>}
+      {show('chiffres') && history[0] && history[0].length > 0 && (
         <Text style={[d.type.small, { color: t.muted }]}>Dernière fois : {history[0].map((s) => shortSet(s, ex)).join(' · ')}</Text>
       )}
 
       {logged.map((s, i) => (
-        <View key={i} style={[styles.doneRow, { borderColor: t.border }]}>
+        <View key={i} testID={LIST_ITEM} style={[styles.doneRow, { borderColor: t.border }]}>
           <Text style={[d.type.label, { color: t.muted, width: 92 }]}>{roleLabel(roleAt(i), i, i)}</Text>
           <Text style={[d.type.number, { color: t.text, flex: 1, fontSize: 18 }]}>{shortSet(s, ex)}</Text>
           <Ionicons name="checkmark" size={18} color={t.success} accessibilityLabel="Validée" />
@@ -270,7 +321,7 @@ function ExerciseBlock({ item, active, workout, history, onValidate, onUndo }: {
 
       {!allDone && (
         <View style={{ gap: 10 }}>
-          <Text style={[d.type.label, { color: t.accent }]}>{roleLabel(target.role, next, next)}</Text>
+          <Text style={[d.type.label, { color: t.accent }]}>{roleLabel(target.role, next, next)} · {cible}</Text>
           {/* Unilatéral : la charge sur sa ligne, les deux côtés en dessous (trois cases ne tiennent pas en largeur). */}
           {ex.unilateral && (ex.loadStepKg > 0 || load > 0) && (
             <StepBox label="Charge" unit="kg" value={load} onChange={setLoad} step={step} decimals={2} />
@@ -288,12 +339,12 @@ function ExerciseBlock({ item, active, workout, history, onValidate, onUndo }: {
         </View>
       )}
       {logged.length > 0 && (
-        <Row style={{ justifyContent: 'space-between' }}>
-          <Pressable accessibilityRole="button" onPress={onUndo} hitSlop={8}>
+        <Row style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
+          <Pressable accessibilityRole="button" onPress={onUndo} style={styles.textButton}>
             <Text style={[d.type.label, { color: t.muted }]}>Annuler la dernière série</Text>
           </Pressable>
           {allDone && (
-            <Pressable accessibilityRole="button" onPress={() => onValidate({ ...logged.at(-1)! })} hitSlop={8}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Ajouter une série" onPress={() => onValidate({ ...logged.at(-1)! })} style={styles.textButton}>
               <Text style={[d.type.label, { color: t.accent }]}>+ Série</Text>
             </Pressable>
           )}
@@ -305,6 +356,9 @@ function ExerciseBlock({ item, active, workout, history, onValidate, onUndo }: {
 
 const styles = StyleSheet.create({
   screen: { padding: 16, gap: 14 },
+  collapsed: { borderWidth: 1, overflow: 'hidden' },
+  nameLink: { flex: 1, minHeight: TOUCH, justifyContent: 'center' },
+  tag: { borderWidth: 1, paddingHorizontal: 8, paddingVertical: 4 },
   doneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth },
-  pickRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
+  textButton: { minHeight: TOUCH, justifyContent: 'center', paddingHorizontal: 4 },
 });
